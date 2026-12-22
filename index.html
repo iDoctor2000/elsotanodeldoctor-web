@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"MusicGroup","name":"El Sótano del Doctor","genre":["Pop-rock español","Versiones"],"foundingLocation":{"@type":"City","name":"Murcia"}}
+{"@context":"https://schema.org","@type":"MusicGroup","name":"El Sótano del Doctor","genre":["Pop-rock español","Versiones"],"foundingLocation":{"@type":"City","name":"Murcia"},"url":"https://idoctor2000.github.io/elsotanodeldoctor-web/","sameAs":["https://www.instagram.com/elsotanodeldoctor/","https://open.spotify.com/artist/2TslOgUrGiOYtFvCTqWuDe","https://www.youtube.com/@ElSotanoDelDoctor","https://www.tiktok.com/@elsotanodeldoctor6","https://www.facebook.com/elsotanodeldoctor"]}
 </script>
 <style>
   :root{--negro:#050506;--carbon:#0e0c11;--hueso:#ece6d8;--gris:#9a948a;--ambar:#ffc478;--rojo:#ff3355;--rx:#bfe4ff;--linea:rgba(236,230,216,.14);
@@ -272,6 +272,19 @@
   #apuntar-ok.ver{display:block}
 
   /* Pie */
+  .vivo{position:relative;display:grid;grid-template-columns:1fr auto;gap:clamp(24px,5vw,72px);align-items:center;margin-bottom:6vh;padding:clamp(24px,4.5vw,64px);border-radius:10px;overflow:hidden;isolation:isolate;background:#000}
+  .vivo .trat{position:absolute;inset:0;opacity:.6}
+  .vivo::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(100deg,rgba(5,5,6,.94) 0,rgba(5,5,6,.78) 46%,rgba(5,5,6,.3) 100%)}
+  .vivo .txt,.vivo .qr{position:relative;z-index:3}
+  .vivo h3{margin:12px 0 18px;font:400 clamp(34px,5.2vw,84px)/.92 var(--display);text-transform:uppercase;text-wrap:balance}
+  .vivo p{max-width:54ch;margin:0 0 24px}
+  .vivo .qr{display:block;width:clamp(170px,19vw,260px);padding:14px;border-radius:10px;background:var(--hueso)}
+  .vivo .qr img{display:block;width:100%;height:auto;image-rendering:pixelated}
+  .kit{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin:0 0 7vh;max-width:none}.planta .kit .nota{margin:0}
+  .redes{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:6vh;font:600 12px var(--mono);letter-spacing:.2em;text-transform:uppercase}
+  .redes span{color:var(--ambar);margin-right:10px}
+  .redes a{padding:13px 20px;border:1px solid rgba(236,230,216,.32);border-radius:99px;text-decoration:none;transition:.2s}
+  .redes a:hover,.redes a:focus-visible{border-color:var(--ambar);color:var(--ambar)}
   footer{display:grid;grid-template-columns:auto 1fr auto;gap:5vw;align-items:start;padding:80px 6vw 60px;border-top:1px solid var(--linea);color:var(--gris)}
   footer img{height:84px;opacity:.95}
   footer nav{display:flex;flex-wrap:wrap;gap:8px 22px;font:400 12px var(--mono);letter-spacing:.14em;text-transform:uppercase}
@@ -319,6 +332,7 @@
     .prensa a{grid-template-columns:1fr;gap:6px}.prensa i{display:none}
     .grupo{aspect-ratio:4/3}.musicos{grid-template-columns:1fr}
     .gente{min-height:70vh}#apuntar{grid-template-columns:1fr}#apuntar .btn{width:100%}
+    .vivo{grid-template-columns:1fr}.vivo .qr{width:min(56vw,220px)}.redes span{flex-basis:100%}
     footer{grid-template-columns:1fr;gap:30px;padding:60px 7vw 50px}
     #rx{width:26vw;transform:translateX(calc(var(--sx,30vw) - 13vw))}
     .info{bottom:calc(46px + 3vh)}.btns{width:100%}.btns .btn{flex:1;text-align:center;padding:16px 10px}
@@ -405,7 +419,7 @@
       <div class="pruebas"><figure><div class="trat" style="--duo:linear-gradient(115deg,#bfe4ff,#2b6bff);--sombra:#04111c"><img src="assets/img/teatro-2022.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>Granada · noviembre de 2022</figcaption></figure></div></div></li>
     <li><div class="anio">2024</div><div class="hito"><h3>Madrid, Cuenca y una plaza llena</h3><p>Marzo en Madrid y abril en Cuenca. Y en las Fiestas de Primavera de Murcia, la Plaza del Romea hasta arriba.</p>
       <div class="pruebas"><figure><div class="trat" style="--duo:linear-gradient(115deg,#ffc478,#ff3355);--sombra:#1a0508;--luz:1.2"><img src="assets/img/cine-plaza-romea-2024.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>Plaza del Romea, Murcia · 2024</figcaption></figure></div></div></li>
-    <li><div class="anio">2026</div><div class="hito"><h3>En acústico y de gala</h3><p>En abril, el Palacio Pedreño de Cartagena, en acústico. En junio, el Real Casino de Murcia. Y en diciembre, Garaje Beat Club.</p></div></li>
+    <li><div class="anio">2026</div><div class="hito"><h3>En acústico y de gala</h3><p>En abril, el Palacio Pedreño de Cartagena, en acústico. En junio, «El Sótano Básico» en El Parlamento, en los bajos del Real Casino de Murcia: entradas agotadas y una hora prevista que acabó siendo casi dos. Y en diciembre, Garaje Beat Club.</p></div></li>
     <li><div class="anio">Hoy</div><div class="hito"><h3>Seguimos bajando</h3><p>El sótano sigue abierto y la escalera, también. Lo que viene se anuncia en la planta de abajo.</p>
       <div class="pruebas"><figure><div class="trat" style="--luz:1.3"><img src="assets/img/carteles/teatro-romea.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>Teatro Romea, Murcia</figcaption></figure><div><a class="btn" href="#directo-s">Bajar a «Directo» ↓</a></div></div></div></li>
     </ol>
@@ -418,12 +432,16 @@
     <div id="proximas"></div>
 
     <div class="tira" tabindex="0" role="region" aria-label="Fotos de directo">
+      <figure><div class="trat" style="--luz:1.5"><img src="assets/img/mamba-escenario.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>Sala Mamba, Murcia · diciembre de 2023</figcaption></figure>
+      <figure><div class="trat" style="--duo:linear-gradient(115deg,#bfe4ff,#2b6bff);--sombra:#04111c;--luz:1.4"><img src="assets/img/mamba-trio.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>Sala Mamba, Murcia · diciembre de 2023</figcaption></figure>
       <figure><div class="trat" style="--duo:linear-gradient(115deg,#ffc478,#ff3355);--sombra:#1a0508"><img src="assets/img/humo-2023.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>En directo · 2023</figcaption></figure>
       <figure><div class="trat" style="--luz:2.3"><img src="assets/img/granada-2023.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>Granada · octubre de 2023</figcaption></figure>
       <figure><div class="trat" style="--duo:linear-gradient(115deg,#bfe4ff,#2b6bff);--sombra:#04111c"><img src="assets/img/teatro-2022.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>Granada · noviembre de 2022</figcaption></figure>
       <figure><div class="trat" style="--duo:linear-gradient(115deg,#ffc478,#ff3355);--sombra:#1a0508"><img src="assets/img/silueta-2023.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>Murcia · octubre de 2023</figcaption></figure>
       <figure><div class="trat" style="--luz:1.25"><img src="assets/img/plaza-2023.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 70%"></div><figcaption>Murcia · octubre de 2023</figcaption></figure>
       <figure><div class="trat" style="--duo:linear-gradient(115deg,#bfe4ff,#2b6bff);--sombra:#04111c"><img src="assets/img/espalda-2023.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 30%"></div><figcaption>En directo · 2023</figcaption></figure>
+      <figure><div class="trat" style="--duo:linear-gradient(115deg,#ffc478,#ff3355);--sombra:#1a0508;--luz:1.6"><img src="assets/img/mamba-sala.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>Sala Mamba, Murcia · diciembre de 2023</figcaption></figure>
+      <figure><div class="trat" style="--luz:1.5"><img src="assets/img/mamba-azul.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>Sala Mamba, Murcia · diciembre de 2023</figcaption></figure>
     </div>
 
     <h3 class="sub">El archivo</h3>
@@ -481,11 +499,21 @@
     <div class="cab"><div class="n">−6</div><div><div class="tag mono">Planta −6</div><h2>El público</h2>
       <p>La otra mitad de la banda. La que canta más fuerte.</p></div></div>
     <div class="gente">
-      <div class="trat" style="--luz:1.15"><img src="assets/img/cine-plaza-romea-2024.jpg" alt="" loading="lazy" decoding="async"></div>
+      <div class="trat" style="--duo:linear-gradient(115deg,#ffc478,#ff3355);--sombra:#1a0508;--luz:2.6"><img src="assets/img/mamba-chaqueta.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 30%"></div>
       <div class="txt"><strong>Sin vosotros, esto sería un ensayo.</strong>
         <p>¿Tenéis una foto de alguna de nuestras noches? Mandádnosla. Las que lleguen irán saliendo aquí, siempre con vuestro permiso.</p>
         <p style="margin-top:22px"><a class="btn" data-correo="Mi foto en el sótano" data-cuerpo="Adjunto mi foto.\n\nDónde y cuándo fue:\n\nPodéis publicarla en la web de la banda: sí / no\n\nMi nombre:\n">Mandar mi foto</a></p></div>
     </div>
+    <div class="vivo">
+      <div class="trat" style="--duo:linear-gradient(115deg,#ffc478,#ff3355);--sombra:#1a0508;--luz:1.5"><img src="assets/img/mamba-publico.jpg" alt="" loading="lazy" decoding="async"></div>
+      <div class="txt"><div class="tag mono">Concierto interactivo</div>
+        <h3>La noche del concierto mandáis vosotros</h3>
+        <p>Desde el móvil y sin instalar nada: votáis lo que suena después y subís vuestra foto a la pantalla del escenario. El código es siempre el mismo, así que guardadlo ya.</p>
+        <a class="btn" href="https://idoctormusicband.web.app/votar/?banda=7sOz3LnqNGOEuLLyDGwMLCprXcy1" target="_blank" rel="noopener">Abrir en el móvil</a>
+        <p class="nota">La votación solo se abre cuando estamos tocando.</p></div>
+      <a class="qr" href="https://idoctormusicband.web.app/votar/?banda=7sOz3LnqNGOEuLLyDGwMLCprXcy1" target="_blank" rel="noopener"><img src="assets/img/qr-concierto.png" width="624" height="624" alt="Código QR del concierto interactivo de El Sótano del Doctor" loading="lazy" decoding="async"></a>
+    </div>
+    <div class="redes"><span>Seguidnos</span><a href="https://www.instagram.com/elsotanodeldoctor/" target="_blank" rel="noopener">Instagram</a><a href="https://open.spotify.com/artist/2TslOgUrGiOYtFvCTqWuDe" target="_blank" rel="noopener">Spotify</a><a href="https://www.youtube.com/@ElSotanoDelDoctor" target="_blank" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@elsotanodeldoctor6" target="_blank" rel="noopener">TikTok</a><a href="https://www.facebook.com/elsotanodeldoctor" target="_blank" rel="noopener">Facebook</a></div>
     <div class="muro" id="muro" hidden></div>
   </section>
   <section class="planta hecha" id="contratacion" data-n="−7" data-t="Contratación">
@@ -497,20 +525,22 @@
       <article class="formato"><div class="trat" style="--luz:2"><img src="assets/img/escenario-2023.jpg" alt="" loading="lazy" decoding="async"></div>
         <div class="txt"><h3>Eléctrico</h3><p>La banda al completo y con todo enchufado. Para salas, plazas, fiestas y festivales.</p></div></article>
       <article class="formato"><div class="trat" style="--duo:linear-gradient(115deg,#ffc478,#ff3355);--sombra:#1a0508"><img src="assets/img/acustica-2022.jpg" alt="" loading="lazy" decoding="async"></div>
-        <div class="txt"><h3>Acústico</h3><p>Las mismas canciones, más cerca. Para teatros, terrazas y noches pequeñas.</p></div></article>
+        <div class="txt"><h3>El Sótano Básico</h3><p>Nuestro formato acústico: las mismas canciones, más cerca. Para teatros, terrazas y noches pequeñas.</p></div></article>
     </div>
 
     <h3 class="sub">Lo que nos avala</h3>
     <div class="avales">
       <div><b>+200</b><small class="mono">noches de directo</small></div>
-      <div><div class="mono">Escenarios</div><p>Plaza de Toros de Murcia · Real Casino de Murcia · Las Noches del Malecón · Sala REM · Garaje Beat Club · Palacio Pedreño de Cartagena · Sala Prince de Granada</p></div>
+      <div><div class="mono">Escenarios</div><p>Plaza de Toros de Murcia · Real Casino de Murcia · Las Noches del Malecón · Sala REM · Garaje Beat Club · Palacio Pedreño de Cartagena · Sala Prince de Granada · Sala Mamba</p></div>
       <div><div class="mono">Hemos compartido cartel con</div><p>Hombres G · Danza Invisible · Viva Suecia · Un Pingüino en mi Ascensor</p></div>
     </div>
+
+    <p class="kit"><a class="btn ghost" href="assets/kit-el-sotano-del-doctor.pdf" download>↓ Descargar el kit en PDF</a><span class="nota">Una hoja con formatos, avales y contacto, lista para reenviar.</span></p>
 
     <form id="pedir" novalidate>
       <h3>Pídenos fecha</h3>
       <fieldset><legend>¿Qué organizas?</legend><div class="ops"><label><input type="radio" name="tipo" value="Sala o club" checked><i>Sala o club</i></label><label><input type="radio" name="tipo" value="Festival"><i>Festival</i></label><label><input type="radio" name="tipo" value="Fiestas populares"><i>Fiestas populares</i></label><label><input type="radio" name="tipo" value="Evento privado"><i>Evento privado</i></label><label><input type="radio" name="tipo" value="Evento de empresa"><i>Evento de empresa</i></label></div></fieldset>
-      <fieldset><legend>Formato</legend><div class="ops"><label><input type="radio" name="formato" value="Eléctrico"><i>Eléctrico</i></label><label><input type="radio" name="formato" value="Acústico"><i>Acústico</i></label><label><input type="radio" name="formato" value="Aconsejadme" checked><i>Aconsejadme</i></label></div></fieldset>
+      <fieldset><legend>Formato</legend><div class="ops"><label><input type="radio" name="formato" value="Eléctrico"><i>Eléctrico</i></label><label><input type="radio" name="formato" value="Acústico (El Sótano Básico)"><i>Acústico · El Sótano Básico</i></label><label><input type="radio" name="formato" value="Aconsejadme" checked><i>Aconsejadme</i></label></div></fieldset>
       <label><span>Fecha (si la hay)</span><input type="date" name="fecha" id="p-fecha"></label>
       <label><span>Ciudad *</span><input type="text" name="ciudad" required autocomplete="address-level2"></label>
       <label><span>Aforo aproximado</span><select name="aforo"><option value="">Sin decidir</option><option>Menos de 200</option><option>De 200 a 500</option><option>De 500 a 1.500</option><option>Más de 1.500</option></select></label>
@@ -537,7 +567,7 @@
 <footer>
   <a href="#descenso" aria-label="Volver a la portada"><img src="assets/img/logo-blanco.png" alt="El Sótano del Doctor" loading="lazy"></a>
   <nav aria-label="Plantas" id="pie-plantas"></nav>
-  <div class="mono">Murcia<a id="pie-correo"></a><a href="https://www.facebook.com/elsotanodeldoctor" target="_blank" rel="noopener">Facebook</a></div>
+  <div class="mono">Murcia<a id="pie-correo"></a><a href="https://www.instagram.com/elsotanodeldoctor/" target="_blank" rel="noopener">Instagram</a><a href="https://open.spotify.com/artist/2TslOgUrGiOYtFvCTqWuDe" target="_blank" rel="noopener">Spotify</a><a href="https://www.youtube.com/@ElSotanoDelDoctor" target="_blank" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@elsotanodeldoctor6" target="_blank" rel="noopener">TikTok</a><a href="https://www.facebook.com/elsotanodeldoctor" target="_blank" rel="noopener">Facebook</a></div>
   <div class="legal">© <span id="pie-anio">2026</span> El Sótano del Doctor · <a href="privacidad.html">Privacidad</a> · <a href="#descenso">Subir a la calle ↑</a></div>
 </footer>
 
@@ -558,7 +588,12 @@
 const PROXIMAS = [
 ];
 /* CONTACTO: a dónde llegan las solicitudes de «Contratación». Sin correo, el formulario no envía nada. */
-const CONTACTO = { email: 'elsotanodeldoctor@gmail.com' };
+const CONTACTO = { email: 'elsotanodeldoctor@gmail.com', envio: '' };
+/* «envio»: la dirección de un servicio que reciba los formularios (POST con JSON). Mientras esté vacía, los
+   formularios abren el programa de correo del visitante con el mensaje ya escrito.
+   AGENDA_APP: la ficha pública de la banda en iDoctor MusicBand. Si algún día trae un campo «agenda»
+   (lista de { fecha, hora, sala, ciudad, entradas }), la web enseña esas fechas en vez de las de PROXIMAS. */
+const AGENDA_APP = 'https://firestore.googleapis.com/v1/projects/idoctormusicband/databases/(default)/documents/bands/7sOz3LnqNGOEuLLyDGwMLCprXcy1/publicLive/current';
 /* CLIPS: la cartelera de la «Sala de cine». Cada uno es assets/video/<id>.mp4 con su fotograma assets/img/cine-<id>.jpg */
 const CLIPS = [
   { id: 'trips-2024', titulo: 'Trips', pie: '2024' },
@@ -568,7 +603,7 @@ const CLIPS = [
 ];
 /* PRENSA: [medio, cuándo, de qué va, enlace] */
 const PRENSA = [
-  ['Las Gastrocrónicas', 'Junio de 2026', 'La noche del Real Casino de Murcia', 'https://lasgastrocronicas.com/el-sotano-del-doctor-desvela-su-identidad-en-una-noche-historica-y-hace-vibrar-los-cimientos-del-real-casino/'],
+  ['Las Gastrocrónicas', 'Junio de 2026', '«El Sótano Básico», con todo vendido en los bajos del Real Casino', 'https://lasgastrocronicas.com/el-sotano-del-doctor-desvela-su-identidad-en-una-noche-historica-y-hace-vibrar-los-cimientos-del-real-casino/'],
   ['Cartagena Actualidad', 'Abril de 2026', 'El acústico del Palacio Pedreño', 'https://www.cartagenaactualidad.com/articulo/sociedad-y-cultura/sotano-doctor-lleva-pop-espanol-80-centro-cultural-fundacion-cajamurcia-cartagena/20260423114935213727.html'],
   ['La Culturería', '', 'Las Noches del Malecón', 'https://www.lacultureria.com/el-sotano-del-doctor-versionando-la-musica-espanola-en-las-noches-del-malecon/'],
   ['Murcia Economía', '', 'Siete magníficos hechos en Murcia', 'https://murciaeconomia.com/archive/69137/el-sotano-del-doctor-7-magnificos-made-in-murcia'],
@@ -586,7 +621,7 @@ const ARCHIVO = [
   ["2026-08-27", "Cabo de Palos"],
   ["2026-07-30", "Sierra Nevada"],
   ["2026-07-17", "Puerto de Mazarrón"],
-  ["2026-06-05", "Murcia", "Real Casino"],
+  ["2026-06-05", "Murcia", "El Parlamento · Real Casino"],
   ["2026-04-24", "Cartagena", "Palacio Pedreño"],
   ["2026-04-11", "Murcia"],
   ["2026-04-07", "Murcia"],
@@ -609,6 +644,7 @@ const ARCHIVO = [
   ["2024-03-26", "Madrid"],
   ["2024-02-03", "Murcia"],
   ["2024-01-26", "Murcia"],
+  ["2023-12-22", "Murcia", "Sala Mamba"],
   ["2023-11-30", "El Palmar"],
   ["2023-10-28", "Granada"],
   ["2023-10-05", "Murcia"],
@@ -673,9 +709,11 @@ const ARCHIVO = [
 ];
 const HOY = new Date(); HOY.setHours(0, 0, 0, 0);
 const dia = f => { const [a, m, d] = f.split('-').map(Number); return new Date(a, m - 1, d); };
-const FUTURAS = PROXIMAS.filter(q => dia(q.fecha) >= HOY).sort((a, b) => a.fecha.localeCompare(b.fecha));
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let repintaFechas = () => {};
+let FUTURAS = PROXIMAS.filter(q => dia(q.fecha) >= HOY).sort((a, b) => a.fecha.localeCompare(b.fecha));
 const PASADAS = [...PROXIMAS.filter(q => dia(q.fecha) < HOY).map(q => [q.fecha, q.ciudad, q.sala]), ...ARCHIVO].sort((a, b) => b[0].localeCompare(a[0]));
-const PROXIMO = FUTURAS[0] || null;
+let PROXIMO = FUTURAS[0] || null;
 const CIUDADES = ['Murcia','Ibiza','Granada','Madrid','Jerez de la Frontera','Cuenca','Cartagena','Cabo de Palos','La Manga','Molina de Segura','Orihuela','Loja','Puerto de Mazarrón','Sierra Nevada'];
 const PLANTAS = [['0','Portada','descenso',''],['−1','La historia','historia','Cómo empezó'],['−2','Directo','directo-s','Fechas y archivo'],['−3','Sala de cine','cine','Vídeos'],
   ['−4','Relatos','relatos','Prensa y relatos'],['−5','La banda','banda','Quién es quién'],['−6','El público','publico','Vuestras fotos'],['−7','Contratación','contratacion','Llévanos'],['−8','La lista de espera','lista','Entérate antes']];
@@ -692,19 +730,22 @@ addEventListener('resize', medir); medir();
 if ('ResizeObserver' in window) new ResizeObserver(medir).observe(c);
 
 /* Próximo concierto */
-(function(){
-  const el = $('#prox');
-  if (!PROXIMO){ el.innerHTML = '<small class="mono">Próximas noches</small><strong>Próximas fechas, por anunciar</strong>'; return; }
+let reloj;
+function pintaProximo(){
+  clearInterval(reloj);
+  const el = $('#prox'), cta = $('#cta1'); cta.removeAttribute('target'); cta.removeAttribute('rel');
+  if (!PROXIMO){ el.innerHTML = '<small class="mono">Próximas noches</small><strong>Próximas fechas, por anunciar</strong>'; cta.textContent = 'Avísame antes que a nadie'; cta.href = '#lista'; return; }
   const cuando = dia(PROXIMO.fecha).toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-  el.innerHTML = `<small class="mono">Próxima noche · ${cuando}</small><strong>${[PROXIMO.sala, PROXIMO.ciudad].filter(Boolean).join(', ')}</strong><div class="cuenta" id="cuenta"></div>`;
-  const cta = $('#cta1'); if (PROXIMO.entradas){ cta.textContent = 'Comprar entradas'; cta.href = PROXIMO.entradas; cta.target = '_blank'; cta.rel = 'noopener'; } else { cta.textContent = 'Ver las fechas'; cta.href = '#directo-s'; }
+  el.innerHTML = `<small class="mono">Próxima noche · ${cuando}</small><strong>${esc([PROXIMO.sala, PROXIMO.ciudad].filter(Boolean).join(', '))}</strong><div class="cuenta" id="cuenta"></div>`;
+  if (PROXIMO.entradas){ cta.textContent = 'Comprar entradas'; cta.href = PROXIMO.entradas; cta.target = '_blank'; cta.rel = 'noopener'; } else { cta.textContent = 'Ver las fechas'; cta.href = '#directo-s'; }
   const cu = $('#cuenta');
   if (!/^\d{1,2}:\d{2}$/.test(PROXIMO.hora || '')){ cu.remove(); return; }
   const fin = new Date(`${PROXIMO.fecha}T${PROXIMO.hora.padStart(5, '0')}:00`);
   const tic = () => { let s = Math.max(0, (fin - Date.now()) / 1000 | 0); const d = s/86400|0, h = (s%86400)/3600|0, m = (s%3600)/60|0; s %= 60;
     cu.innerHTML = [[d,'Días'],[h,'Horas'],[m,'Min'],[s,'Seg']].map(([v,l]) => `<div>${String(v).padStart(2,'0')}<i>${l}</i></div>`).join(''); };
-  tic(); setInterval(tic, 1000);
-})();
+  tic(); reloj = setInterval(tic, 1000);
+}
+pintaProximo();
 { const l = CIUDADES.map(p => p + ' ✚ ').join(''); $('#cinta').textContent = l + l; }
 
 /* El descenso: el progreso sale de cuánto se ha bajado dentro de la sección */
@@ -757,7 +798,6 @@ $('#bajar').onclick = () => { quieto = false; document.body.classList.remove('qu
 $('#saltar').onclick = () => { const r = seccion.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + (r.height - innerHeight) * .97, behavior: 'auto' }); };
 
 /* Utilidades */
-const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const correo = (asunto, cuerpo) => `mailto:${CONTACTO.email}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo || '')}`;
 const alVer = (el, fn, margen) => { new IntersectionObserver(es => es.forEach(e => fn(e.isIntersecting)), { rootMargin: margen || '0px' }).observe(el); };
 document.querySelectorAll('[data-correo]').forEach(a => { a.href = correo(a.dataset.correo, (a.dataset.cuerpo || '').replace(/\\n/g, '\n')); });
@@ -823,10 +863,11 @@ document.querySelectorAll('[data-correo]').forEach(a => { a.href = correo(a.data
 (function(){
   const f = $('#apuntar'), ok = $('#apuntar-ok');
   f.addEventListener('input', e => e.target.removeAttribute('aria-invalid'));
-  f.addEventListener('submit', e => {
+  f.addEventListener('submit', async e => {
     e.preventDefault(); ok.classList.add('ver');
     const c = f.correo.value.trim(), ciudad = f.ciudad.value.trim();
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c)){ f.correo.setAttribute('aria-invalid', 'true'); f.correo.focus(); ok.textContent = 'Necesitamos un correo válido para poder avisarte.'; return; }
+    if (await enviar({ tipo: 'lista', correo: c, ciudad })){ ok.textContent = 'Apuntado. Te escribiremos en cuanto haya fecha nueva.'; f.reset(); return; }
     location.href = correo('Apúntame a la lista de espera', `Quiero enterarme de las próximas fechas de El Sótano del Doctor.\n\nMi correo: ${c}\nMi ciudad: ${ciudad || 'sin decir'}`);
     ok.textContent = `Debería haberse abierto tu programa de correo: pulsa «Enviar» y estás dentro.\nSi no se ha abierto, escríbenos a ${CONTACTO.email} y te apuntamos.`;
   });
@@ -846,11 +887,13 @@ document.querySelectorAll('[data-correo]').forEach(a => { a.href = correo(a.data
 (function(){
   const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'], semana = new Intl.DateTimeFormat('es-ES', { weekday: 'long' }), mesLargo = new Intl.DateTimeFormat('es-ES', { month: 'long' });
   const prox = $('#proximas');
+  repintaFechas = () => {
   if (FUTURAS.length) prox.innerHTML = '<ol class="fechas">' + FUTURAS.map(q => { const d = dia(q.fecha);
     return `<li><div class="d">${String(d.getDate()).padStart(2, '0')}<small>${semana.format(d)} · ${mesLargo.format(d)} de ${d.getFullYear()}</small></div>
       <div><strong>${esc(q.sala || q.ciudad)}</strong><span>${esc([q.sala && q.ciudad, q.hora].filter(Boolean).join(' · '))}</span></div>
       ${q.entradas ? `<a class="btn" href="${esc(q.entradas)}" target="_blank" rel="noopener">Entradas</a>` : '<span>Entradas, pronto</span>'}</li>`; }).join('') + '</ol>';
   else prox.innerHTML = '<div class="vacio"><div><strong>Todavía no hay fechas anunciadas.</strong><span>En cuanto se confirme la primera, aparecerá aquí con su botón de entradas.</span></div><a class="btn" href="#lista">Avísame antes que a nadie</a></div>';
+  }; repintaFechas();
 
   const lugares = {}; PASADAS.forEach(n => lugares[n[1]] = (lugares[n[1]] || 0) + 1);
   $('#n-lugares').textContent = Object.keys(lugares).length;
@@ -867,13 +910,30 @@ document.querySelectorAll('[data-correo]').forEach(a => { a.href = correo(a.data
   $('#nota-archivo').textContent = `Aquí están las ${PASADAS.length} noches de las que guardamos foto o cartel, de ${anios[anios.length - 1]} a ${anios[0]}. Faltan muchas: el archivo sigue creciendo.`;
 })();
 
+/* Formularios: con CONTACTO.envio van directos al servicio; sin él (o si falla), se abre el correo del visitante */
+async function enviar(datos){
+  if (!CONTACTO.envio) return false;
+  try { const r = await fetch(CONTACTO.envio, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(datos) }); return r.ok; }
+  catch (e) { return false; }
+}
+/* La agenda de la app, si la banda la ha publicado */
+if (AGENDA_APP) fetch(AGENDA_APP).then(r => r.ok ? r.json() : null).then(d => {
+  const lista = d && d.fields && d.fields.agenda && d.fields.agenda.arrayValue; if (!lista) return;
+  FUTURAS = (lista.values || []).map(x => { const f = (x.mapValue || {}).fields || {}, q = {};
+      ['fecha', 'hora', 'sala', 'ciudad', 'entradas'].forEach(k => { if (f[k] && f[k].stringValue) q[k] = f[k].stringValue.trim(); }); return q; })
+    .filter(q => /^\d{4}-\d{2}-\d{2}$/.test(q.fecha || '') && (q.sala || q.ciudad) && dia(q.fecha) >= HOY)
+    .map(q => { if (!/^https:\/\//.test(q.entradas || '')) delete q.entradas; return q; })
+    .sort((a, b) => a.fecha.localeCompare(b.fecha));
+  PROXIMO = FUTURAS[0] || null; pintaProximo(); repintaFechas();
+}).catch(() => {});
+
 /* Planta −7 · Contratación */
 (function(){
   const f = $('#pedir'), ok = $('#pedir-ok'), hoy = new Date();
   $('#p-fecha').min = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, '0')}-${String(hoy.getDate()).padStart(2, '0')}`;
   if (CONTACTO.email) $('#pedir-nota').innerHTML += ` También puedes escribirnos a <a href="mailto:${CONTACTO.email}">${CONTACTO.email}</a>.`;
   f.addEventListener('input', e => e.target.removeAttribute('aria-invalid'));
-  f.addEventListener('submit', e => {
+  f.addEventListener('submit', async e => {
     e.preventDefault();
     const v = Object.fromEntries(new FormData(f)), faltan = [...f.querySelectorAll('[required]')].filter(c => !c.value.trim());
     f.querySelectorAll('[aria-invalid]').forEach(c => c.removeAttribute('aria-invalid'));
@@ -881,6 +941,7 @@ document.querySelectorAll('[data-correo]').forEach(a => { a.href = correo(a.data
     if (faltan.length){ faltan.forEach(c => c.setAttribute('aria-invalid', 'true')); faltan[0].focus(); ok.textContent = 'Falta algún dato: revisa los campos marcados.'; return; }
     const texto = [`Solicitud de contratación · El Sótano del Doctor`, ``, `Qué: ${v.tipo}`, `Formato: ${v.formato}`, `Fecha: ${v.fecha ? dia(v.fecha).toLocaleDateString('es-ES', { dateStyle: 'full' }) : 'sin decidir'}`,
       `Ciudad: ${v.ciudad}`, `Aforo: ${v.aforo || 'sin decidir'}`, ``, `De: ${v.nombre}`, `Responder a: ${v.contacto}`, v.mensaje ? `\n${v.mensaje}` : ''].join('\n').trim();
+    if (await enviar({ tipo: 'contratacion', ...v, texto })){ ok.textContent = 'Solicitud enviada. Te responderemos al contacto que nos has dejado.'; f.reset(); return; }
     if (CONTACTO.email){
       location.href = `mailto:${CONTACTO.email}?subject=${encodeURIComponent('Contratación · ' + v.ciudad)}&body=${encodeURIComponent(texto)}`;
       ok.textContent = `Debería haberse abierto tu programa de correo con la solicitud ya escrita: solo queda pulsar «Enviar».\nSi no se ha abierto, copia este texto y mándalo a ${CONTACTO.email}\n\n` + texto;
