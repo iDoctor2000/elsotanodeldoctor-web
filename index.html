@@ -1,0 +1,898 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>El Sótano del Doctor · Pop‑rock español en directo</title>
+<meta name="description" content="El Sótano del Doctor: la banda murciana que lleva al directo el pop‑rock español de los 80 y los 90. Conciertos, historia, vídeos y contratación.">
+<meta name="theme-color" content="#050506">
+<meta property="og:title" content="El Sótano del Doctor">
+<meta property="og:description" content="Baja al sótano. Pop‑rock español en directo desde Murcia.">
+<meta property="og:image" content="https://idoctor2000.github.io/elsotanodeldoctor-web/assets/img/directo-poster.jpg">
+<meta property="og:url" content="https://idoctor2000.github.io/elsotanodeldoctor-web/">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preload" as="image" href="assets/img/logo-blanco.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MusicGroup","name":"El Sótano del Doctor","genre":["Pop-rock español","Versiones"],"foundingLocation":{"@type":"City","name":"Murcia"}}
+</script>
+<style>
+  :root{--negro:#050506;--carbon:#0e0c11;--hueso:#ece6d8;--gris:#9a948a;--ambar:#ffc478;--rojo:#ff3355;--rx:#bfe4ff;--linea:rgba(236,230,216,.14);
+        --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;--display:Anton,"Arial Narrow",Impact,sans-serif;--serif:"Instrument Serif",Georgia,serif}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--negro);color:var(--hueso);font-family:var(--mono);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit}
+  .mono{font:400 11px/1.7 var(--mono);letter-spacing:.22em;text-transform:uppercase}
+  .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:var(--hueso);color:var(--negro);padding:10px 14px}
+  .btn{display:inline-block;font:600 12px var(--mono);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;cursor:pointer;border:0;
+       color:var(--negro);background:var(--hueso);padding:17px 26px;border-radius:999px}
+  .btn.ghost{background:rgba(0,0,0,.35);color:var(--hueso);border:1px solid rgba(236,230,216,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  .btn.rojo{background:var(--rojo);color:var(--negro)}
+
+  /* ───────── Cabecera fija ───────── */
+  #nav{position:fixed;z-index:40;left:0;right:0;top:0;display:flex;align-items:center;gap:14px;padding:max(16px,env(safe-area-inset-top)) 4vw 16px;pointer-events:none}
+  #nav>*{pointer-events:auto}
+  #nav .lg{margin-right:auto;height:46px;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s;filter:drop-shadow(0 0 10px rgba(255,51,85,.7))}
+  #nav .lg img{height:100%;display:block}
+  body.fuera #nav .lg{opacity:1;visibility:visible}
+  #llamar{display:flex;align-items:center;gap:12px;background:rgba(5,5,6,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--linea);
+          color:var(--hueso);border-radius:999px;padding:8px 18px 8px 8px;cursor:pointer;font:600 11px var(--mono);letter-spacing:.2em;text-transform:uppercase}
+  #llamar b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ambar);color:var(--negro);font:400 15px var(--display);letter-spacing:0;box-shadow:0 0 16px rgba(255,196,120,.6)}
+  #nav .btn{padding:14px 20px}
+
+  /* ───────── Planta 0 · el descenso ───────── */
+  #descenso{position:relative;height:640vh}
+  .pin{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;background:var(--negro)}
+  #tunel{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .hud{position:absolute;z-index:3;left:4vw;top:max(22px,env(safe-area-inset-top));opacity:.75}
+  .planta-ind{position:absolute;z-index:3;left:4vw;top:50%;transform:translateY(-50%);display:flex;gap:18px;align-items:center}
+  .planta-ind .rail{width:2px;height:38vh;background:rgba(236,230,216,.18);position:relative}
+  .planta-ind .rail i{position:absolute;left:-5px;width:12px;height:12px;border-radius:50%;background:var(--ambar);box-shadow:0 0 18px var(--ambar);top:0}
+  .planta-ind .num{font:400 clamp(44px,8vw,120px)/.9 var(--display)}
+  .planta-ind small{display:block;margin-top:8px;opacity:.7}
+  .cap{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);width:min(86vw,900px);text-align:center;opacity:0;will-change:opacity,transform;pointer-events:none}
+  .cap .k{color:var(--ambar);margin-bottom:18px}
+  .cap p{margin:0;font:400 clamp(30px,5.2vw,76px)/1.05 var(--serif);text-wrap:balance;text-shadow:0 2px 30px #000,0 0 60px #000}
+  .cap p em{color:var(--ambar)}
+  #baja{position:absolute;z-index:3;left:50%;bottom:6vh;transform:translateX(-50%);animation:bob 1.6s ease-in-out infinite}
+  @keyframes bob{50%{transform:translate(-50%,8px)}}
+  #saltar{position:absolute;z-index:6;right:4vw;bottom:5vh;background:none;border:0;color:var(--hueso);opacity:.6;cursor:pointer;padding:10px 0}
+  #saltar:hover{opacity:1;color:var(--ambar)}
+  #fogonazo{position:absolute;inset:0;z-index:4;background:radial-gradient(circle at 50% 52%,#fff6e0 0,#ffc478 28%,#ff3355 62%,#1a0508 100%);opacity:0;pointer-events:none}
+
+  /* ───────── La llegada · el directo ───────── */
+  #llegada{position:absolute;inset:0;z-index:5;opacity:0;pointer-events:none;background:#06050a}
+  #llegada.on{pointer-events:auto}
+  .duo{position:absolute;inset:0;isolation:isolate;overflow:hidden}
+  .duo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;filter:contrast(1.2) brightness(1.55)}
+  .duo i{position:absolute;inset:0}
+  .duo .a{background:linear-gradient(115deg,#ff3355 5%,#7a2bff 55%,#2b6bff 100%);mix-blend-mode:multiply}
+  .duo .b{background:#12061f;mix-blend-mode:lighten}
+  .duo .c{background:radial-gradient(ellipse at 50% 42%,rgba(6,5,10,.5) 0,transparent 55%),linear-gradient(rgba(6,5,10,.55) 0,transparent 22%,transparent 55%,rgba(6,5,10,.95) 100%)}
+  /* El toque radiográfico: una franja de placa que cruza la imagen */
+  #rx{position:absolute;z-index:1;top:0;bottom:0;left:0;width:14vw;transform:translateX(calc(var(--sx,30vw) - 7vw));
+      -webkit-backdrop-filter:grayscale(1) brightness(3.4) contrast(1.35) sepia(1) hue-rotate(165deg) saturate(2.2);
+      backdrop-filter:grayscale(1) brightness(3.4) contrast(1.35) sepia(1) hue-rotate(165deg) saturate(2.2);
+      border-left:1px solid rgba(191,228,255,.85);border-right:1px solid rgba(191,228,255,.85);box-shadow:0 0 40px rgba(191,228,255,.22);pointer-events:none}
+  #rx::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(191,228,255,.08) 0 1px,transparent 1px 3px)}
+  #rx span{position:absolute;left:8px;font-size:9px;letter-spacing:.2em;color:var(--rx);white-space:nowrap}
+  #rx .t{top:15vh}#rx .b{bottom:24vh}
+  .neon{position:absolute;z-index:2;left:50%;top:13vh;width:min(70vw,60vh,680px);transform:translateX(-50%);
+        filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 22px var(--rojo)) drop-shadow(0 0 70px var(--rojo));animation:neon 6s infinite}
+  @keyframes neon{0%,7%,9%,100%{opacity:1}8%{opacity:.55}52%{opacity:1}53%{opacity:.7}54%{opacity:1}}
+  .lema{position:absolute;z-index:2;left:0;right:0;top:calc(13vh + min(70vw,60vh,680px)*.63 + 26px);text-align:center;opacity:.9}
+  .info{position:absolute;z-index:3;left:4vw;right:4vw;bottom:calc(46px + 5vh);display:flex;align-items:flex-end;justify-content:space-between;gap:22px;flex-wrap:wrap}
+  .prox small{display:block;opacity:.8;margin-bottom:8px}
+  .prox strong{display:block;font:400 clamp(28px,3.4vw,52px)/1 var(--serif)}
+  .cuenta{display:flex;gap:18px;margin-top:14px}
+  .cuenta div{font:400 clamp(28px,3.4vw,54px)/1 var(--display);min-width:1.6em}
+  .cuenta div i{display:block;font:400 9px var(--mono);letter-spacing:.24em;margin-top:6px;opacity:.7;font-style:normal}
+  .btns{display:flex;gap:12px;flex-wrap:wrap}
+  .cinta{position:absolute;z-index:3;left:0;right:0;bottom:0;background:var(--rojo);color:#fff;overflow:hidden;white-space:nowrap;padding:14px 0;font:600 12px var(--mono);letter-spacing:.24em;text-transform:uppercase}
+  .cinta div{display:inline-block;animation:mq 50s linear infinite}
+  @keyframes mq{to{transform:translateX(-50%)}}
+
+  /* ───────── Las plantas ───────── */
+  .planta{position:relative;min-height:74vh;display:grid;grid-template-columns:minmax(90px,18vw) 1fr;gap:4vw;align-items:center;padding:12vh 6vw;border-top:1px solid var(--linea);scroll-margin-top:0}
+  .planta:nth-child(even){background:var(--carbon)}
+  .planta .n{font:400 clamp(70px,15vw,240px)/.8 var(--display);color:transparent;-webkit-text-stroke:1.5px rgba(255,196,120,.7)}
+  .planta h2{font:400 clamp(44px,7vw,110px)/.92 var(--display);text-transform:uppercase;margin:10px 0 18px}
+  .planta p{font:400 clamp(20px,2vw,30px)/1.3 var(--serif);max-width:780px;margin:0;color:#d9d3c6}
+  .planta .tag{color:var(--ambar)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .chips span{border:1px solid var(--linea);border-radius:999px;padding:6px 14px;font:400 13px var(--mono);letter-spacing:.06em;color:#d6d0c3}
+
+
+  /* ───────── Plantas construidas ───────── */
+  .planta.hecha{display:block;min-height:0;padding:14vh 6vw 12vh}
+  .cab{display:grid;grid-template-columns:minmax(90px,18vw) 1fr;gap:4vw;align-items:end;margin-bottom:8vh}
+  .sub{display:flex;align-items:center;gap:14px;margin:0 0 22px;color:var(--ambar);font:600 11px var(--mono);letter-spacing:.22em;text-transform:uppercase}
+  .sub::after{content:"";flex:1;height:1px;background:var(--linea)}
+  .planta .nota{font:400 12px/1.6 var(--mono);color:var(--gris);margin:22px 0 0;max-width:none}
+  /* fotos siempre tratadas: gris + dos tintas */
+  .trat{position:relative;overflow:hidden;isolation:isolate;background:#111}
+  .trat img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15) brightness(var(--luz,1.5))}
+  .trat::before{content:"";position:absolute;inset:0;z-index:1;background:var(--duo,linear-gradient(115deg,#ff3355,#7a2bff 55%,#2b6bff));mix-blend-mode:multiply}
+  .trat::after{content:"";position:absolute;inset:0;z-index:2;background:var(--sombra,#12061f);mix-blend-mode:lighten}
+
+  /* Directo */
+  .fechas{list-style:none;margin:0 0 9vh;padding:0}
+  .fechas li{display:grid;grid-template-columns:minmax(110px,auto) 1fr auto;gap:28px;align-items:center;padding:22px 0;border-bottom:1px solid var(--linea)}
+  .fechas .d{font:400 clamp(44px,5.4vw,80px)/.9 var(--display)}
+  .fechas .d small{display:block;margin-top:8px;font:400 11px var(--mono);letter-spacing:.22em;color:var(--ambar)}
+  .fechas strong{display:block;font:400 clamp(26px,3vw,44px)/1.05 var(--serif)}
+  .fechas span{font:400 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--gris)}
+  .vacio{display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap;margin-bottom:9vh;padding:clamp(24px,4vw,44px);border:1px dashed rgba(236,230,216,.32);border-radius:22px}
+  .vacio strong{display:block;font:400 clamp(28px,3.6vw,54px)/1.05 var(--serif)}
+  .vacio span{display:block;margin-top:10px;color:var(--gris);font:400 13px/1.6 var(--mono)}
+  .tira{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -6vw 9vh;padding:0 6vw 16px;scrollbar-width:thin;scrollbar-color:rgba(236,230,216,.3) transparent}
+  .tira figure{flex:none;margin:0;width:min(76vw,540px);scroll-snap-align:center}
+  .tira .trat{aspect-ratio:3/2;border-radius:6px}
+  .tira figcaption{margin-top:10px;color:var(--gris);font:400 10px var(--mono);letter-spacing:.2em;text-transform:uppercase}
+  .cifras{display:flex;gap:6vw;flex-wrap:wrap;margin-bottom:6vh}
+  .cifras b{display:block;font:400 clamp(54px,8vw,130px)/.88 var(--display)}
+  .cifras small{display:block;margin-top:8px;font:400 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--gris)}
+  .anios{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+  .anios button{font:400 20px/1 var(--display);background:none;color:var(--hueso);border:1px solid var(--linea);border-radius:999px;padding:10px 16px;cursor:pointer}
+  .anios button:hover{border-color:var(--ambar)}
+  .anios button[aria-pressed=true]{background:var(--ambar);border-color:var(--ambar);color:var(--negro)}
+  .noches{list-style:none;margin:0;padding:0;columns:2;column-gap:5vw}
+  .noches li{break-inside:avoid;display:flex;gap:18px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--linea)}
+  .noches time{flex:none;min-width:5.2em;color:var(--ambar);font:400 12px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+  .noches b{font:400 23px/1.1 var(--serif)}
+  .noches span{margin-left:auto;text-align:right;color:var(--gris);font:400 10px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+  .chips span b{color:var(--ambar);font-weight:400;margin-left:6px}
+
+  /* Contratación */
+  .formatos{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:9vh}
+  .formato{position:relative;border-radius:10px;overflow:hidden;min-height:min(62vh,520px);display:flex}
+  .formato .trat{position:absolute;inset:0}
+  .formato .txt{position:relative;z-index:3;align-self:flex-end;width:100%;padding:clamp(20px,3vw,36px);background:linear-gradient(transparent,rgba(5,5,6,.92) 55%)}
+  .formato h3{margin:0 0 10px;font:400 clamp(40px,5vw,78px)/.92 var(--display);text-transform:uppercase}
+  .formato p{font-size:clamp(18px,1.7vw,24px);color:var(--hueso)}
+  .avales{display:grid;grid-template-columns:auto 1fr 1fr;gap:5vw;align-items:start;margin-bottom:9vh}
+  .avales b{display:block;font:400 clamp(64px,9vw,150px)/.85 var(--display);color:var(--ambar)}
+  .avales .mono{color:var(--gris);margin:0 0 12px}
+  .avales p{font-size:clamp(19px,1.8vw,26px)}
+  #pedir{display:grid;grid-template-columns:1fr 1fr;gap:24px 28px;padding:clamp(22px,4vw,52px);border:1px solid var(--linea);border-radius:22px;background:rgba(255,255,255,.03);color-scheme:dark}
+  #pedir h3{grid-column:1/-1;margin:0;font:400 clamp(32px,4.4vw,62px)/1 var(--serif)}
+  #pedir fieldset{grid-column:1/-1;border:0;margin:0;padding:0;min-width:0}
+  #pedir legend,#pedir label>span{display:block;padding:0;margin-bottom:10px;font:600 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--gris)}
+  #pedir .ancho{grid-column:1/-1}
+  .ops{display:flex;flex-wrap:wrap;gap:8px}
+  .ops label{position:relative;cursor:pointer}
+  .ops input{position:absolute;opacity:0;inset:0}
+  .ops i{display:block;font:400 13px var(--mono);font-style:normal;border:1px solid rgba(236,230,216,.28);border-radius:999px;padding:11px 16px}
+  .ops input:checked+i{background:var(--hueso);border-color:var(--hueso);color:var(--negro)}
+  .ops input:focus-visible+i{outline:2px solid var(--ambar);outline-offset:2px}
+  #pedir input[type=text],#pedir input[type=date],#pedir select,#pedir textarea{width:100%;font:400 16px var(--mono);color:var(--hueso);background:#0b0a0d;border:1px solid rgba(236,230,216,.28);border-radius:12px;padding:14px}
+  #pedir textarea{min-height:120px;resize:vertical}
+  #pedir :is(input,select,textarea):focus{outline:2px solid var(--ambar);outline-offset:1px}
+  #pedir [aria-invalid=true]{border-color:var(--rojo)}
+  #pedir .pie{grid-column:1/-1;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+  #pedir-ok{grid-column:1/-1;display:none;border:1px solid var(--ambar);border-radius:14px;padding:18px 20px;font:400 13px/1.7 var(--mono);white-space:pre-wrap}
+  #pedir-ok.ver{display:block}
+
+
+  /* aparición al entrar en pantalla (la clase la pone el script; sin script se ve todo) */
+  .rev{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+  .rev.visto,body.quieto .rev{opacity:1;transform:none}
+  body.quieto .rev{transition:none}
+  span.trat,.cartelera button>span{display:block}
+  .trat video{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15) brightness(var(--luz,1.5))}
+
+  /* La historia */
+  .arranque{aspect-ratio:16/7;min-height:260px;border-radius:10px;margin-bottom:4vh}
+  .arranque blockquote{position:absolute;z-index:3;left:0;right:0;bottom:0;margin:0;padding:clamp(20px,4vw,52px);background:linear-gradient(transparent,rgba(5,5,6,.85));font:400 clamp(28px,4.6vw,72px)/1.02 var(--serif);text-wrap:balance}
+  .linea{list-style:none;margin:0;padding:0}
+  .linea>li{display:grid;grid-template-columns:minmax(90px,18vw) 1fr;gap:4vw;padding:7vh 0;border-bottom:1px solid var(--linea)}
+  .linea>li:last-child{border-bottom:0;padding-bottom:0}
+  .anio{position:sticky;top:96px;align-self:start;font:400 clamp(50px,8.4vw,140px)/.85 var(--display);color:transparent;-webkit-text-stroke:1.5px rgba(255,196,120,.75)}
+  .hito h3{margin:0 0 14px;font:400 clamp(30px,4vw,62px)/1 var(--serif)}
+  .pruebas{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start;margin-top:30px}
+  .pruebas figure{margin:0;max-width:min(100%,380px)}
+  .pruebas img{display:block;max-width:100%;height:auto;max-height:440px;border:1px solid var(--linea);box-shadow:0 24px 60px #000;transform:rotate(-1.2deg)}
+  .pruebas figure:nth-child(even) img{transform:rotate(1.1deg)}
+  .pruebas .trat{width:min(100%,380px);aspect-ratio:4/3;border-radius:6px}
+  .pruebas .trat img{height:100%;max-height:none;border:0;box-shadow:none;transform:none}
+  .pruebas figcaption{margin-top:12px;color:var(--gris);font:400 10px var(--mono);letter-spacing:.2em;text-transform:uppercase}
+
+  /* Sala de cine */
+  #cine{background:#000}
+  .cine{display:grid;grid-template-columns:1fr minmax(240px,28%);gap:18px;align-items:start}
+  .pantalla{position:relative;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px var(--linea),0 40px 120px rgba(255,51,85,.12)}
+  .pantalla video{display:block;width:100%;height:100%;background:#000}
+  .tapa{position:absolute;inset:0;border:0;padding:0;background:none;color:var(--hueso);cursor:pointer;text-align:left}
+  .tapa .trat{position:absolute;inset:0}
+  .tapa b{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:clamp(70px,8vw,104px);aspect-ratio:1;border-radius:50%;background:var(--hueso);color:var(--negro);font:400 clamp(22px,2.4vw,32px) var(--mono);padding-left:6px}
+  .tapa:hover b,.tapa:focus-visible b{background:var(--ambar)}
+  .tapa span{position:absolute;z-index:3;left:0;right:0;bottom:0;padding:clamp(16px,2.4vw,30px);background:linear-gradient(transparent,rgba(0,0,0,.85));font:400 clamp(24px,3vw,44px)/1 var(--serif)}
+  .tapa small{display:block;margin-top:8px;font:400 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--ambar)}
+  .pantalla.suena .tapa{display:none}
+  .cartelera{display:grid;gap:10px}
+  .cartelera button{display:grid;grid-template-columns:116px 1fr;gap:14px;align-items:center;text-align:left;padding:8px;background:none;border:1px solid var(--linea);border-radius:10px;color:var(--hueso);cursor:pointer}
+  .cartelera button:hover{border-color:rgba(236,230,216,.5)}
+  .cartelera button[aria-pressed=true]{border-color:var(--ambar)}
+  .cartelera .trat{aspect-ratio:16/9;border-radius:6px}
+  .cartelera b{display:block;font:400 22px/1.1 var(--serif)}
+  .cartelera small{display:block;margin-top:6px;font:400 10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gris)}
+
+  /* Relatos */
+  .prensa{list-style:none;margin:0 0 9vh;padding:0}
+  .prensa a{display:grid;grid-template-columns:minmax(150px,22%) 1fr auto;gap:24px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--linea);text-decoration:none}
+  .prensa small{font:400 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--ambar)}
+  .prensa b{font:400 clamp(24px,2.8vw,40px)/1.1 var(--serif)}
+  .prensa i{font:400 11px var(--mono);font-style:normal;letter-spacing:.2em;text-transform:uppercase;color:var(--gris)}
+  .prensa a:hover b,.prensa a:focus-visible b{color:var(--ambar)}
+  .cronicas{display:grid;gap:5vh;margin-bottom:9vh}
+  .cronicas article{max-width:820px}
+  .cronicas h4{margin:8px 0 12px;font:400 clamp(30px,3.6vw,52px)/1 var(--serif)}
+  .cronicas time{font:400 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--ambar)}
+  .vacio.fin{margin-bottom:0}
+
+  /* La banda */
+  .grupo{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;margin-bottom:8vh;touch-action:pan-y;cursor:crosshair;--x:50%;--y:46%;--r:clamp(64px,12vw,180px)}
+  .grupo .capa{position:absolute;inset:0}
+  .grupo .rx{--duo:#a9d8ff;--sombra:#04111c;clip-path:circle(var(--r) at var(--x) var(--y))}
+  .grupo .rx img{filter:grayscale(1) contrast(1.7) brightness(1.5)}
+  .grupo .rayas{position:absolute;inset:0;z-index:3;background:repeating-linear-gradient(0deg,rgba(191,228,255,.1) 0 1px,transparent 1px 3px)}
+  .grupo .aro{position:absolute;z-index:4;left:var(--x);top:var(--y);width:calc(var(--r)*2);aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid rgba(191,228,255,.9);border-radius:50%;box-shadow:0 0 40px rgba(191,228,255,.3);pointer-events:none}
+  .musicos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0 4vw;counter-reset:m}
+  .musicos li{counter-increment:m;display:grid;grid-template-columns:2.2em 1fr;gap:6px 10px;align-items:baseline;padding:22px 0;border-top:1px solid var(--linea)}
+  .musicos li::before{content:counter(m,decimal-leading-zero);grid-row:1/3;font:400 16px var(--display);color:var(--ambar)}
+  .musicos b{font:400 clamp(26px,2.6vw,40px)/1.05 var(--serif)}
+  .musicos span{font:400 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--gris)}
+
+  /* El público */
+  .gente{position:relative;display:flex;align-items:flex-end;min-height:min(80vh,700px);border-radius:10px;overflow:hidden;margin-bottom:6vh}
+  .gente .trat{position:absolute;inset:0}
+  .gente .txt{position:relative;z-index:3;width:100%;padding:clamp(22px,4vw,56px);background:linear-gradient(transparent,rgba(5,5,6,.92) 62%)}
+  .gente strong{display:block;margin-bottom:14px;font:400 clamp(40px,7.4vw,124px)/.9 var(--display);text-transform:uppercase;text-wrap:balance}
+  .muro{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-bottom:6vh}
+  .muro .trat{aspect-ratio:1;border-radius:6px}
+
+  /* La lista de espera */
+  #lista .cab{margin-bottom:6vh}
+  #apuntar{display:grid;grid-template-columns:1.3fr 1fr auto;gap:16px;align-items:end;max-width:1040px;color-scheme:dark}
+  #apuntar label>span{display:block;margin-bottom:10px;font:600 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--gris)}
+  #apuntar input{width:100%;font:400 16px var(--mono);color:var(--hueso);background:#0b0a0d;border:1px solid rgba(236,230,216,.28);border-radius:12px;padding:16px 14px}
+  #apuntar input:focus{outline:2px solid var(--ambar);outline-offset:1px}
+  #apuntar [aria-invalid=true]{border-color:var(--rojo)}
+  #apuntar-ok{grid-column:1/-1;display:none;font:400 13px/1.7 var(--mono);color:var(--ambar);white-space:pre-wrap}
+  #apuntar-ok.ver{display:block}
+
+  /* Pie */
+  footer{display:grid;grid-template-columns:auto 1fr auto;gap:5vw;align-items:start;padding:80px 6vw 60px;border-top:1px solid var(--linea);color:var(--gris)}
+  footer img{height:84px;opacity:.95}
+  footer nav{display:flex;flex-wrap:wrap;gap:8px 22px;font:400 12px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+  footer a{text-decoration:none}footer a:hover,footer a:focus-visible{color:var(--ambar)}
+  footer .mono a{display:block;color:var(--hueso)}
+  footer .legal{grid-column:1/-1;padding-top:28px;border-top:1px solid var(--linea);font:400 11px var(--mono);letter-spacing:.12em}
+
+  /* ───────── El ascensor (menú) ───────── */
+  #ascensor{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(5,5,6,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+            opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+  #ascensor.abierto{opacity:1;visibility:visible;transition:opacity .35s,visibility 0s}
+  .panel{width:min(92vw,560px);max-height:92vh;overflow:auto;border-radius:26px;padding:26px 22px 22px;
+         background:linear-gradient(160deg,#2a282d,#141317 40%,#1f1d22);border:1px solid rgba(236,230,216,.2);box-shadow:0 40px 120px #000,inset 0 1px 0 rgba(255,255,255,.12)}
+  .panel header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding:0 6px}
+  .visor{font:400 34px/1 var(--display);color:var(--rojo);text-shadow:0 0 14px var(--rojo);background:#090909;border-radius:8px;padding:8px 14px;min-width:84px;text-align:center}
+  #cerrar{background:none;border:0;color:var(--hueso);cursor:pointer;padding:10px}
+  .panel a{display:flex;align-items:center;gap:16px;text-decoration:none;padding:9px 6px;border-radius:14px}
+  .panel a:hover,.panel a:focus-visible{background:rgba(255,255,255,.05);outline:none}
+  .panel a b{flex:none;display:grid;place-items:center;width:50px;height:50px;border-radius:50%;font:400 20px var(--display);color:var(--hueso);
+             background:radial-gradient(circle at 35% 30%,#4a474f,#19181c);border:2px solid #5d5a63;box-shadow:inset 0 -3px 6px rgba(0,0,0,.6)}
+  .panel a.aqui b,.panel a:hover b,.panel a:focus-visible b{border-color:var(--ambar);color:var(--ambar);box-shadow:0 0 18px rgba(255,196,120,.55),inset 0 -3px 6px rgba(0,0,0,.6)}
+  .panel a span{font:400 26px/1 var(--serif)}
+  .panel a small{margin-left:auto;color:var(--gris);font:400 10px var(--mono);letter-spacing:.16em;text-transform:uppercase;text-align:right}
+
+  @media (max-width:1100px) and (min-width:761px){.musicos{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:760px){
+    #llamar span{display:none}#llamar{padding:8px}
+    .hud{top:calc(max(16px,env(safe-area-inset-top)) + 62px)}
+    .planta-ind{top:auto;bottom:17vh;transform:none;gap:12px}
+    #baja{bottom:10vh}#saltar{bottom:2vh}
+    .planta-ind .rail{height:64px}
+    .planta-ind .num{font-size:44px}
+    .cap{top:44%}
+    #rx span{white-space:normal;right:6px;font-size:8px;line-height:1.5}#rx .t{display:none}#rx .b{display:none}
+    #bajar{flex-basis:100%}
+    .planta{grid-template-columns:1fr;gap:10px;padding:9vh 7vw}
+    .planta.hecha{padding:9vh 7vw}.cab{grid-template-columns:1fr;gap:10px;margin-bottom:6vh}
+    .tira{margin:0 -7vw 7vh;padding:0 7vw 14px}.noches{columns:1}
+    .fechas li{grid-template-columns:auto 1fr;gap:6px 18px}.fechas .btn{grid-column:1/-1;text-align:center}
+    .formatos,.avales,#pedir{grid-template-columns:1fr}.formato{min-height:340px}.avales{gap:5vh}
+    #pedir .pie .btn{width:100%;text-align:center}
+    .linea>li{grid-template-columns:1fr;gap:14px;padding:6vh 0}.anio{position:static;font-size:64px}
+    .arranque{aspect-ratio:4/3}.cine{grid-template-columns:1fr}.cartelera{grid-template-columns:1fr 1fr}
+    .cartelera button{grid-template-columns:1fr;gap:8px}
+    .prensa a{grid-template-columns:1fr;gap:6px}.prensa i{display:none}
+    .grupo{aspect-ratio:4/3}.musicos{grid-template-columns:1fr}
+    .gente{min-height:70vh}#apuntar{grid-template-columns:1fr}#apuntar .btn{width:100%}
+    footer{grid-template-columns:1fr;gap:30px;padding:60px 7vw 50px}
+    #rx{width:26vw;transform:translateX(calc(var(--sx,30vw) - 13vw))}
+    .neon{top:15vh;width:min(84vw,46vh)}.lema{top:calc(15vh + min(84vw,46vh)*.63 + 20px);padding:0 8vw}
+    .info{bottom:calc(46px + 3vh)}.btns{width:100%}.btns .btn{flex:1;text-align:center;padding:16px 10px}
+    .panel a small{display:none}
+  }
+  /* Con «reducir movimiento» activado se llega directamente al directo; la bajada queda a un botón */
+  html:has(body.quieto){scroll-behavior:auto}
+  body.quieto #descenso{height:100vh;height:100dvh}
+  body.quieto #baja,body.quieto #saltar,body.quieto .planta-ind,body.quieto .hud{display:none}
+  body.quieto .neon,body.quieto .cinta div{animation:none}
+  #bajar{display:none}body.quieto #bajar{display:inline-block}
+</style>
+</head>
+<body>
+<a class="skip" href="#plantas">Saltar al contenido</a>
+
+<div id="nav">
+  <a class="lg" href="#descenso" aria-label="El Sótano del Doctor, inicio"><img src="assets/img/logo-blanco.png" alt=""></a>
+  <button id="llamar" aria-haspopup="dialog" aria-expanded="false" aria-controls="ascensor"><b id="llamar-n">0</b><span id="llamar-t">Plantas</span></button>
+  <a class="btn rojo" href="#directo-s">Conciertos</a>
+</div>
+
+<!-- PLANTA 0 · La bajada y la llegada -->
+<section id="descenso" aria-label="Portada">
+  <div class="pin">
+    <canvas id="tunel" aria-hidden="true"></canvas>
+    <div class="hud mono">El Sótano del Doctor<br>Murcia</div>
+    <div class="planta-ind" aria-hidden="true"><div class="rail"><i id="punto"></i></div><div><div class="num" id="num">0</div><small class="mono" id="prof">Profundidad 0,0 m</small></div></div>
+
+    <div class="cap" data-a="-.05" data-b=".16"><div class="k mono">Murcia</div><p>Una puerta.<br>Una escalera que baja.</p></div>
+    <div class="cap" data-a=".19" data-b=".37"><div class="k mono">Peldaño a peldaño</div><p>Unos amigos bajan a un sótano <em>a hacer ruido</em>.</p></div>
+    <div class="cap" data-a=".4" data-b=".58"><div class="k mono">Los 80 y los 90</div><p>Las canciones que te sabes de memoria, <em>a todo volumen</em>.</p></div>
+    <div class="cap" data-a=".61" data-b=".78"><div class="k mono">Más de doscientas noches después</div><p>La luz del fondo <em>sigue encendida</em>.</p></div>
+
+    <div class="mono" id="baja">Baja ↓</div>
+    <button class="mono" id="saltar">Saltar la bajada ⤓</button>
+    <div id="fogonazo"></div>
+
+    <div id="llegada">
+      <div class="duo">
+        <video id="directo" muted loop playsinline preload="metadata" poster="assets/img/directo-poster.jpg" aria-hidden="true">
+          <source src="assets/video/directo.mp4" type="video/mp4">
+        </video>
+        <i class="a"></i><i class="b"></i><i class="c"></i>
+      </div>
+      <div id="rx" aria-hidden="true"><span class="t">RX · SALA −1 · 80 kV</span><span class="b">D ▸ EN DIRECTO</span></div>
+      <h1 style="margin:0"><img class="neon" src="assets/img/logo-blanco.png" alt="El Sótano del Doctor"></h1>
+      <div class="lema mono">Pop‑rock español en directo · Murcia</div>
+      <div class="info">
+        <div class="prox" id="prox"></div>
+        <div class="btns"><a class="btn" id="cta1" href="#lista">Avísame antes que a nadie</a><a class="btn ghost" href="#cine">▶ Ver vídeos</a><button class="btn ghost" id="bajar">↓ Bajar la escalera</button></div>
+      </div>
+      <div class="cinta" aria-hidden="true"><div id="cinta"></div></div>
+    </div>
+  </div>
+</section>
+
+<main id="plantas">
+  <section class="planta hecha" id="historia" data-n="−1" data-t="La historia">
+    <div class="cab"><div class="n">−1</div><div><div class="tag mono">Planta −1</div><h2>La historia</h2>
+      <p>Empezó en Murcia en 2014. Esto es lo que ha pasado desde entonces, contado con los carteles que lo iban anunciando.</p></div></div>
+    <div class="trat arranque" style="--duo:linear-gradient(115deg,#ffc478,#ff3355);--sombra:#1a0508">
+      <video id="cinta-historia" muted loop playsinline preload="none" poster="assets/img/historia-poster.jpg" aria-hidden="true"><source src="assets/video/historia.mp4" type="video/mp4"></video>
+      <blockquote>Antes de los escenarios hubo un sótano.</blockquote>
+    </div>
+    <ol class="linea">
+    <li><div class="anio">2014</div><div class="hito"><h3>Se abre el sótano</h3><p>Juan Antonio Gómez y Fernando Caride montan la banda en Murcia. El 21 de junio ya hay cartel, y en el cartel, el nombre que no ha cambiado desde entonces.</p></div></li>
+    <li><div class="anio">2015</div><div class="hito"><h3>Los primeros bares</h3><p>El 29 de enero, a las nueve de la noche, en el Bar Kitsch. Así se empieza: cerca de la gente y con la barra a dos pasos.</p>
+      <div class="pruebas"><figure><img src="assets/img/carteles/2015-bar-kitsch.jpg" alt="Cartel del concierto en el Bar Kitsch" loading="lazy" decoding="async"><figcaption>Bar Kitsch · 29 de enero de 2015</figcaption></figure></div></div></li>
+    <li><div class="anio">2016</div><div class="hito"><h3>La primera vez en Ibiza</h3><p>En septiembre la banda cruza a Ibiza. Le coge el gusto: volverá una y otra vez.</p></div></li>
+    <li><div class="anio">2017</div><div class="hito"><h3>Gira con nombre</h3><p>Enero en La Puerta Falsa, una sala a la que siempre se vuelve. En verano, la primera gira con cartel propio: La Manga en agosto e Ibiza en septiembre.</p>
+      <div class="pruebas"><figure><img src="assets/img/carteles/2017-puerta-falsa.jpg" alt="Cartel del concierto en La Puerta Falsa" loading="lazy" decoding="async"><figcaption>La Puerta Falsa · 20 de enero de 2017</figcaption></figure><figure><img src="assets/img/carteles/2017-la-manga.jpg" alt="Cartel de la gira de 2017 en La Manga" loading="lazy" decoding="async"><figcaption>La Manga · 20 de agosto de 2017</figcaption></figure></div></div></li>
+    <li><div class="anio">2018</div><div class="hito"><h3>Fuera de casa</h3><p>Marzo en la Sala Revolver. El 30 de junio, la Sala Prince de Granada. La revista IndyRock lo cuenta.</p>
+      <div class="pruebas"><figure><img src="assets/img/carteles/2018-granada.jpg" alt="Cartel del concierto en la Sala Prince de Granada" loading="lazy" decoding="async"><figcaption>Sala Prince, Granada · 30 de junio de 2018</figcaption></figure><figure><img src="assets/img/carteles/2018-revolver.jpg" alt="Cartel del concierto en la Sala Revolver" loading="lazy" decoding="async"><figcaption>Sala Revolver · 3 de marzo de 2018</figcaption></figure></div></div></li>
+    <li><div class="anio">2019</div><div class="hito"><h3>La Plaza de Toros</h3><p>El 25 de mayo, en la Plaza de Toros de Murcia, el cartel lleva tres nombres: Hombres G, Danza Invisible y El Sótano del Doctor. En junio, Jerez de la Frontera.</p>
+      <div class="pruebas"><figure><img src="assets/img/carteles/2019-plaza-de-toros.jpg" alt="Cartel del concierto en la Plaza de Toros de Murcia" loading="lazy" decoding="async"><figcaption>Plaza de Toros de Murcia · 25 de mayo de 2019</figcaption></figure></div></div></li>
+    <li><div class="anio">2022</div><div class="hito"><h3>El año sin freno</h3><p>Murcia, Granada, Loja, Ibiza, Cabo de Palos, Alcantarilla… Es el año con más noches de todo el archivo.</p>
+      <div class="pruebas"><figure><div class="trat" style="--duo:linear-gradient(115deg,#bfe4ff,#2b6bff);--sombra:#04111c"><img src="assets/img/teatro-2022.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>Granada · noviembre de 2022</figcaption></figure></div></div></li>
+    <li><div class="anio">2024</div><div class="hito"><h3>Madrid, Cuenca y una plaza llena</h3><p>Marzo en Madrid y abril en Cuenca. Y en las Fiestas de Primavera de Murcia, la Plaza del Romea hasta arriba.</p>
+      <div class="pruebas"><figure><div class="trat" style="--duo:linear-gradient(115deg,#ffc478,#ff3355);--sombra:#1a0508;--luz:1.2"><img src="assets/img/cine-plaza-romea-2024.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>Plaza del Romea, Murcia · 2024</figcaption></figure></div></div></li>
+    <li><div class="anio">2026</div><div class="hito"><h3>En acústico y de gala</h3><p>En abril, el Palacio Pedreño de Cartagena, en acústico. En junio, el Real Casino de Murcia. Y en diciembre, Garaje Beat Club.</p></div></li>
+    <li><div class="anio">Hoy</div><div class="hito"><h3>Seguimos bajando</h3><p>El sótano sigue abierto y la escalera, también. Lo que viene se anuncia en la planta de abajo.</p>
+      <div class="pruebas"><figure><div class="trat" style="--luz:1.3"><img src="assets/img/carteles/teatro-romea.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>Teatro Romea, Murcia</figcaption></figure><div><a class="btn" href="#directo-s">Bajar a «Directo» ↓</a></div></div></div></li>
+    </ol>
+  </section>
+  <section class="planta hecha" id="directo-s" data-n="−2" data-t="Directo">
+    <div class="cab"><div class="n">−2</div><div><div class="tag mono">Planta −2</div><h2>Directo</h2>
+      <p>Donde hay un escenario, hay sótano. Las fechas que vienen y las noches que ya son historia.</p></div></div>
+
+    <h3 class="sub">Próximas noches</h3>
+    <div id="proximas"></div>
+
+    <div class="tira" tabindex="0" role="region" aria-label="Fotos de directo">
+      <figure><div class="trat" style="--duo:linear-gradient(115deg,#ffc478,#ff3355);--sombra:#1a0508"><img src="assets/img/humo-2023.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>En directo · 2023</figcaption></figure>
+      <figure><div class="trat" style="--luz:2.3"><img src="assets/img/granada-2023.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>Granada · octubre de 2023</figcaption></figure>
+      <figure><div class="trat" style="--duo:linear-gradient(115deg,#bfe4ff,#2b6bff);--sombra:#04111c"><img src="assets/img/teatro-2022.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>Granada · noviembre de 2022</figcaption></figure>
+      <figure><div class="trat" style="--duo:linear-gradient(115deg,#ffc478,#ff3355);--sombra:#1a0508"><img src="assets/img/silueta-2023.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>Murcia · octubre de 2023</figcaption></figure>
+      <figure><div class="trat" style="--luz:1.25"><img src="assets/img/plaza-2023.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 70%"></div><figcaption>Murcia · octubre de 2023</figcaption></figure>
+      <figure><div class="trat" style="--duo:linear-gradient(115deg,#bfe4ff,#2b6bff);--sombra:#04111c"><img src="assets/img/espalda-2023.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 30%"></div><figcaption>En directo · 2023</figcaption></figure>
+    </div>
+
+    <h3 class="sub">El archivo</h3>
+    <div class="cifras">
+      <div><b>+200</b><small>noches de directo</small></div>
+      <div><b id="n-lugares">0</b><small>lugares distintos</small></div>
+      <div><b>2014</b><small>el año en que empezó</small></div>
+    </div>
+    <div class="anios" id="anios" role="group" aria-label="Año"></div>
+    <ol class="noches" id="noches"></ol>
+    <p class="nota" id="nota-archivo"></p>
+    <div class="chips" id="por-lugar" role="group" aria-label="Noches por lugar"></div>
+  </section>
+  <section class="planta hecha" id="cine" data-n="−3" data-t="Sala de cine">
+    <div class="cab"><div class="n">−3</div><div><div class="tag mono">Planta −3</div><h2>Sala de cine</h2>
+      <p>Apaga la luz y sube el volumen. Medio minuto de cada noche, para abrir boca.</p></div></div>
+    <div class="cine">
+      <div class="pantalla" id="pantalla">
+        <video id="proyector" playsinline controls preload="none"></video>
+        <button class="tapa" id="tapa" type="button"><span class="trat"><img id="tapa-img" alt="" decoding="async"></span><b aria-hidden="true">▶</b><span id="tapa-t"></span></button>
+      </div>
+      <div class="cartelera" id="cartelera" role="group" aria-label="Vídeos"></div>
+    </div>
+  </section>
+  <section class="planta hecha" id="relatos" data-n="−4" data-t="Relatos">
+    <div class="cab"><div class="n">−4</div><div><div class="tag mono">Planta −4</div><h2>Relatos</h2>
+      <p>Lo que se ha escrito de estas noches. Y lo que falta por escribir, que es cosa tuya.</p></div></div>
+    <div id="cronicas-caja" hidden><h3 class="sub">Crónicas de la banda</h3><div class="cronicas" id="cronicas"></div></div>
+    <h3 class="sub">Lo han contado</h3>
+    <ul class="prensa" id="prensa"></ul>
+    <div class="vacio fin"><div><strong>¿Estuviste en alguna de estas noches?</strong><span>Cuéntanosla en cuatro líneas. Las mejores se quedarán a vivir en esta planta, con tu nombre.</span></div>
+      <a class="btn" data-correo="Mi noche en el sótano" data-cuerpo="Fue en (ciudad y año):\n\nLo que pasó aquella noche:\n\nPodéis publicarlo en la web de la banda: sí / no\n\nMi nombre, para firmarlo:\n">Escribir mi relato</a></div>
+  </section>
+  <section class="planta hecha" id="banda" data-n="−5" data-t="La banda">
+    <div class="cab"><div class="n">−5</div><div><div class="tag mono">Planta −5</div><h2>La banda</h2>
+      <p>Nueve nombres y un mismo sótano. Pasa la lupa por la foto: lo que se ve por dentro es lo mismo que suena por fuera.</p></div></div>
+    <div class="grupo" id="grupo" aria-hidden="true">
+      <div class="capa trat" style="--luz:1.25"><img src="assets/img/plaza-2023.jpg" alt="" loading="lazy" decoding="async"></div>
+      <div class="capa trat rx"><img src="assets/img/plaza-2023.jpg" alt="" loading="lazy" decoding="async"><i class="rayas"></i></div>
+      <div class="aro"></div>
+    </div>
+    <ul class="musicos">
+      <li><b>Juan Antonio Gómez</b><span>Voz y guitarra</span></li>
+      <li><b>Fernando Caride</b><span>Voz</span></li>
+      <li><b>Gerardo Zambudio</b><span>Guitarra</span></li>
+      <li><b>Juanjo Pelegrín</b><span>Guitarra</span></li>
+      <li><b>Javier Valverde</b><span>Bajo</span></li>
+      <li><b>Baltasar Abellán</b><span>Batería</span></li>
+      <li><b>Omali García</b><span>Teclados</span></li>
+      <li><b>Paco Jim</b><span>Saxo</span></li>
+      <li><b>Ginés Torres</b><span>Sonido</span></li>
+    </ul>
+  </section>
+  <section class="planta hecha" id="publico" data-n="−6" data-t="El público">
+    <div class="cab"><div class="n">−6</div><div><div class="tag mono">Planta −6</div><h2>El público</h2>
+      <p>La otra mitad de la banda. La que canta más fuerte.</p></div></div>
+    <div class="gente">
+      <div class="trat" style="--luz:1.15"><img src="assets/img/cine-plaza-romea-2024.jpg" alt="" loading="lazy" decoding="async"></div>
+      <div class="txt"><strong>Sin vosotros, esto sería un ensayo.</strong>
+        <p>¿Tenéis una foto de alguna de nuestras noches? Mandádnosla. Las que lleguen irán saliendo aquí, siempre con vuestro permiso.</p>
+        <p style="margin-top:22px"><a class="btn" data-correo="Mi foto en el sótano" data-cuerpo="Adjunto mi foto.\n\nDónde y cuándo fue:\n\nPodéis publicarla en la web de la banda: sí / no\n\nMi nombre:\n">Mandar mi foto</a></p></div>
+    </div>
+    <div class="muro" id="muro" hidden></div>
+  </section>
+  <section class="planta hecha" id="contratacion" data-n="−7" data-t="Contratación">
+    <div class="cab"><div class="n">−7</div><div><div class="tag mono">Planta −7</div><h2>Contratación</h2>
+      <p>Para llevarnos a tu sala, a tus fiestas o a tu festival. Dinos dónde y cuándo, y bajamos el sótano hasta allí.</p></div></div>
+
+    <h3 class="sub">Dos formatos</h3>
+    <div class="formatos">
+      <article class="formato"><div class="trat" style="--luz:2"><img src="assets/img/escenario-2023.jpg" alt="" loading="lazy" decoding="async"></div>
+        <div class="txt"><h3>Eléctrico</h3><p>La banda al completo y con todo enchufado. Para salas, plazas, fiestas y festivales.</p></div></article>
+      <article class="formato"><div class="trat" style="--duo:linear-gradient(115deg,#ffc478,#ff3355);--sombra:#1a0508"><img src="assets/img/acustica-2022.jpg" alt="" loading="lazy" decoding="async"></div>
+        <div class="txt"><h3>Acústico</h3><p>Las mismas canciones, más cerca. Para teatros, terrazas y noches pequeñas.</p></div></article>
+    </div>
+
+    <h3 class="sub">Lo que nos avala</h3>
+    <div class="avales">
+      <div><b>+200</b><small class="mono">noches de directo</small></div>
+      <div><div class="mono">Escenarios</div><p>Plaza de Toros de Murcia · Real Casino de Murcia · Las Noches del Malecón · Sala REM · Garaje Beat Club · Palacio Pedreño de Cartagena · Sala Prince de Granada</p></div>
+      <div><div class="mono">Hemos compartido cartel con</div><p>Hombres G · Danza Invisible · Viva Suecia · Un Pingüino en mi Ascensor</p></div>
+    </div>
+
+    <form id="pedir" novalidate>
+      <h3>Pídenos fecha</h3>
+      <fieldset><legend>¿Qué organizas?</legend><div class="ops"><label><input type="radio" name="tipo" value="Sala o club" checked><i>Sala o club</i></label><label><input type="radio" name="tipo" value="Festival"><i>Festival</i></label><label><input type="radio" name="tipo" value="Fiestas populares"><i>Fiestas populares</i></label><label><input type="radio" name="tipo" value="Evento privado"><i>Evento privado</i></label><label><input type="radio" name="tipo" value="Evento de empresa"><i>Evento de empresa</i></label></div></fieldset>
+      <fieldset><legend>Formato</legend><div class="ops"><label><input type="radio" name="formato" value="Eléctrico"><i>Eléctrico</i></label><label><input type="radio" name="formato" value="Acústico"><i>Acústico</i></label><label><input type="radio" name="formato" value="Aconsejadme" checked><i>Aconsejadme</i></label></div></fieldset>
+      <label><span>Fecha (si la hay)</span><input type="date" name="fecha" id="p-fecha"></label>
+      <label><span>Ciudad *</span><input type="text" name="ciudad" required autocomplete="address-level2"></label>
+      <label><span>Aforo aproximado</span><select name="aforo"><option value="">Sin decidir</option><option>Menos de 200</option><option>De 200 a 500</option><option>De 500 a 1.500</option><option>Más de 1.500</option></select></label>
+      <label><span>Tu nombre *</span><input type="text" name="nombre" required autocomplete="name"></label>
+      <label class="ancho"><span>Correo o teléfono para responderte *</span><input type="text" name="contacto" required autocomplete="email" inputmode="email"></label>
+      <label class="ancho"><span>Cuéntanos algo más</span><textarea name="mensaje"></textarea></label>
+      <div class="pie"><button class="btn rojo" type="submit">Pedir presupuesto</button><span class="nota" id="pedir-nota" style="margin:0">Solo usaremos estos datos para responderte (<a href="privacidad.html">privacidad</a>).</span></div>
+      <output id="pedir-ok" role="status"></output>
+    </form>
+  </section>
+  <section class="planta hecha" id="lista" data-n="−8" data-t="La lista de espera">
+    <div class="cab"><div class="n">−8</div><div><div class="tag mono">Planta −8</div><h2>La lista de espera</h2>
+      <p>La última planta. Apúntate y te enterarás de cada fecha antes que nadie. Solo te escribiremos para eso.</p></div></div>
+    <form id="apuntar" novalidate>
+      <label><span>Tu correo *</span><input type="email" name="correo" required autocomplete="email" inputmode="email"></label>
+      <label><span>Tu ciudad</span><input type="text" name="ciudad" autocomplete="address-level2"></label>
+      <button class="btn rojo" type="submit">Apúntame</button>
+      <output id="apuntar-ok" role="status"></output>
+    </form>
+    <p class="nota">Al pulsar se abre tu programa de correo con el mensaje ya escrito. Cómo tratamos tus datos: <a href="privacidad.html">privacidad</a>.</p>
+  </section>
+</main>
+
+<footer>
+  <a href="#descenso" aria-label="Volver a la portada"><img src="assets/img/logo-blanco.png" alt="El Sótano del Doctor" loading="lazy"></a>
+  <nav aria-label="Plantas" id="pie-plantas"></nav>
+  <div class="mono">Murcia<a id="pie-correo"></a><a href="https://www.facebook.com/elsotanodeldoctor" target="_blank" rel="noopener">Facebook</a></div>
+  <div class="legal">© <span id="pie-anio">2026</span> El Sótano del Doctor · <a href="privacidad.html">Privacidad</a> · <a href="#descenso">Subir a la calle ↑</a></div>
+</footer>
+
+<!-- El menú: el panel de un ascensor -->
+<div id="ascensor" role="dialog" aria-modal="true" aria-label="Plantas" aria-hidden="true">
+  <div class="panel">
+    <header><div class="visor" id="visor">0</div><button class="mono" id="cerrar">Cerrar ✕</button></header>
+    <nav id="botonera"></nav>
+  </div>
+</div>
+
+<script>
+/* ═════ Configuración que cambia con cada concierto ═════
+   PROXIMAS: los conciertos por venir. La portada enseña el primero (sala, ciudad, cuenta atrás
+   y botón de entradas) y la planta «Directo» los lista todos. Cuando pasa la fecha, bajan solos al archivo.
+   Ejemplo (inventado):  { fecha:'2099-12-31', hora:'22:00', sala:'Sala de ejemplo', ciudad:'Ciudad', entradas:'https://…' }
+   Sin «hora» no se enseña la cuenta atrás; sin «entradas», el botón lleva a la planta «Directo».  */
+const PROXIMAS = [
+];
+/* CONTACTO: a dónde llegan las solicitudes de «Contratación». Sin correo, el formulario no envía nada. */
+const CONTACTO = { email: 'elsotanodeldoctor@gmail.com' };
+/* CLIPS: la cartelera de la «Sala de cine». Cada uno es assets/video/<id>.mp4 con su fotograma assets/img/cine-<id>.jpg */
+const CLIPS = [
+  { id: 'trips-2024', titulo: 'Trips', pie: '2024' },
+  { id: 'plaza-romea-2024', titulo: 'Plaza del Romea', pie: 'Fiestas de Primavera · 2024' },
+  { id: 'alcantarilla-2022', titulo: 'Alcantarilla', pie: '2022' },
+  { id: 'desde-casa', titulo: 'Desde casa', pie: 'Cada uno en la suya' },
+];
+/* PRENSA: [medio, cuándo, de qué va, enlace] */
+const PRENSA = [
+  ['Las Gastrocrónicas', 'Junio de 2026', 'La noche del Real Casino de Murcia', 'https://lasgastrocronicas.com/el-sotano-del-doctor-desvela-su-identidad-en-una-noche-historica-y-hace-vibrar-los-cimientos-del-real-casino/'],
+  ['Cartagena Actualidad', 'Abril de 2026', 'El acústico del Palacio Pedreño', 'https://www.cartagenaactualidad.com/articulo/sociedad-y-cultura/sotano-doctor-lleva-pop-espanol-80-centro-cultural-fundacion-cajamurcia-cartagena/20260423114935213727.html'],
+  ['La Culturería', '', 'Las Noches del Malecón', 'https://www.lacultureria.com/el-sotano-del-doctor-versionando-la-musica-espanola-en-las-noches-del-malecon/'],
+  ['Murcia Economía', '', 'Siete magníficos hechos en Murcia', 'https://murciaeconomia.com/archive/69137/el-sotano-del-doctor-7-magnificos-made-in-murcia'],
+  ['IndyRock', '2018', 'La Sala Prince de Granada', 'https://indyrock.es/elsotanodeldoctor.htm'],
+];
+/* CRONICAS: las que escriba la banda. { fecha:'2027-01-30', titulo:'…', texto:'…' }. Vacío, el bloque no se enseña. */
+const CRONICAS = [
+];
+/* MURO: fotos que mande el público y tengan permiso. Rutas dentro de assets/img/. Vacío, no se enseña. */
+const MURO = [
+];
+/* ARCHIVO: [fecha, lugar, sala o detalle]. Sale de las fotos fechadas de la banda y de los carteles; revisar y completar. */
+const ARCHIVO = [
+  ["2026-12-05", "Murcia", "Garaje Beat Club"],
+  ["2026-08-27", "Cabo de Palos"],
+  ["2026-07-30", "Sierra Nevada"],
+  ["2026-07-17", "Puerto de Mazarrón"],
+  ["2026-06-05", "Murcia", "Real Casino"],
+  ["2026-04-24", "Cartagena", "Palacio Pedreño"],
+  ["2026-04-11", "Murcia"],
+  ["2026-04-07", "Murcia"],
+  ["2025-11-29", "Murcia"],
+  ["2025-09-28", "Murcia"],
+  ["2025-09-27", "Santomera"],
+  ["2025-06-27", "Murcia"],
+  ["2025-06-22", "La Alcayna"],
+  ["2025-05-12", "El Palmar"],
+  ["2025-01-31", "Ibiza"],
+  ["2024-12-27", "Murcia"],
+  ["2024-12-22", "Murcia"],
+  ["2024-12-18", "Murcia"],
+  ["2024-11-09", "Murcia"],
+  ["2024-08-31", "Ibiza", "Cala San Vicente"],
+  ["2024-08-22", "Cabo de Palos"],
+  ["2024-06-08", "Murcia"],
+  ["2024-06-01", "El Palmar"],
+  ["2024-04-13", "Cuenca"],
+  ["2024-03-26", "Madrid"],
+  ["2024-02-03", "Murcia"],
+  ["2024-01-26", "Murcia"],
+  ["2023-11-30", "El Palmar"],
+  ["2023-10-28", "Granada"],
+  ["2023-10-05", "Murcia"],
+  ["2023-09-14", "Murcia"],
+  ["2023-08-24", "Cabo de Palos"],
+  ["2023-04-29", "Murcia"],
+  ["2023-04-16", "Murcia"],
+  ["2023-04-13", "Murcia"],
+  ["2023-03-25", "Murcia"],
+  ["2023-02-25", "Murcia"],
+  ["2022-12-24", "Murcia"],
+  ["2022-11-05", "Granada"],
+  ["2022-10-22", "Murcia"],
+  ["2022-09-17", "Loja"],
+  ["2022-09-11", "El Palmar"],
+  ["2022-09-04", "Ibiza", "Cala San Vicente"],
+  ["2022-08-25", "Cabo de Palos"],
+  ["2022-07-26", "Santiago de la Ribera"],
+  ["2022-06-25", "El Palmar"],
+  ["2022-06-18", "Murcia"],
+  ["2022-06-10", "Murcia"],
+  ["2022-05-26", "Alcantarilla"],
+  ["2022-05-14", "Murcia"],
+  ["2022-05-07", "Murcia"],
+  ["2022-04-22", "Murcia"],
+  ["2022-04-19", "Murcia"],
+  ["2022-04-01", "Murcia"],
+  ["2022-03-26", "Murcia"],
+  ["2021-12-18", "La Alcayna"],
+  ["2021-11-30", "Murcia"],
+  ["2021-11-28", "Murcia"],
+  ["2021-07-10", "Molina de Segura"],
+  ["2021-06-08", "Murcia"],
+  ["2020-07-09", "Murcia"],
+  ["2020-07-04", "Murcia"],
+  ["2019-12-27", "Murcia"],
+  ["2019-12-14", "Murcia"],
+  ["2019-08-30", "La Manga"],
+  ["2019-08-25", "Santiago de la Ribera"],
+  ["2019-06-22", "Jerez de la Frontera"],
+  ["2019-05-26", "La Alcayna"],
+  ["2019-05-25", "Murcia", "Plaza de Toros"],
+  ["2019-05-23", "La Alcayna"],
+  ["2019-05-12", "Murcia"],
+  ["2019-04-22", "Murcia"],
+  ["2018-12-28", "Murcia"],
+  ["2018-08-19", "La Manga", "Chiringuito 7.5"],
+  ["2018-07-16", "Orihuela"],
+  ["2018-06-30", "Granada", "Sala Prince"],
+  ["2018-05-10", "Murcia"],
+  ["2018-04-21", "Molina de Segura"],
+  ["2018-03-03", "Murcia", "Sala Revolver"],
+  ["2018-01-13", "Ibiza", "Ses Salines"],
+  ["2017-09-01", "Ibiza"],
+  ["2017-08-20", "La Manga", "Chiringuito 7.5"],
+  ["2017-05-27", "La Alcayna"],
+  ["2017-01-20", "Murcia", "La Puerta Falsa"],
+  ["2016-10-15", "El Palmar"],
+  ["2016-09-02", "Ibiza", "San Antonio"],
+  ["2016-05-21", "Torre-Pacheco"],
+  ["2016-02-06", "Murcia"]
+];
+const HOY = new Date(); HOY.setHours(0, 0, 0, 0);
+const dia = f => { const [a, m, d] = f.split('-').map(Number); return new Date(a, m - 1, d); };
+const FUTURAS = PROXIMAS.filter(q => dia(q.fecha) >= HOY).sort((a, b) => a.fecha.localeCompare(b.fecha));
+const PASADAS = [...PROXIMAS.filter(q => dia(q.fecha) < HOY).map(q => [q.fecha, q.ciudad, q.sala]), ...ARCHIVO].sort((a, b) => b[0].localeCompare(a[0]));
+const PROXIMO = FUTURAS[0] || null;
+const CIUDADES = ['Murcia','Ibiza','Granada','Madrid','Jerez de la Frontera','Cuenca','Cartagena','Cabo de Palos','La Manga','Molina de Segura','Orihuela','Loja','Puerto de Mazarrón','Sierra Nevada'];
+const PLANTAS = [['0','Portada','descenso',''],['−1','La historia','historia','Cómo empezó'],['−2','Directo','directo-s','Fechas y archivo'],['−3','Sala de cine','cine','Vídeos'],
+  ['−4','Relatos','relatos','Prensa y relatos'],['−5','La banda','banda','Quién es quién'],['−6','El público','publico','Vuestras fotos'],['−7','Contratación','contratacion','Llévanos'],['−8','La lista de espera','lista','Entérate antes']];
+
+const $ = s => document.querySelector(s);
+let recuerda = null; try { recuerda = localStorage.getItem('esdd.bajada'); } catch (e) {}
+let quieto = matchMedia('(prefers-reduced-motion: reduce)').matches && recuerda !== '1';
+document.body.classList.toggle('quieto', quieto);
+const seccion = $('#descenso'), c = $('#tunel'), x = c.getContext('2d'), video = $('#directo'), llegada = $('#llegada');
+const caps = [...document.querySelectorAll('.cap')], franja = $('#rx');
+let W, H; const D = Math.min(devicePixelRatio || 1, 2);
+function medir(){ W = c.width = c.clientWidth * D; H = c.height = c.clientHeight * D; }
+addEventListener('resize', medir); medir();
+if ('ResizeObserver' in window) new ResizeObserver(medir).observe(c);
+
+/* Próximo concierto */
+(function(){
+  const el = $('#prox');
+  if (!PROXIMO){ el.innerHTML = '<small class="mono">Próximas noches</small><strong>Próximas fechas, por anunciar</strong>'; return; }
+  const cuando = dia(PROXIMO.fecha).toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  el.innerHTML = `<small class="mono">Próxima noche · ${cuando}</small><strong>${[PROXIMO.sala, PROXIMO.ciudad].filter(Boolean).join(', ')}</strong><div class="cuenta" id="cuenta"></div>`;
+  const cta = $('#cta1'); if (PROXIMO.entradas){ cta.textContent = 'Comprar entradas'; cta.href = PROXIMO.entradas; cta.target = '_blank'; cta.rel = 'noopener'; } else { cta.textContent = 'Ver las fechas'; cta.href = '#directo-s'; }
+  const cu = $('#cuenta');
+  if (!/^\d{1,2}:\d{2}$/.test(PROXIMO.hora || '')){ cu.remove(); return; }
+  const fin = new Date(`${PROXIMO.fecha}T${PROXIMO.hora.padStart(5, '0')}:00`);
+  const tic = () => { let s = Math.max(0, (fin - Date.now()) / 1000 | 0); const d = s/86400|0, h = (s%86400)/3600|0, m = (s%3600)/60|0; s %= 60;
+    cu.innerHTML = [[d,'Días'],[h,'Horas'],[m,'Min'],[s,'Seg']].map(([v,l]) => `<div>${String(v).padStart(2,'0')}<i>${l}</i></div>`).join(''); };
+  tic(); setInterval(tic, 1000);
+})();
+{ const l = CIUDADES.map(p => p + ' ✚ ').join(''); $('#cinta').textContent = l + l; }
+
+/* El descenso: el progreso sale de cuánto se ha bajado dentro de la sección */
+const sm = (a, b, v) => Math.max(0, Math.min(1, (v - a) / (b - a)));
+let p = quieto ? 1 : 0, mx = null, sx = innerWidth * .3, ocioso, sonando = false;
+addEventListener('pointermove', e => { mx = e.clientX; clearTimeout(ocioso); ocioso = setTimeout(() => mx = null, 2500); });
+function pintar(ms){
+  const r = seccion.getBoundingClientRect(), alto = r.height - innerHeight, visible = r.bottom > 0;
+  const meta = quieto ? 1 : alto > 0 ? Math.max(0, Math.min(1, -r.top / alto)) : 1;
+  if (!visible && p === meta){            // la portada ya quedó arriba: no hay nada que pintar
+    document.body.classList.add('fuera'); if (sonando){ sonando = false; video.pause(); }
+    requestAnimationFrame(pintar); return;
+  }
+  p += (meta - p) * .1; if (Math.abs(meta - p) < .0005) p = meta;
+  const e = sm(.86, .93, p);
+  if (visible && e < 1){
+    x.fillStyle = '#050506'; x.fillRect(0, 0, W, H);
+    const cx = W / 2, cy = H * .52, N = 24, viaje = p * 22, luz = Math.pow(Math.min(1, p / .86), 2.1);
+    const g = x.createRadialGradient(cx, cy, 0, cx, cy, Math.max(W, H) * (.07 + luz * .95));
+    g.addColorStop(0, `rgba(255,214,150,${.3 + luz * .7})`); g.addColorStop(.35, `rgba(255,60,85,${.07 + luz * .4})`); g.addColorStop(1, 'rgba(0,0,0,0)');
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+    const ancho = W < H ? .44 : .34; let prev = null;
+    for (let i = N; i >= 0; i--){
+      const z = (((i - viaje) % N) + N) % N + .3, s = 1.5 / z, w = W * ancho * s, h = H * .42 * s, yo = H * .05 * (1 - Math.min(1, s));
+      const a = Math.min(1, z / 2.2) * Math.max(0, 1 - z / N);
+      x.strokeStyle = `rgba(240,205,160,${a * .85})`; x.lineWidth = Math.max(1, 1.6 * D * s); x.strokeRect(cx - w, cy + yo - h, w * 2, h * 2);
+      x.fillStyle = `rgba(255,196,120,${a * .05})`; x.fillRect(cx - w, cy + yo + h * .82, w * 2, h * .18);
+      if (prev && Math.abs(prev.z - z) < 1.5){ x.strokeStyle = `rgba(240,205,160,${a * .18})`; x.lineWidth = D;
+        for (const [qx, qy] of [[-1,-1],[1,-1],[-1,1],[1,1]]){ x.beginPath(); x.moveTo(cx + qx * w, cy + yo + qy * h); x.lineTo(cx + qx * prev.w, cy + prev.yo + qy * prev.h); x.stroke(); } }
+      prev = { w, h, yo, z };
+    }
+  }
+  caps.forEach(el => { const a = +el.dataset.a, b = +el.dataset.b, o = Math.min(sm(a, a + .04, p), 1 - sm(b - .04, b, p));
+    el.style.opacity = o; el.style.transform = `translate(-50%,-50%) scale(${.94 + o * .06 + sm(a, b, p) * .08})`; });
+  $('#fogonazo').style.opacity = sm(.78, .86, p) * (1 - e);
+  llegada.style.opacity = e; llegada.classList.toggle('on', e > .6); llegada.inert = e < .6;
+  $('#num').textContent = p < .28 ? '0' : p < .62 ? '−½' : '−1';
+  $('#prof').textContent = 'Profundidad ' + (Math.min(1, p / .86) * 3.2).toFixed(1).replace('.', ',') + ' m';
+  $('#punto').style.top = `calc(${Math.min(1, p / .86) * 100}% - 6px)`;
+  const fuera = 1 - sm(.8, .86, p); document.querySelector('.planta-ind').style.opacity = fuera; document.querySelector('.hud').style.opacity = fuera * .75;
+  $('#baja').style.opacity = 1 - sm(0, .05, p); $('#saltar').style.opacity = p > .8 ? 0 : ''; $('#saltar').style.pointerEvents = p > .8 ? 'none' : '';
+  document.body.classList.toggle('fuera', !visible);
+  // el vídeo solo corre cuando se está llegando o se ha llegado
+  const debe = visible && p > .7 && !quieto;
+  if (debe !== sonando){ sonando = debe; debe ? video.play().catch(() => {}) : video.pause(); }
+  // la franja de rayos X barre sola; con el ratón, lo sigue
+  const solo = innerWidth * (quieto ? .3 : .5 + .42 * Math.sin(ms / 1000 * .45)); sx += ((mx ?? solo) - sx) * .08; franja.style.setProperty('--sx', sx + 'px');
+  requestAnimationFrame(pintar);
+}
+requestAnimationFrame(pintar);
+$('#bajar').onclick = () => { quieto = false; document.body.classList.remove('quieto'); try { localStorage.setItem('esdd.bajada', '1'); } catch (e) {}
+  p = 0; medir(); scrollTo({ top: 0, behavior: 'auto' }); };
+$('#saltar').onclick = () => { const r = seccion.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + (r.height - innerHeight) * .97, behavior: 'auto' }); };
+
+/* Utilidades */
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const correo = (asunto, cuerpo) => `mailto:${CONTACTO.email}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo || '')}`;
+const alVer = (el, fn, margen) => { new IntersectionObserver(es => es.forEach(e => fn(e.isIntersecting)), { rootMargin: margen || '0px' }).observe(el); };
+document.querySelectorAll('[data-correo]').forEach(a => { a.href = correo(a.dataset.correo, (a.dataset.cuerpo || '').replace(/\\n/g, '\n')); });
+
+/* Planta −1 · La historia */
+(function(){
+  const cinta = $('#cinta-historia');
+  alVer(cinta, ve => { if (ve && !quieto) cinta.play().catch(() => {}); else cinta.pause(); });
+})();
+
+/* Planta −3 · Sala de cine */
+(function(){
+  const v = $('#proyector'), caja = $('#pantalla'), lista = $('#cartelera'); let actual = 0;
+  lista.innerHTML = CLIPS.map((c, i) => `<button type="button" data-i="${i}" aria-pressed="false"><span class="trat"><img src="assets/img/cine-${c.id}.jpg" alt="" loading="lazy" decoding="async"></span><span><b>${esc(c.titulo)}</b><small>${esc(c.pie)}</small></span></button>`).join('');
+  function elegir(i, sonar){
+    actual = i; const c = CLIPS[i];
+    lista.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+    $('#tapa-img').src = `assets/img/cine-${c.id}.jpg`; $('#tapa-t').innerHTML = `${esc(c.titulo)}<small>${esc(c.pie)}</small>`;
+    $('#tapa').setAttribute('aria-label', `Reproducir: ${c.titulo}, ${c.pie}`);
+    if (sonar){ v.src = `assets/video/${c.id}.mp4`; v.poster = `assets/img/cine-${c.id}.jpg`; caja.classList.add('suena'); v.play().catch(() => { if (v.paused) caja.classList.remove('suena'); }); v.focus({ preventScroll: true }); }
+    else { v.pause(); v.removeAttribute('src'); v.load(); caja.classList.remove('suena'); }
+  }
+  $('#tapa').onclick = () => elegir(actual, true);
+  lista.addEventListener('click', e => { const b = e.target.closest('button'); if (b) elegir(+b.dataset.i, true); });
+  v.addEventListener('ended', () => elegir((actual + 1) % CLIPS.length, actual + 1 < CLIPS.length));
+  alVer(caja, ve => { if (!ve && !v.paused) v.pause(); });
+  elegir(0, false);
+})();
+
+/* Planta −4 · Relatos */
+(function(){
+  $('#prensa').innerHTML = PRENSA.map(([medio, cuando, que, url]) => `<li><a href="${esc(url)}" target="_blank" rel="noopener"><small>${esc(medio)}${cuando ? ' · ' + esc(cuando) : ''}</small><b>${esc(que)}</b><i>Leer ↗</i></a></li>`).join('');
+  if (CRONICAS.length){
+    $('#cronicas-caja').hidden = false;
+    $('#cronicas').innerHTML = CRONICAS.map(c => `<article><time datetime="${esc(c.fecha)}">${dia(c.fecha).toLocaleDateString('es-ES', { dateStyle: 'long' })}</time><h4>${esc(c.titulo)}</h4><p>${esc(c.texto)}</p></article>`).join('');
+  }
+})();
+
+/* Planta −5 · La banda: la lupa de rayos X sigue al dedo o al ratón; sola, pasea */
+(function(){
+  const g = $('#grupo'); let x = .5, y = .46, mx = .5, my = .46, mano = false, t, viva = false;
+  const mover = e => { const r = g.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width; my = (e.clientY - r.top) / r.height; mano = true; clearTimeout(t); t = setTimeout(() => mano = false, 2500); };
+  g.addEventListener('pointermove', mover); g.addEventListener('pointerdown', mover);
+  g.addEventListener('pointerleave', () => mano = false);
+  function paso(ms){
+    if (!viva) return;
+    if (!mano && !quieto){ mx = .5 + .36 * Math.sin(ms / 2300); my = .5 + .2 * Math.cos(ms / 3100); }
+    x += (mx - x) * .1; y += (my - y) * .1;
+    g.style.setProperty('--x', (x * 100).toFixed(2) + '%'); g.style.setProperty('--y', (y * 100).toFixed(2) + '%');
+    requestAnimationFrame(paso);
+  }
+  alVer(g, ve => { if (ve && !viva){ viva = true; requestAnimationFrame(paso); } else if (!ve) viva = false; });
+})();
+
+/* Planta −6 · El público */
+(function(){
+  if (!MURO.length) return;
+  const m = $('#muro'); m.hidden = false;
+  m.innerHTML = MURO.map(f => `<div class="trat"><img src="assets/img/${esc(f)}" alt="" loading="lazy" decoding="async"></div>`).join('');
+})();
+
+/* Planta −8 · La lista de espera */
+(function(){
+  const f = $('#apuntar'), ok = $('#apuntar-ok');
+  f.addEventListener('input', e => e.target.removeAttribute('aria-invalid'));
+  f.addEventListener('submit', e => {
+    e.preventDefault(); ok.classList.add('ver');
+    const c = f.correo.value.trim(), ciudad = f.ciudad.value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c)){ f.correo.setAttribute('aria-invalid', 'true'); f.correo.focus(); ok.textContent = 'Necesitamos un correo válido para poder avisarte.'; return; }
+    location.href = correo('Apúntame a la lista de espera', `Quiero enterarme de las próximas fechas de El Sótano del Doctor.\n\nMi correo: ${c}\nMi ciudad: ${ciudad || 'sin decir'}`);
+    ok.textContent = `Debería haberse abierto tu programa de correo: pulsa «Enviar» y estás dentro.\nSi no se ha abierto, escríbenos a ${CONTACTO.email} y te apuntamos.`;
+  });
+})();
+
+/* Pie y aparición de los bloques */
+(function(){
+  $('#pie-plantas').innerHTML = PLANTAS.map(([n, t, id]) => `<a href="#${id}">${n} · ${t}</a>`).join('');
+  const pc = $('#pie-correo'); pc.textContent = CONTACTO.email; pc.href = 'mailto:' + CONTACTO.email;
+  $('#pie-anio').textContent = new Date().getFullYear();
+  if (quieto || !('IntersectionObserver' in window)) return;
+  const ojo2 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('visto'); ojo2.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.linea>li, .formato, .musicos li, .prensa li, .gente, .cine, .avales, #pedir, .vacio, .cifras').forEach(el => { el.classList.add('rev'); ojo2.observe(el); });
+})();
+
+/* Planta −2 · Directo */
+(function(){
+  const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'], semana = new Intl.DateTimeFormat('es-ES', { weekday: 'long' }), mesLargo = new Intl.DateTimeFormat('es-ES', { month: 'long' });
+  const prox = $('#proximas');
+  if (FUTURAS.length) prox.innerHTML = '<ol class="fechas">' + FUTURAS.map(q => { const d = dia(q.fecha);
+    return `<li><div class="d">${String(d.getDate()).padStart(2, '0')}<small>${semana.format(d)} · ${mesLargo.format(d)} de ${d.getFullYear()}</small></div>
+      <div><strong>${esc(q.sala || q.ciudad)}</strong><span>${esc([q.sala && q.ciudad, q.hora].filter(Boolean).join(' · '))}</span></div>
+      ${q.entradas ? `<a class="btn" href="${esc(q.entradas)}" target="_blank" rel="noopener">Entradas</a>` : '<span>Entradas, pronto</span>'}</li>`; }).join('') + '</ol>';
+  else prox.innerHTML = '<div class="vacio"><div><strong>Todavía no hay fechas anunciadas.</strong><span>En cuanto se confirme la primera, aparecerá aquí con su botón de entradas.</span></div><a class="btn" href="#lista">Avísame antes que a nadie</a></div>';
+
+  const lugares = {}; PASADAS.forEach(n => lugares[n[1]] = (lugares[n[1]] || 0) + 1);
+  $('#n-lugares').textContent = Object.keys(lugares).length;
+  $('#por-lugar').innerHTML = Object.entries(lugares).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([l, n]) => `<span>${l}<b>${n}</b></span>`).join('');
+  const anios = [...new Set(PASADAS.map(n => n[0].slice(0, 4)))], cont = $('#anios'), lista = $('#noches');
+  cont.innerHTML = anios.map(a => `<button type="button" aria-pressed="false">${a}</button>`).join('');
+  function ver(a){
+    cont.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.textContent === a));
+    lista.innerHTML = PASADAS.filter(n => n[0].startsWith(a)).map(n => { const d = dia(n[0]);
+      return `<li><time datetime="${n[0]}">${String(d.getDate()).padStart(2, '0')} ${MESES[d.getMonth()]}</time><b>${n[1]}</b>${n[2] ? `<span>${n[2]}</span>` : ''}</li>`; }).join('');
+  }
+  cont.addEventListener('click', e => { if (e.target.tagName === 'BUTTON') ver(e.target.textContent); });
+  ver(anios[0]);
+  $('#nota-archivo').textContent = `Aquí están las ${PASADAS.length} noches de las que guardamos foto o cartel, de ${anios[anios.length - 1]} a ${anios[0]}. Faltan muchas: el archivo sigue creciendo.`;
+})();
+
+/* Planta −7 · Contratación */
+(function(){
+  const f = $('#pedir'), ok = $('#pedir-ok'), hoy = new Date();
+  $('#p-fecha').min = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, '0')}-${String(hoy.getDate()).padStart(2, '0')}`;
+  if (CONTACTO.email) $('#pedir-nota').innerHTML += ` También puedes escribirnos a <a href="mailto:${CONTACTO.email}">${CONTACTO.email}</a>.`;
+  f.addEventListener('input', e => e.target.removeAttribute('aria-invalid'));
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const v = Object.fromEntries(new FormData(f)), faltan = [...f.querySelectorAll('[required]')].filter(c => !c.value.trim());
+    f.querySelectorAll('[aria-invalid]').forEach(c => c.removeAttribute('aria-invalid'));
+    ok.classList.add('ver');
+    if (faltan.length){ faltan.forEach(c => c.setAttribute('aria-invalid', 'true')); faltan[0].focus(); ok.textContent = 'Falta algún dato: revisa los campos marcados.'; return; }
+    const texto = [`Solicitud de contratación · El Sótano del Doctor`, ``, `Qué: ${v.tipo}`, `Formato: ${v.formato}`, `Fecha: ${v.fecha ? dia(v.fecha).toLocaleDateString('es-ES', { dateStyle: 'full' }) : 'sin decidir'}`,
+      `Ciudad: ${v.ciudad}`, `Aforo: ${v.aforo || 'sin decidir'}`, ``, `De: ${v.nombre}`, `Responder a: ${v.contacto}`, v.mensaje ? `\n${v.mensaje}` : ''].join('\n').trim();
+    if (CONTACTO.email){
+      location.href = `mailto:${CONTACTO.email}?subject=${encodeURIComponent('Contratación · ' + v.ciudad)}&body=${encodeURIComponent(texto)}`;
+      ok.textContent = `Debería haberse abierto tu programa de correo con la solicitud ya escrita: solo queda pulsar «Enviar».\nSi no se ha abierto, copia este texto y mándalo a ${CONTACTO.email}\n\n` + texto;
+    } else ok.textContent = 'BORRADOR · El buzón de la banda aún no está conectado, así que esta solicitud no se ha enviado a nadie.\n\n' + texto;
+  });
+})();
+
+/* El ascensor */
+const asc = $('#ascensor'), llamar = $('#llamar'), bot = $('#botonera');
+bot.innerHTML = PLANTAS.map(([n, t, id, s]) => `<a href="#${id}" data-id="${id}"><b>${n}</b><span>${t}</span><small>${s}</small></a>`).join('');
+const fondo = [$('#nav'), seccion, $('#plantas'), document.querySelector('footer')];
+function abrir(v){ asc.classList.toggle('abierto', v); asc.setAttribute('aria-hidden', !v); llamar.setAttribute('aria-expanded', v); document.body.style.overflow = v ? 'hidden' : '';
+  fondo.forEach(x => x.inert = v); if (v) (bot.querySelector('.aqui') || bot.querySelector('a')).focus(); else llamar.focus({ preventScroll: true }); }
+llamar.onclick = () => abrir(true); $('#cerrar').onclick = () => abrir(false);
+asc.addEventListener('click', e => { if (e.target === asc || e.target.closest('a')) abrir(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && asc.classList.contains('abierto')) abrir(false); });
+function enPlanta(id){ const pl = PLANTAS.find(q => q[2] === id); if (!pl) return; $('#llamar-n').textContent = pl[0]; $('#llamar-t').textContent = pl[1] === 'Portada' ? 'Plantas' : pl[1]; $('#visor').textContent = pl[0]; llamar.setAttribute('aria-label', `Menú de plantas. Estás en la ${pl[0]}: ${pl[1]}`);
+  bot.querySelectorAll('a').forEach(a => a.classList.toggle('aqui', a.dataset.id === id)); }
+const ojo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) enPlanta(e.target.id); }), { rootMargin: '-45% 0px -45% 0px' });
+[seccion, ...document.querySelectorAll('.planta')].forEach(s => ojo.observe(s)); enPlanta('descenso');
+</script>
+</body>
+</html>
