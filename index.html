@@ -8,7 +8,10 @@
 <meta name="theme-color" content="#050506">
 <meta property="og:title" content="El Sótano del Doctor">
 <meta property="og:description" content="Baja al sótano. Pop‑rock español en directo desde Murcia.">
-<meta property="og:image" content="https://idoctor2000.github.io/elsotanodeldoctor-web/assets/img/directo-poster.jpg">
+<meta property="og:image" content="https://idoctor2000.github.io/elsotanodeldoctor-web/assets/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://idoctor2000.github.io/elsotanodeldoctor-web/">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/img/favicon.png">
@@ -67,12 +70,15 @@
   /* ───────── La llegada · el directo ───────── */
   #llegada{position:absolute;inset:0;z-index:5;opacity:0;pointer-events:none;background:#06050a}
   #llegada.on{pointer-events:auto}
-  .duo{position:absolute;inset:0;isolation:isolate;overflow:hidden}
-  .duo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;filter:contrast(1.2) brightness(1.55)}
+  .duo{position:absolute;inset:0;isolation:isolate;overflow:hidden;background:#000}
+  .duo img{position:absolute;left:50%;top:50%;width:min(max(100vw,150vh),185vh);max-width:none;height:auto;translate:-50% -42%;
+            filter:grayscale(1) contrast(1.1) brightness(1.42);animation:respira 26s ease-in-out infinite alternate;
+            -webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+  @keyframes respira{to{scale:1.05}}
   .duo i{position:absolute;inset:0}
   .duo .a{background:linear-gradient(115deg,#ff3355 5%,#7a2bff 55%,#2b6bff 100%);mix-blend-mode:multiply}
   .duo .b{background:#12061f;mix-blend-mode:lighten}
-  .duo .c{background:radial-gradient(ellipse at 50% 42%,rgba(6,5,10,.5) 0,transparent 55%),linear-gradient(rgba(6,5,10,.55) 0,transparent 22%,transparent 55%,rgba(6,5,10,.95) 100%)}
+  .duo .c{background:linear-gradient(rgba(6,5,10,.72) 0,rgba(6,5,10,.35) 24%,transparent 38%,transparent 62%,rgba(6,5,10,.96) 100%)}
   /* El toque radiográfico: una franja de placa que cruza la imagen */
   #rx{position:absolute;z-index:1;top:0;bottom:0;left:0;width:14vw;transform:translateX(calc(var(--sx,30vw) - 7vw));
       -webkit-backdrop-filter:grayscale(1) brightness(3.4) contrast(1.35) sepia(1) hue-rotate(165deg) saturate(2.2);
@@ -80,11 +86,11 @@
       border-left:1px solid rgba(191,228,255,.85);border-right:1px solid rgba(191,228,255,.85);box-shadow:0 0 40px rgba(191,228,255,.22);pointer-events:none}
   #rx::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(191,228,255,.08) 0 1px,transparent 1px 3px)}
   #rx span{position:absolute;left:8px;font-size:9px;letter-spacing:.2em;color:var(--rx);white-space:nowrap}
-  #rx .t{top:15vh}#rx .b{bottom:24vh}
-  .neon{position:absolute;z-index:2;left:50%;top:13vh;width:min(70vw,60vh,680px);transform:translateX(-50%);
+  #rx .t{top:15vh}#rx .b{top:calc(15vh + 18px)}
+  .neon{position:absolute;z-index:2;left:50%;top:4.5vh;width:min(60vw,44vh,460px);transform:translateX(-50%);
         filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 22px var(--rojo)) drop-shadow(0 0 70px var(--rojo));animation:neon 6s infinite}
   @keyframes neon{0%,7%,9%,100%{opacity:1}8%{opacity:.55}52%{opacity:1}53%{opacity:.7}54%{opacity:1}}
-  .lema{position:absolute;z-index:2;left:0;right:0;top:calc(13vh + min(70vw,60vh,680px)*.63 + 26px);text-align:center;opacity:.9}
+  .lema{position:absolute;z-index:3;left:4vw;right:4vw;bottom:calc(46px + 5vh + 132px);opacity:.9}
   .info{position:absolute;z-index:3;left:4vw;right:4vw;bottom:calc(46px + 5vh);display:flex;align-items:flex-end;justify-content:space-between;gap:22px;flex-wrap:wrap}
   .prox small{display:block;opacity:.8;margin-bottom:8px}
   .prox strong{display:block;font:400 clamp(28px,3.4vw,52px)/1 var(--serif)}
@@ -315,15 +321,22 @@
     .gente{min-height:70vh}#apuntar{grid-template-columns:1fr}#apuntar .btn{width:100%}
     footer{grid-template-columns:1fr;gap:30px;padding:60px 7vw 50px}
     #rx{width:26vw;transform:translateX(calc(var(--sx,30vw) - 13vw))}
-    .neon{top:15vh;width:min(84vw,46vh)}.lema{top:calc(15vh + min(84vw,46vh)*.63 + 20px);padding:0 8vw}
     .info{bottom:calc(46px + 3vh)}.btns{width:100%}.btns .btn{flex:1;text-align:center;padding:16px 10px}
     .panel a small{display:none}
   }
+  @media (max-aspect-ratio:1/1){
+    .duo img{top:9svh;width:128vw;translate:-50% 0;-webkit-mask-image:linear-gradient(#000 62%,transparent 98%);mask-image:linear-gradient(#000 62%,transparent 98%)}
+    .duo .c{background:linear-gradient(rgba(6,5,10,.5) 0,transparent 14%,transparent 30%,rgba(6,5,10,.9) 62%)}
+    .neon{top:calc(9svh + 61vw);width:min(62vw,30svh)}
+    .lema{left:0;right:0;bottom:auto;top:calc(9svh + 61vw + min(62vw,30svh)*.63 + 14px);text-align:center;padding:0 8vw}
+  }
+  @media (max-aspect-ratio:1/1) and (max-height:720px){.lema{display:none}.neon{width:min(56vw,25svh)}}
+  @media (max-aspect-ratio:1/1) and (min-width:600px){.lema{display:none}.neon{width:min(62vw,24svh)}}
   /* Con «reducir movimiento» activado se llega directamente al directo; la bajada queda a un botón */
   html:has(body.quieto){scroll-behavior:auto}
   body.quieto #descenso{height:100vh;height:100dvh}
   body.quieto #baja,body.quieto #saltar,body.quieto .planta-ind,body.quieto .hud{display:none}
-  body.quieto .neon,body.quieto .cinta div{animation:none}
+  body.quieto .neon,body.quieto .cinta div,body.quieto .duo img{animation:none}
   #bajar{display:none}body.quieto #bajar{display:inline-block}
 </style>
 </head>
@@ -354,9 +367,7 @@
 
     <div id="llegada">
       <div class="duo">
-        <video id="directo" muted loop playsinline preload="metadata" poster="assets/img/directo-poster.jpg" aria-hidden="true">
-          <source src="assets/video/directo.mp4" type="video/mp4">
-        </video>
+        <img id="foto" src="assets/img/portada-banda.jpg" srcset="assets/img/portada-banda-1200.jpg 1200w, assets/img/portada-banda.jpg 2400w" sizes="(max-aspect-ratio:1/1) 128vw, 100vw" width="2400" height="1600" alt="La banda al completo en el borde del escenario, con el público detrás levantando las manos" fetchpriority="high" decoding="async">
         <i class="a"></i><i class="b"></i><i class="c"></i>
       </div>
       <div id="rx" aria-hidden="true"><span class="t">RX · SALA −1 · 80 kV</span><span class="b">D ▸ EN DIRECTO</span></div>
@@ -673,7 +684,7 @@ const $ = s => document.querySelector(s);
 let recuerda = null; try { recuerda = localStorage.getItem('esdd.bajada'); } catch (e) {}
 let quieto = matchMedia('(prefers-reduced-motion: reduce)').matches && recuerda !== '1';
 document.body.classList.toggle('quieto', quieto);
-const seccion = $('#descenso'), c = $('#tunel'), x = c.getContext('2d'), video = $('#directo'), llegada = $('#llegada');
+const seccion = $('#descenso'), c = $('#tunel'), x = c.getContext('2d'), llegada = $('#llegada');
 const caps = [...document.querySelectorAll('.cap')], franja = $('#rx');
 let W, H; const D = Math.min(devicePixelRatio || 1, 2);
 function medir(){ W = c.width = c.clientWidth * D; H = c.height = c.clientHeight * D; }
@@ -698,13 +709,13 @@ if ('ResizeObserver' in window) new ResizeObserver(medir).observe(c);
 
 /* El descenso: el progreso sale de cuánto se ha bajado dentro de la sección */
 const sm = (a, b, v) => Math.max(0, Math.min(1, (v - a) / (b - a)));
-let p = quieto ? 1 : 0, mx = null, sx = innerWidth * .3, ocioso, sonando = false;
+let p = quieto ? 1 : 0, mx = null, sx = innerWidth * .3, ocioso;
 addEventListener('pointermove', e => { mx = e.clientX; clearTimeout(ocioso); ocioso = setTimeout(() => mx = null, 2500); });
 function pintar(ms){
   const r = seccion.getBoundingClientRect(), alto = r.height - innerHeight, visible = r.bottom > 0;
   const meta = quieto ? 1 : alto > 0 ? Math.max(0, Math.min(1, -r.top / alto)) : 1;
   if (!visible && p === meta){            // la portada ya quedó arriba: no hay nada que pintar
-    document.body.classList.add('fuera'); if (sonando){ sonando = false; video.pause(); }
+    document.body.classList.add('fuera');
     requestAnimationFrame(pintar); return;
   }
   p += (meta - p) * .1; if (Math.abs(meta - p) < .0005) p = meta;
@@ -736,9 +747,6 @@ function pintar(ms){
   const fuera = 1 - sm(.8, .86, p); document.querySelector('.planta-ind').style.opacity = fuera; document.querySelector('.hud').style.opacity = fuera * .75;
   $('#baja').style.opacity = 1 - sm(0, .05, p); $('#saltar').style.opacity = p > .8 ? 0 : ''; $('#saltar').style.pointerEvents = p > .8 ? 'none' : '';
   document.body.classList.toggle('fuera', !visible);
-  // el vídeo solo corre cuando se está llegando o se ha llegado
-  const debe = visible && p > .7 && !quieto;
-  if (debe !== sonando){ sonando = debe; debe ? video.play().catch(() => {}) : video.pause(); }
   // la franja de rayos X barre sola; con el ratón, lo sigue
   const solo = innerWidth * (quieto ? .3 : .5 + .42 * Math.sin(ms / 1000 * .45)); sx += ((mx ?? solo) - sx) * .08; franja.style.setProperty('--sx', sx + 'px');
   requestAnimationFrame(pintar);
