@@ -247,8 +247,8 @@
   .grupo .rx img{filter:grayscale(1) contrast(1.7) brightness(1.5)}
   .grupo .rayas{position:absolute;inset:0;z-index:3;background:repeating-linear-gradient(0deg,rgba(191,228,255,.1) 0 1px,transparent 1px 3px)}
   .grupo .aro{position:absolute;z-index:4;left:var(--x);top:var(--y);width:calc(var(--r)*2);aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid rgba(191,228,255,.9);border-radius:50%;box-shadow:0 0 40px rgba(191,228,255,.3);pointer-events:none}
-  .musicos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(24px,3vw,46px) clamp(12px,1.6vw,24px);counter-reset:m}
-  .musicos li{counter-increment:m;position:relative}
+  .musicos{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;--n:5;--g:clamp(12px,1.6vw,24px);gap:clamp(24px,3vw,46px) var(--g);counter-reset:m}
+  .musicos li{counter-increment:m;position:relative;width:calc((100% - (var(--n) - 1)*var(--g))/var(--n))}
   .musicos li::before{content:counter(m,decimal-leading-zero);position:absolute;z-index:5;left:14px;top:11px;font:400 16px var(--display);color:var(--ambar)}
   .musicos .foto{position:relative;aspect-ratio:3/4;margin-bottom:14px;border-radius:10px;overflow:hidden;background:#111}
   .musicos .foto .trat{position:absolute;inset:0}
@@ -256,11 +256,9 @@
   .musicos .foto .rx img{filter:grayscale(1) contrast(1.7) brightness(var(--luz,1.5))}
   .musicos .rayas{position:absolute;inset:0;z-index:3;background:repeating-linear-gradient(0deg,rgba(191,228,255,.12) 0 1px,transparent 1px 3px)}
   .musicos li:hover .rx{opacity:1}
-  .musicos b{display:block;font:400 clamp(20px,1.9vw,30px)/1.08 var(--serif)}
+  .musicos b{display:block;font:400 clamp(19px,1.6vw,25px)/1.08 var(--serif)}
+  @media (max-width:1100px){.musicos{--n:3}}
   .musicos span{display:block;margin-top:7px;font:400 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--gris)}
-  .musicos .mesa{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;padding:22px 0 0 2.4em;border-top:1px solid var(--linea)}
-  .musicos .mesa::before{left:0;top:26px}.musicos .mesa span{margin:0}
-  .musicos .mesa em{margin-left:auto;font:italic 400 clamp(16px,1.5vw,21px) var(--serif);color:var(--gris)}
 
   /* El público */
   .gente{position:relative;display:flex;align-items:flex-end;min-height:min(80vh,700px);border-radius:10px;overflow:hidden;margin-bottom:6vh}
@@ -338,7 +336,7 @@
     .arranque{aspect-ratio:4/3}.cine{grid-template-columns:1fr}.cartelera{grid-template-columns:1fr 1fr}
     .cartelera button{grid-template-columns:1fr;gap:8px}
     .prensa a{grid-template-columns:1fr;gap:6px}.prensa i{display:none}
-    .grupo{aspect-ratio:4/3}.musicos{grid-template-columns:1fr 1fr}.musicos .mesa em{margin-left:0;flex-basis:100%}
+    .grupo{aspect-ratio:4/3}.musicos{--n:2}
     .gente{min-height:70vh}#apuntar{grid-template-columns:1fr}#apuntar .btn{width:100%}
     .vivo{grid-template-columns:1fr}.vivo .qr{width:min(56vw,220px)}.redes span{flex-basis:100%}
     footer{grid-template-columns:1fr;gap:30px;padding:60px 7vw 50px}
@@ -500,7 +498,7 @@
       <li><div class="foto"><div class="trat" style="--luz:1.9"><img src="assets/img/banda/baltasar.jpg" alt="" width="720" height="960" loading="lazy" decoding="async"></div><div class="trat rx" style="--luz:1.9" aria-hidden="true"><img src="assets/img/banda/baltasar.jpg" alt="" loading="lazy" decoding="async"><i class="rayas"></i></div></div><b>Baltasar Abellán</b><span>Batería</span></li>
       <li><div class="foto"><div class="trat" style="--luz:2.1"><img src="assets/img/banda/omali.jpg" alt="" width="720" height="960" loading="lazy" decoding="async"></div><div class="trat rx" style="--luz:2.1" aria-hidden="true"><img src="assets/img/banda/omali.jpg" alt="" loading="lazy" decoding="async"><i class="rayas"></i></div></div><b>Omali García</b><span>Teclados</span></li>
       <li><div class="foto"><div class="trat" style="--luz:2.5"><img src="assets/img/banda/paco.jpg" alt="" width="720" height="960" loading="lazy" decoding="async"></div><div class="trat rx" style="--luz:2.5" aria-hidden="true"><img src="assets/img/banda/paco.jpg" alt="" loading="lazy" decoding="async"><i class="rayas"></i></div></div><b>Paco Jim</b><span>Saxo</span></li>
-      <li class="mesa"><b>Ginés Torres</b><span>Sonido</span><em>No sale en las fotos: está en la mesa de mezclas.</em></li>
+      <li><div class="foto"><div class="trat" style="--luz:1.25"><img src="assets/img/banda/gines.jpg" alt="" width="720" height="960" loading="lazy" decoding="async"></div><div class="trat rx" style="--luz:1.25" aria-hidden="true"><img src="assets/img/banda/gines.jpg" alt="" loading="lazy" decoding="async"><i class="rayas"></i></div></div><b>Ginés Torres</b><span>Sonido</span></li>
     </ul>
   </section>
   <section class="planta hecha" id="publico" data-n="−6" data-t="El público">
