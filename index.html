@@ -75,6 +75,8 @@
             filter:grayscale(1) contrast(1.1) brightness(1.42);animation:respira 26s ease-in-out infinite alternate;
             -webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
   @keyframes respira{to{scale:1.05}}
+  .duo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.12) brightness(1.6);opacity:0;transition:opacity 1.4s;pointer-events:none}
+  .duo.rodando video{opacity:1}
   .duo i{position:absolute;inset:0}
   .duo .a{background:linear-gradient(115deg,#ff3355 5%,#7a2bff 55%,#2b6bff 100%);mix-blend-mode:multiply}
   .duo .b{background:#12061f;mix-blend-mode:lighten}
@@ -142,6 +144,40 @@
   .cifras{display:flex;gap:6vw;flex-wrap:wrap;margin-bottom:6vh}
   .cifras b{display:block;font:400 clamp(54px,8vw,130px)/.88 var(--display)}
   .cifras small{display:block;margin-top:8px;font:400 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--gris)}
+  .trampa{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+  .albumes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:26px 16px;margin:0 0 10vh}
+  .albumes button{display:block;padding:0;border:0;background:none;color:var(--hueso);text-align:left;cursor:pointer}
+  .albumes .trat{display:block;aspect-ratio:4/3;border-radius:6px;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+  .albumes .trat i{position:absolute;z-index:3;right:10px;bottom:10px;padding:6px 10px;border-radius:99px;background:rgba(5,5,6,.72);font:600 10px var(--mono);letter-spacing:.16em;font-style:normal;text-transform:uppercase}
+  .albumes button:hover .trat,.albumes button:focus-visible .trat{transform:scale(1.025)}
+  .albumes button:focus-visible{outline:none}.albumes button:focus-visible .trat{box-shadow:0 0 0 2px var(--ambar)}
+  .albumes b{display:block;margin-top:12px;font:400 clamp(22px,2vw,28px)/1.05 var(--serif)}
+  .albumes small{display:block;margin-top:6px;color:var(--gris);font:400 10px var(--mono);letter-spacing:.2em;text-transform:uppercase}
+  .albumes button:hover b{color:var(--ambar)}
+  @media (max-width:600px){.albumes{grid-template-columns:1fr 1fr;gap:22px 12px}.albumes b{font-size:19px}.albumes small{font-size:9px;letter-spacing:.12em;line-height:1.5}.albumes .trat i{right:6px;bottom:6px;padding:5px 8px;font-size:9px}}
+  #galeria{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#050506;color:var(--hueso);overflow:hidden}
+  #galeria[open]{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
+  #galeria::backdrop{background:#050506}
+  #galeria header{display:flex;align-items:center;gap:18px;padding:16px clamp(14px,3vw,34px)}
+  #galeria header div{flex:1;min-width:0}
+  #galeria header b{display:block;font:400 clamp(22px,2.6vw,34px)/1 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #galeria header small{display:block;margin-top:6px;color:var(--ambar);font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #galeria header span{color:var(--gris);font-size:12px;white-space:nowrap}
+  #galeria header button{flex:none;background:none;border:1px solid rgba(236,230,216,.32);border-radius:99px;color:var(--hueso);padding:12px 16px;cursor:pointer}
+  #galeria header button:hover,#galeria header button:focus-visible{background:var(--ambar);border-color:var(--ambar);color:var(--negro);outline:none}
+  #galeria .escena{position:relative;display:grid;place-items:center;min-height:0;padding:0 clamp(8px,5vw,84px);touch-action:pan-y}
+  #galeria .trat{max-width:100%;max-height:100%;border-radius:4px}
+  #galeria .trat img{transition:opacity .25s}#galeria .trat.carga img{opacity:0}
+  #galeria .escena>button{position:absolute;z-index:4;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:1px solid rgba(236,230,216,.32);background:rgba(5,5,6,.6);color:var(--hueso);font:400 20px var(--mono);cursor:pointer}
+  #galeria .escena>button:hover,#galeria .escena>button:focus-visible{background:var(--ambar);border-color:var(--ambar);color:var(--negro);outline:none}
+  #galeria .ant{left:clamp(8px,1.4vw,22px)}#galeria .sig{right:clamp(8px,1.4vw,22px)}
+  #galeria .tirilla{display:flex;gap:6px;overflow-x:auto;padding:14px clamp(14px,3vw,34px) calc(16px + env(safe-area-inset-bottom));scrollbar-width:none;justify-content:safe center}
+  #galeria .tirilla::-webkit-scrollbar{display:none}
+  #galeria .tirilla button{flex:none;width:64px;height:48px;padding:0;border:0;border-radius:4px;overflow:hidden;background:#111;opacity:.45;cursor:pointer}
+  #galeria .tirilla button[aria-current=true]{opacity:1;box-shadow:0 0 0 2px var(--ambar)}
+  #galeria .tirilla button:hover,#galeria .tirilla button:focus-visible{opacity:1;outline:none}
+  #galeria .tirilla img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1) brightness(1.3)}
+  @media (max-width:700px){#galeria .escena{padding:0 0 64px}#galeria .trat{border-radius:0}#galeria .escena>button{top:auto;bottom:10px;transform:none;width:46px;height:46px}#galeria header span{display:none}}
   .anios{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
   .anios button{font:400 20px/1 var(--display);background:none;color:var(--hueso);border:1px solid var(--linea);border-radius:999px;padding:10px 16px;cursor:pointer}
   .anios button:hover{border-color:var(--ambar)}
@@ -209,7 +245,7 @@
 
   /* Sala de cine */
   #cine{background:#000}
-  .cine{display:grid;grid-template-columns:1fr minmax(240px,28%);gap:18px;align-items:start}
+  .cine{display:grid;grid-template-columns:1fr minmax(240px,28%);gap:18px;align-items:stretch}
   .pantalla{position:relative;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px var(--linea),0 40px 120px rgba(255,51,85,.12)}
   .pantalla video{display:block;width:100%;height:100%;background:#000}
   .tapa{position:absolute;inset:0;border:0;padding:0;background:none;color:var(--hueso);cursor:pointer;text-align:left}
@@ -219,7 +255,7 @@
   .tapa span{position:absolute;z-index:3;left:0;right:0;bottom:0;padding:clamp(16px,2.4vw,30px);background:linear-gradient(transparent,rgba(0,0,0,.85));font:400 clamp(24px,3vw,44px)/1 var(--serif)}
   .tapa small{display:block;margin-top:8px;font:400 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--ambar)}
   .pantalla.suena .tapa{display:none}
-  .cartelera{display:grid;gap:10px}
+  .cartelera{display:grid;gap:10px;align-content:start;height:0;min-height:100%;overflow-y:auto;padding-right:6px;scrollbar-width:thin;scrollbar-color:rgba(236,230,216,.3) transparent;overscroll-behavior:contain}
   .cartelera button{display:grid;grid-template-columns:116px 1fr;gap:14px;align-items:center;text-align:left;padding:8px;background:none;border:1px solid var(--linea);border-radius:10px;color:var(--hueso);cursor:pointer}
   .cartelera button:hover{border-color:rgba(236,230,216,.5)}
   .cartelera button[aria-pressed=true]{border-color:var(--ambar)}
@@ -353,7 +389,7 @@
     .formatos,.avales,#pedir{grid-template-columns:1fr}.formato{min-height:340px}.avales{gap:5vh}
     #pedir .pie .btn{width:100%;text-align:center}
     .linea>li{grid-template-columns:1fr;gap:14px;padding:6vh 0}.anio{position:static;font-size:64px}
-    .arranque{aspect-ratio:4/3}.cine{grid-template-columns:1fr}.cartelera{grid-template-columns:1fr 1fr}
+    .arranque{aspect-ratio:4/3}.cine{grid-template-columns:1fr}.cartelera{grid-template-columns:1fr 1fr;height:auto;min-height:0;overflow:visible;padding-right:0}
     .cartelera button{grid-template-columns:1fr;gap:8px}
     .prensa a{grid-template-columns:1fr;gap:6px}.prensa i{display:none}
     .grupo{aspect-ratio:4/3}.musicos{--n:2}
@@ -421,6 +457,7 @@
     <div id="llegada">
       <div class="duo">
         <img id="foto" src="assets/img/portada-banda.jpg" srcset="assets/img/portada-banda-1200.jpg 1200w, assets/img/portada-banda.jpg 2400w" sizes="(max-aspect-ratio:1/1) 128vw, 100vw" width="2400" height="1600" alt="La banda al completo en el borde del escenario, con el público detrás levantando las manos" fetchpriority="high" decoding="async">
+        <video id="reel" muted playsinline preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
         <i class="a"></i><i class="b"></i><i class="c"></i>
       </div>
       <div id="rx" aria-hidden="true"><span class="t">RX · SALA −1 · 80 kV</span><span class="b">D ▸ EN DIRECTO</span></div>
@@ -438,27 +475,37 @@
 <main id="plantas">
   <section class="planta hecha" id="historia" data-n="−1" data-t="La historia">
     <div class="cab"><div class="n">−1</div><div><div class="tag mono">Planta −1</div><h2>La historia</h2>
-      <p>Empezó en Murcia en 2014. Esto es lo que ha pasado desde entonces, contado con los carteles que lo iban anunciando.</p></div></div>
+      <p>Empezó en un sótano de Murcia. Esto es lo que ha pasado desde entonces, contado con las fotos y los carteles de cada época.</p></div></div>
     <div class="trat arranque" style="--duo:linear-gradient(115deg,#ffc478,#ff3355);--sombra:#1a0508">
       <video id="cinta-historia" muted loop playsinline preload="none" poster="assets/img/historia-poster.jpg" aria-hidden="true"><source src="assets/video/historia.mp4" type="video/mp4"></video>
       <blockquote>Antes de los escenarios hubo un sótano.</blockquote>
     </div>
     <ol class="linea">
-    <li><div class="anio">2014</div><div class="hito"><h3>Se abre el sótano</h3><p>Juan Antonio Gómez y Fernando Caride montan la banda en Murcia. El 21 de junio ya hay cartel, y en el cartel, el nombre que no ha cambiado desde entonces.</p></div></li>
+    <li><div class="anio">2010</div><div class="hito"><h3>El sótano de verdad</h3><p>Las fotos más antiguas del archivo son de noviembre de 2010: la banda apretada en un sótano de hormigón, con un tubo rojo cruzando el techo y una cortina negra de fondo. Dos años después, el sitio seguía siendo el mismo.</p>
+      <div class="pruebas"><figure><div class="trat" style="--duo:linear-gradient(115deg,#ffc478,#ff3355);--sombra:#1a0508;--luz:1.3"><img src="assets/img/noches/recopilacion/02.jpg" alt="La banda tocando apretada en un sótano de hormigón" loading="lazy" decoding="async"></div><figcaption>El sótano · noviembre de 2010</figcaption></figure><figure><div class="trat" style="--duo:linear-gradient(115deg,#bfe4ff,#2b6bff);--sombra:#04111c;--luz:1.3"><img src="assets/img/noches/recopilacion/04.jpg" alt="La banda al completo tocando en el mismo sótano" loading="lazy" decoding="async"></div><figcaption>El sótano · noviembre de 2012</figcaption></figure></div></div></li>
+    <li><div class="anio">2014</div><div class="hito"><h3>El primer cartel</h3><p>El 21 de junio ya hay cartel, y en el cartel, el nombre que no ha cambiado desde entonces. Al frente, Juan Antonio Gómez y Fernando Caride.</p></div></li>
     <li><div class="anio">2015</div><div class="hito"><h3>Los primeros bares</h3><p>El 29 de enero, a las nueve de la noche, en el Bar Kitsch. Así se empieza: cerca de la gente y con la barra a dos pasos.</p>
-      <div class="pruebas"><figure><img src="assets/img/carteles/2015-bar-kitsch.jpg" alt="Cartel del concierto en el Bar Kitsch" loading="lazy" decoding="async"><figcaption>Bar Kitsch · 29 de enero de 2015</figcaption></figure></div></div></li>
-    <li><div class="anio">2016</div><div class="hito"><h3>La primera vez en Ibiza</h3><p>En septiembre la banda cruza a Ibiza. Le coge el gusto: volverá una y otra vez.</p></div></li>
+      <div class="pruebas"><figure><img src="assets/img/carteles/2015-bar-kitsch.jpg" alt="Cartel del concierto en el Bar Kitsch" loading="lazy" decoding="async"><figcaption>Bar Kitsch · 29 de enero de 2015</figcaption></figure><figure><div class="trat" style="--luz:1.4"><img src="assets/img/noches/kitsch-2015/01.jpg" alt="Tres músicos de la banda tocando en un bar pequeño" loading="lazy" decoding="async"></div><figcaption>Aquella noche en el Kitsch</figcaption></figure></div></div></li>
+    <li><div class="anio">2016</div><div class="hito"><h3>La primera vez en Ibiza</h3><p>En febrero, La Puerta Falsa. En septiembre la banda cruza a Ibiza y le coge el gusto: volverá una y otra vez. Y en noviembre, un escenario grande al aire libre en La Flota.</p>
+      <div class="pruebas"><figure><div class="trat" style="--duo:linear-gradient(115deg,#ffc478,#ff3355);--sombra:#1a0508;--luz:1.7"><img src="assets/img/noches/recopilacion/05.jpg" alt="La banda en un bar pequeño con pared de ladrillo" loading="lazy" decoding="async"></div><figcaption>La Puerta Falsa · febrero de 2016</figcaption></figure><figure><div class="trat" style="--duo:linear-gradient(115deg,#bfe4ff,#2b6bff);--sombra:#04111c;--luz:1.3"><img src="assets/img/noches/ibiza/01.jpg" alt="La banda tocando de noche en una terraza bajo un techo de palma" loading="lazy" decoding="async"></div><figcaption>Ibiza · septiembre de 2016</figcaption></figure><figure><div class="trat" style="--luz:1.4"><img src="assets/img/noches/la-flota/01.jpg" alt="La banda en un escenario grande al aire libre, entre humo y haces de luz" loading="lazy" decoding="async"></div><figcaption>La Flota · noviembre de 2016</figcaption></figure></div></div></li>
     <li><div class="anio">2017</div><div class="hito"><h3>Gira con nombre</h3><p>Enero en La Puerta Falsa, una sala a la que siempre se vuelve. En verano, la primera gira con cartel propio: La Manga en agosto e Ibiza en septiembre.</p>
-      <div class="pruebas"><figure><img src="assets/img/carteles/2017-puerta-falsa.jpg" alt="Cartel del concierto en La Puerta Falsa" loading="lazy" decoding="async"><figcaption>La Puerta Falsa · 20 de enero de 2017</figcaption></figure><figure><img src="assets/img/carteles/2017-la-manga.jpg" alt="Cartel de la gira de 2017 en La Manga" loading="lazy" decoding="async"><figcaption>La Manga · 20 de agosto de 2017</figcaption></figure></div></div></li>
+      <div class="pruebas"><figure><img src="assets/img/carteles/2017-puerta-falsa.jpg" alt="Cartel del concierto en La Puerta Falsa" loading="lazy" decoding="async"><figcaption>La Puerta Falsa · 20 de enero de 2017</figcaption></figure><figure><img src="assets/img/carteles/2017-la-manga.jpg" alt="Cartel de la gira de 2017 en La Manga" loading="lazy" decoding="async"><figcaption>La Manga · 20 de agosto de 2017</figcaption></figure><figure><div class="trat" style="--duo:linear-gradient(115deg,#ffc478,#ff3355);--sombra:#1a0508;--luz:1.15"><img src="assets/img/noches/recopilacion/07.jpg" alt="La banda en un escenario de calle a pleno día" loading="lazy" decoding="async"></div><figcaption>En la calle · noviembre de 2017</figcaption></figure></div></div></li>
     <li><div class="anio">2018</div><div class="hito"><h3>Fuera de casa</h3><p>Marzo en la Sala Revolver. El 30 de junio, la Sala Prince de Granada. La revista IndyRock lo cuenta.</p>
-      <div class="pruebas"><figure><img src="assets/img/carteles/2018-granada.jpg" alt="Cartel del concierto en la Sala Prince de Granada" loading="lazy" decoding="async"><figcaption>Sala Prince, Granada · 30 de junio de 2018</figcaption></figure><figure><img src="assets/img/carteles/2018-revolver.jpg" alt="Cartel del concierto en la Sala Revolver" loading="lazy" decoding="async"><figcaption>Sala Revolver · 3 de marzo de 2018</figcaption></figure></div></div></li>
+      <div class="pruebas"><figure><img src="assets/img/carteles/2018-granada.jpg" alt="Cartel del concierto en la Sala Prince de Granada" loading="lazy" decoding="async"><figcaption>Sala Prince, Granada · 30 de junio de 2018</figcaption></figure><figure><img src="assets/img/carteles/2018-revolver.jpg" alt="Cartel del concierto en la Sala Revolver" loading="lazy" decoding="async"><figcaption>Sala Revolver · 3 de marzo de 2018</figcaption></figure><figure><div class="trat" style="--duo:linear-gradient(115deg,#bfe4ff,#2b6bff);--sombra:#04111c;--luz:1.15"><img src="assets/img/noches/recopilacion/08.jpg" alt="La banda posando con una caja de luz con su nombre" loading="lazy" decoding="async"></div><figcaption>Molina de Segura · abril de 2018</figcaption></figure></div></div></li>
     <li><div class="anio">2019</div><div class="hito"><h3>La Plaza de Toros</h3><p>El 25 de mayo, en la Plaza de Toros de Murcia, el cartel lleva tres nombres: Hombres G, Danza Invisible y El Sótano del Doctor. En junio, Jerez de la Frontera.</p>
-      <div class="pruebas"><figure><img src="assets/img/carteles/2019-plaza-de-toros.jpg" alt="Cartel del concierto en la Plaza de Toros de Murcia" loading="lazy" decoding="async"><figcaption>Plaza de Toros de Murcia · 25 de mayo de 2019</figcaption></figure></div></div></li>
+      <div class="pruebas"><figure><img src="assets/img/carteles/2019-plaza-de-toros.jpg" alt="Cartel del concierto en la Plaza de Toros de Murcia" loading="lazy" decoding="async"><figcaption>Plaza de Toros de Murcia · 25 de mayo de 2019</figcaption></figure><figure><div class="trat" style="--luz:1.15"><img src="assets/img/noches/plaza-toros-2019/01.jpg" alt="La banda agachada al borde del escenario con el ruedo y las gradas de la plaza de toros llenos de público" loading="lazy" decoding="async"></div><figcaption>La foto final, con la plaza llena</figcaption></figure></div></div></li>
+    <li><div class="anio">2020</div><div class="hito"><h3>Con la mascarilla a mano</h3><p>En marzo, Odiseo. En julio, de vuelta a un escenario al aire libre: en la foto, una mascarilla cuelga de la batería.</p>
+      <div class="pruebas"><figure><div class="trat" style="--duo:linear-gradient(115deg,#ffc478,#ff3355);--sombra:#1a0508;--luz:1.5"><img src="assets/img/noches/recopilacion/11.jpg" alt="La banda al completo en una sala, entre haces de luz" loading="lazy" decoding="async"></div><figcaption>Odiseo · marzo de 2020</figcaption></figure><figure><div class="trat" style="--duo:linear-gradient(115deg,#bfe4ff,#2b6bff);--sombra:#04111c;--luz:1.3"><img src="assets/img/noches/recopilacion/12.jpg" alt="El batería en un escenario al aire libre, con una mascarilla colgada del instrumento" loading="lazy" decoding="async"></div><figcaption>Murcia · julio de 2020</figcaption></figure></div></div></li>
     <li><div class="anio">2022</div><div class="hito"><h3>El año sin freno</h3><p>Murcia, Granada, Loja, Ibiza, Cabo de Palos, Alcantarilla… Es el año con más noches de todo el archivo.</p>
       <div class="pruebas"><figure><div class="trat" style="--duo:linear-gradient(115deg,#bfe4ff,#2b6bff);--sombra:#04111c"><img src="assets/img/teatro-2022.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>Granada · noviembre de 2022</figcaption></figure></div></div></li>
+    <li><div class="anio">2023</div><div class="hito"><h3>Una carroza, una plaza y una sala</h3><p>En abril, la banda toca subida a una carroza en el Entierro de la Sardina de Murcia. En octubre, la Plaza de Toros y Granada. Y el 22 de diciembre, la Sala Mamba.</p>
+      <div class="pruebas"><figure><div class="trat" style="--luz:1.5"><img src="assets/img/noches/sardina-2023/02.jpg" alt="La carroza-escenario iluminada avanzando entre dos gradas llenas de público" loading="lazy" decoding="async"></div><figcaption>Entierro de la Sardina · abril de 2023</figcaption></figure><figure><div class="trat" style="--duo:linear-gradient(115deg,#ffc478,#ff3355);--sombra:#1a0508;--luz:1.4"><img src="assets/img/noches/recopilacion/14.jpg" alt="La banda agachada en el escenario con la plaza de toros llena detrás" loading="lazy" decoding="async"></div><figcaption>Plaza de Toros de Murcia · octubre de 2023</figcaption></figure><figure><div class="trat" style="--duo:linear-gradient(115deg,#bfe4ff,#2b6bff);--sombra:#04111c;--luz:1.5"><img src="assets/img/noches/mamba-2023/03.jpg" alt="La sala llena vista desde el fondo del escenario" loading="lazy" decoding="async"></div><figcaption>Sala Mamba · 22 de diciembre de 2023</figcaption></figure></div></div></li>
     <li><div class="anio">2024</div><div class="hito"><h3>Madrid, Cuenca y una plaza llena</h3><p>Marzo en Madrid y abril en Cuenca. Y en las Fiestas de Primavera de Murcia, la Plaza del Romea hasta arriba.</p>
-      <div class="pruebas"><figure><div class="trat" style="--duo:linear-gradient(115deg,#ffc478,#ff3355);--sombra:#1a0508;--luz:1.2"><img src="assets/img/cine-plaza-romea-2024.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>Plaza del Romea, Murcia · 2024</figcaption></figure></div></div></li>
-    <li><div class="anio">2026</div><div class="hito"><h3>En acústico y de gala</h3><p>En abril, el Palacio Pedreño de Cartagena, en acústico. En junio, «El Sótano Básico» en El Parlamento, en los bajos del Real Casino de Murcia: entradas agotadas y una hora prevista que acabó siendo casi dos. Y en diciembre, Garaje Beat Club.</p></div></li>
+      <div class="pruebas"><figure><div class="trat" style="--luz:1.1"><img src="assets/img/noches/romea-2024/02.jpg" alt="La banda abrazada, de espaldas, frente a la plaza llena" loading="lazy" decoding="async"></div><figcaption>Plaza del Romea, Murcia · 6 de abril de 2024</figcaption></figure><figure><div class="trat" style="--duo:linear-gradient(115deg,#ffc478,#ff3355);--sombra:#1a0508;--luz:1.1"><img src="assets/img/noches/recopilacion/17.jpg" alt="La banda posando en un mirador con las casas sobre la roca al fondo" loading="lazy" decoding="async"></div><figcaption>Cuenca · abril de 2024</figcaption></figure></div></div></li>
+    <li><div class="anio">2025</div><div class="hito"><h3>Un verano de escenarios grandes</h3><p>En junio, Las Noches del Malecón, en Murcia. En verano, TRIPS. En septiembre, Santomera. Y por Navidad, la Sala REM.</p>
+      <div class="pruebas"><figure><div class="trat" style="--luz:1.7"><img src="assets/img/cine-malecon-2025.jpg" alt="El público del Malecón visto desde el escenario, de noche" loading="lazy" decoding="async"></div><figcaption>Las Noches del Malecón · junio de 2025</figcaption></figure><figure><div class="trat" style="--duo:linear-gradient(115deg,#ffc478,#ff3355);--sombra:#1a0508;--luz:1.7"><img src="assets/img/cine-trips-2025.jpg" alt="El escenario con el nombre de la banda en pantalla y el público delante" loading="lazy" decoding="async"></div><figcaption>TRIPS · verano de 2025</figcaption></figure><figure><div class="trat" style="--duo:linear-gradient(115deg,#bfe4ff,#2b6bff);--sombra:#04111c;--luz:1.4"><img src="assets/img/noches/recopilacion/19.jpg" alt="La banda al completo en un escenario nocturno al aire libre, vista desde el público" loading="lazy" decoding="async"></div><figcaption>Santomera · 27 de septiembre de 2025</figcaption></figure></div></div></li>
+    <li><div class="anio">2026</div><div class="hito"><h3>En acústico y de gala</h3><p>En abril, el Palacio Pedreño de Cartagena, en acústico. En junio, «El Sótano Básico» en El Parlamento, en los bajos del Real Casino de Murcia: entradas agotadas y una hora prevista que acabó siendo casi dos. En agosto, otra vez Cabo de Palos. Y en diciembre, Garaje Beat Club.</p>
+      <div class="pruebas"><figure><div class="trat" style="--duo:linear-gradient(115deg,#bfe4ff,#2b6bff);--sombra:#04111c;--luz:1.6"><img src="assets/img/cine-trips-2026.jpg" alt="El escenario visto desde atrás, con el público llenando el recinto" loading="lazy" decoding="async"></div><figcaption>Cabo de Palos · 27 de agosto de 2026</figcaption></figure></div></div></li>
     <li><div class="anio">Hoy</div><div class="hito"><h3>Seguimos bajando</h3><p>El sótano sigue abierto y la escalera, también. Lo que viene se anuncia en la planta de abajo.</p>
       <div class="pruebas"><figure><div class="trat" style="--luz:1.3"><img src="assets/img/carteles/teatro-romea.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>Teatro Romea, Murcia</figcaption></figure><div><a class="btn" href="#directo-s">Bajar a «Directo» ↓</a></div></div></div></li>
     </ol>
@@ -483,11 +530,14 @@
       <figure><div class="trat" style="--luz:1.5"><img src="assets/img/mamba-azul.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>Sala Mamba, Murcia · diciembre de 2023</figcaption></figure>
     </div>
 
+    <h3 class="sub">Las noches, en fotos</h3>
+    <div class="albumes" id="albumes"></div>
+
     <h3 class="sub">El archivo</h3>
     <div class="cifras">
       <div><b>+200</b><small>noches de directo</small></div>
       <div><b id="n-lugares">0</b><small>lugares distintos</small></div>
-      <div><b>2014</b><small>el año en que empezó</small></div>
+      <div><b>2010</b><small>la foto más antigua del sótano</small></div>
     </div>
     <div class="anios" id="anios" role="group" aria-label="Año"></div>
     <ol class="noches" id="noches"></ol>
@@ -576,7 +626,7 @@
 
     <p class="kit"><a class="btn ghost" href="assets/kit-el-sotano-del-doctor.pdf" download>↓ Descargar el kit en PDF</a><span class="nota">Una hoja con formatos, avales y contacto, lista para reenviar.</span></p>
 
-    <form id="pedir" novalidate>
+    <form id="pedir" novalidate><input class="trampa" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
       <h3>Pídenos fecha</h3>
       <fieldset><legend>¿Qué organizas?</legend><div class="ops"><label><input type="radio" name="tipo" value="Sala o club" checked><i>Sala o club</i></label><label><input type="radio" name="tipo" value="Festival"><i>Festival</i></label><label><input type="radio" name="tipo" value="Fiestas populares"><i>Fiestas populares</i></label><label><input type="radio" name="tipo" value="Evento privado"><i>Evento privado</i></label><label><input type="radio" name="tipo" value="Evento de empresa"><i>Evento de empresa</i></label></div></fieldset>
       <fieldset><legend>Formato</legend><div class="ops"><label><input type="radio" name="formato" value="Eléctrico"><i>Eléctrico</i></label><label><input type="radio" name="formato" value="Acústico (El Sótano Básico)"><i>Acústico · El Sótano Básico</i></label><label><input type="radio" name="formato" value="Aconsejadme" checked><i>Aconsejadme</i></label></div></fieldset>
@@ -593,7 +643,7 @@
   <section class="planta hecha" id="lista" data-n="−8" data-t="La lista de espera">
     <div class="cab"><div class="n">−8</div><div><div class="tag mono">Planta −8</div><h2>La lista de espera</h2>
       <p>La última planta. Apúntate y te enterarás de cada fecha antes que nadie. Solo te escribiremos para eso.</p></div></div>
-    <form id="apuntar" novalidate>
+    <form id="apuntar" novalidate><input class="trampa" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
       <label><span>Tu correo *</span><input type="email" name="correo" required autocomplete="email" inputmode="email"></label>
       <label><span>Tu ciudad</span><input type="text" name="ciudad" autocomplete="address-level2"></label>
       <button class="btn rojo" type="submit">Apúntame</button>
@@ -610,6 +660,17 @@
   <div class="mono">Murcia<a id="pie-correo"></a><div class="redes solo" data-redes></div></div>
   <div class="legal">© <span id="pie-anio">2026</span> El Sótano del Doctor · <a href="privacidad.html">Privacidad</a> · <a href="#descenso">Subir a la calle ↑</a></div>
 </footer>
+
+<!-- El visor de fotos de cada noche -->
+<dialog id="galeria" aria-labelledby="gal-t">
+  <header><div><b id="gal-t"></b><small class="mono" id="gal-p"></small></div><span class="mono" id="gal-n" aria-live="polite"></span><button type="button" class="mono" id="gal-x">Cerrar ✕</button></header>
+  <div class="escena" id="gal-e">
+    <button type="button" class="ant" id="gal-a" aria-label="Foto anterior">←</button>
+    <div class="trat" id="gal-f"><img id="gal-img" alt="" decoding="async"></div>
+    <button type="button" class="sig" id="gal-s" aria-label="Foto siguiente">→</button>
+  </div>
+  <div class="tirilla" id="gal-m" role="group" aria-label="Fotos de esta noche"></div>
+</dialog>
 
 <!-- El QR del concierto interactivo, a un toque desde cualquier planta -->
 <dialog id="qr-dlg" aria-labelledby="qr-t">
@@ -646,10 +707,33 @@ const CONTACTO = { email: 'elsotanodeldoctor@gmail.com', envio: '' };
 const AGENDA_APP = 'https://firestore.googleapis.com/v1/projects/idoctormusicband/databases/(default)/documents/bands/7sOz3LnqNGOEuLLyDGwMLCprXcy1/publicLive/current';
 /* CLIPS: la cartelera de la «Sala de cine». Cada uno es assets/video/<id>.mp4 con su fotograma assets/img/cine-<id>.jpg */
 const CLIPS = [
+  { id: 'trips-2026', titulo: 'Trips', pie: 'Cabo de Palos · 2026' },
+  { id: 'sala-rem-2025', titulo: 'Sala REM', pie: 'Navidad · 2025' },
+  { id: 'malecon-2025', titulo: 'Las Noches del Malecón', pie: 'Murcia · junio de 2025' },
+  { id: 'trips-2025', titulo: 'Trips', pie: 'Verano · 2025' },
+  { id: 'murcia-gastronomica-2024', titulo: 'Murcia Gastronómica', pie: 'Noviembre · 2024' },
   { id: 'trips-2024', titulo: 'Trips', pie: '2024' },
   { id: 'plaza-romea-2024', titulo: 'Plaza del Romea', pie: 'Fiestas de Primavera · 2024' },
   { id: 'alcantarilla-2022', titulo: 'Alcantarilla', pie: '2022' },
   { id: 'desde-casa', titulo: 'Desde casa', pie: 'Cada uno en la suya' },
+];
+/* ALBUMES: las noches con fotos. Cada una es la carpeta assets/img/noches/<id>/ con 01.jpg, 02.jpg… (y 01-m.jpg… en pequeño).
+   { id, t: título, p: lugar y fecha, n: cuántas fotos, luz: brillo del tratamiento (opcional), c: autor de las fotos (opcional) } */
+const ALBUMES = [
+  { id: 'romea-2024', t: 'Plaza del Romea', p: 'Murcia · 6 de abril de 2024', n: 12, luz: 1.1 },
+  { id: 'mamba-2023', t: 'Sala Mamba', p: 'Murcia · 22 de diciembre de 2023', n: 12 },
+  { id: 'ensayo-2023', t: 'En el local de ensayo', p: '20 de diciembre de 2023', n: 12, luz: 1.3 },
+  { id: 'plaza-toros-2023', t: 'Plaza de Toros', p: 'Murcia · 5 de octubre de 2023', n: 10, c: 'M. A. Caparrós' },
+  { id: 'rockbiff-2023', t: 'Rockbiff', p: 'Murcia · 28 de abril de 2023', n: 12 },
+  { id: 'sardina-2023', t: 'Entierro de la Sardina', p: 'Murcia · 15 de abril de 2023', n: 7 },
+  { id: 'g10', t: 'Granada', p: '5 de noviembre de 2022', n: 12 },
+  { id: 'odiseo', t: 'Odiseo', p: 'Marzo de 2020', n: 10 },
+  { id: 'plaza-toros-2019', t: 'Plaza de Toros', p: 'Murcia · 25 de mayo de 2019', n: 12, luz: 1.15, c: 'Goio Villanueva y Joaquín Zamarro' },
+  { id: 'rockbiff-2019', t: 'Rockbiff', p: '2019', n: 9, luz: 1.3 },
+  { id: 'la-flota', t: 'La Flota', p: 'Murcia · 26 de noviembre de 2016', n: 12 },
+  { id: 'rincon-alfonso', t: 'Rincón de Alfonso', p: 'Junio de 2016', n: 11, luz: 1.3 },
+  { id: 'galua', t: 'En el Galúa', p: 'Junio de 2016', n: 8 },
+  { id: 'kitsch-2015', t: 'Bar Kitsch', p: 'Murcia · 29 de enero de 2015', n: 11, luz: 1.4 },
 ];
 /* PRENSA: [medio, cuándo, de qué va, enlace] */
 const PRENSA = [
@@ -860,6 +944,37 @@ const REDES = [
 ];
 document.querySelectorAll('[data-redes]').forEach(c => c.insertAdjacentHTML('beforeend', REDES.map(([n, u, d]) =>
   `<a href="${u}" target="_blank" rel="noopener" title="${n}" aria-label="${n} de El Sótano del Doctor"><svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg><em>${n}</em></a>`).join('')));
+/* Las noches en fotos: la rejilla de álbumes y el visor a pantalla completa */
+{ const DUOS = [['linear-gradient(115deg,#ff3355,#7a2bff 55%,#2b6bff)','#12061f'],['linear-gradient(115deg,#ffc478,#ff3355)','#1a0508'],['linear-gradient(115deg,#bfe4ff,#2b6bff)','#04111c']];
+  const nn = k => String(k + 1).padStart(2, '0'), ruta = (a, k, m) => `assets/img/noches/${a.id}/${nn(k)}${m ? '-m' : ''}.jpg`;
+  const estilo = (a, i) => `--duo:${DUOS[i % 3][0]};--sombra:${DUOS[i % 3][1]};--luz:${a.luz || 1.5}`;
+  const caja = $('#albumes'), d = $('#galeria'), f = $('#gal-f'), img = $('#gal-img'), tira = $('#gal-m'); let A = 0, K = 0;
+  if (!ALBUMES.length) { caja.previousElementSibling.hidden = true; caja.hidden = true; }
+  caja.innerHTML = ALBUMES.map((a, i) => `<button type="button" data-a="${i}" aria-label="${esc(a.t)}, ${esc(a.p)}: ver ${a.n} fotos"><span class="trat" style="${estilo(a, i)}"><img src="${ruta(a, 0, 1)}" alt="" loading="lazy" decoding="async"><i>${a.n} fotos</i></span><b>${esc(a.t)}</b><small>${esc(a.p)}</small></button>`).join('');
+  let ar = 1.5;
+  const encaja = () => { const e = $('#gal-e'), cs = getComputedStyle(e);
+    const w = e.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), h = e.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    const W = Math.min(w, h * ar); f.style.width = Math.floor(W) + 'px'; f.style.height = Math.floor(W / ar) + 'px'; };
+  const pinta = k => { const a = ALBUMES[A]; K = (k + a.n) % a.n;
+    f.classList.add('carga'); img.src = ruta(a, K); img.alt = `${a.t}, ${a.p}. Foto ${K + 1} de ${a.n}`;
+    $('#gal-n').textContent = `${K + 1} / ${a.n}`;
+    tira.querySelectorAll('button').forEach((b, j) => { b.setAttribute('aria-current', j === K); if (j === K) b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'auto' }); });
+    new Image().src = ruta(a, (K + 1) % a.n); };
+  img.addEventListener('load', () => { ar = img.naturalWidth / img.naturalHeight || 1.5; encaja(); f.classList.remove('carga'); });
+  addEventListener('resize', () => { if (d.open) encaja(); });
+  let origen = null; d.addEventListener('close', () => { if (origen) origen.focus({ preventScroll: true }); });
+  caja.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b) return; origen = b; A = +b.dataset.a; const a = ALBUMES[A];
+    f.style.cssText = estilo(a, A); $('#gal-t').textContent = a.t; $('#gal-p').textContent = a.p + (a.c ? ' · Fotos: ' + a.c : '');
+    tira.innerHTML = Array.from({ length: a.n }, (_, j) => `<button type="button" data-k="${j}" aria-label="Foto ${j + 1}"><img src="${ruta(a, j, 1)}" alt="" loading="lazy" decoding="async"></button>`).join('');
+    d.showModal(); pinta(0); $('#gal-s').focus(); });
+  tira.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) pinta(+b.dataset.k); });
+  $('#gal-a').onclick = () => pinta(K - 1); $('#gal-s').onclick = () => pinta(K + 1); $('#gal-x').onclick = () => d.close();
+  d.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') pinta(K - 1); else if (e.key === 'ArrowRight') pinta(K + 1); });
+  let x0 = null; const esc2 = $('#gal-e');
+  esc2.addEventListener('pointerdown', e => { x0 = e.pointerType === 'mouse' ? null : e.clientX; });
+  esc2.addEventListener('pointerup', e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 44) pinta(K + (dx < 0 ? 1 : -1)); });
+  esc2.addEventListener('pointercancel', () => { x0 = null; }); }
+
 /* El QR del concierto: un botón delante de las redes en el carril, la portada, el menú y el pie */
 document.querySelectorAll('.redes.solo[data-redes]').forEach(c => c.insertAdjacentHTML('afterbegin',
   '<button type="button" class="qr-btn" data-qr title="Concierto interactivo: abrir el QR" aria-label="Concierto interactivo: abrir el código QR"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M3 3h7v7H3V3zm2 2v3h3V5H5zm9-2h7v7h-7V3zm2 2v3h3V5h-3zM3 14h7v7H3v-7zm2 2v3h3v-3H5zm9-2h3v3h-3v-3zm4 0h3v3h-3v-3zm-4 4h3v3h-3v-3zm4 0h3v3h-3v-3z"/></svg><em>QR<i> del concierto</i></em></button>'));
@@ -868,6 +983,20 @@ document.querySelectorAll('.redes.solo[data-redes]').forEach(c => c.insertAdjace
   $('#qr-x').addEventListener('click', () => d.close());
   d.addEventListener('click', e => { if (e.target === d) d.close(); }); }
 document.querySelectorAll('[data-correo]').forEach(a => { a.href = correo(a.dataset.correo, (a.dataset.cuerpo || '').replace(/\\n/g, '\n')); });
+
+/* Portada en movimiento: tras unos segundos con la foto entra el montaje y, al acabar, vuelve la foto.
+   No se carga con «reducir movimiento», con ahorro de datos ni mientras la portada no está a la vista. */
+{ const v = $('#reel'), duo = v.parentElement, red = navigator.connection || {}; let aLaVista = false, t = null, cargado = false;
+  const lento = red.saveData || /2g/.test(red.effectiveType || '');
+  const puede = () => aLaVista && !quieto && !lento && !document.hidden && llegada.classList.contains('on');
+  const entra = () => { t = null; if (!puede()) return;
+    if (!cargado) { v.src = `assets/video/portada${innerHeight > innerWidth ? '-v' : ''}.mp4`; cargado = true; } else v.currentTime = 0;
+    v.play().catch(() => {}); };
+  v.addEventListener('playing', () => duo.classList.add('rodando'));
+  v.addEventListener('ended', () => { duo.classList.remove('rodando'); t = setTimeout(entra, 6000); });
+  setInterval(() => { if (puede()) { if (!t && v.paused && !duo.classList.contains('rodando')) t = setTimeout(entra, 3500); }
+    else { clearTimeout(t); t = null; if (!v.paused) v.pause(); duo.classList.remove('rodando'); } }, 600);
+  alVer(seccion, ve => { aLaVista = ve; }); }
 
 /* Planta −1 · La historia */
 (function(){
@@ -934,7 +1063,7 @@ document.querySelectorAll('[data-correo]').forEach(a => { a.href = correo(a.data
     e.preventDefault(); ok.classList.add('ver');
     const c = f.correo.value.trim(), ciudad = f.ciudad.value.trim();
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c)){ f.correo.setAttribute('aria-invalid', 'true'); f.correo.focus(); ok.textContent = 'Necesitamos un correo válido para poder avisarte.'; return; }
-    if (await enviar({ tipo: 'lista', correo: c, ciudad })){ ok.textContent = 'Apuntado. Te escribiremos en cuanto haya fecha nueva.'; f.reset(); return; }
+    if (await enviar({ tipo: 'lista', correo: c, ciudad, trampa: f.web.value })){ ok.textContent = 'Apuntado. Te escribiremos en cuanto haya fecha nueva.'; f.reset(); return; }
     location.href = correo('Apúntame a la lista de espera', `Quiero enterarme de las próximas fechas de El Sótano del Doctor.\n\nMi correo: ${c}\nMi ciudad: ${ciudad || 'sin decir'}`);
     ok.textContent = `Debería haberse abierto tu programa de correo: pulsa «Enviar» y estás dentro.\nSi no se ha abierto, escríbenos a ${CONTACTO.email} y te apuntamos.`;
   });
@@ -980,7 +1109,7 @@ document.querySelectorAll('[data-correo]').forEach(a => { a.href = correo(a.data
 /* Formularios: con CONTACTO.envio van directos al servicio; sin él (o si falla), se abre el correo del visitante */
 async function enviar(datos){
   if (!CONTACTO.envio) return false;
-  try { const r = await fetch(CONTACTO.envio, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(datos) }); return r.ok; }
+  try { const r = await fetch(CONTACTO.envio, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ banda: 'esdd', ...datos }) }); return r.ok; }
   catch (e) { return false; }
 }
 /* La agenda de la app, si la banda la ha publicado */
@@ -1008,7 +1137,7 @@ if (AGENDA_APP) fetch(AGENDA_APP).then(r => r.ok ? r.json() : null).then(d => {
     if (faltan.length){ faltan.forEach(c => c.setAttribute('aria-invalid', 'true')); faltan[0].focus(); ok.textContent = 'Falta algún dato: revisa los campos marcados.'; return; }
     const texto = [`Solicitud de contratación · El Sótano del Doctor`, ``, `Qué: ${v.tipo}`, `Formato: ${v.formato}`, `Fecha: ${v.fecha ? dia(v.fecha).toLocaleDateString('es-ES', { dateStyle: 'full' }) : 'sin decidir'}`,
       `Ciudad: ${v.ciudad}`, `Aforo: ${v.aforo || 'sin decidir'}`, ``, `De: ${v.nombre}`, `Responder a: ${v.contacto}`, v.mensaje ? `\n${v.mensaje}` : ''].join('\n').trim();
-    if (await enviar({ tipo: 'contratacion', ...v, texto })){ ok.textContent = 'Solicitud enviada. Te responderemos al contacto que nos has dejado.'; f.reset(); return; }
+    if (await enviar({ ...v, que: v.tipo, tipo: 'contratacion', trampa: v.web })){ ok.textContent = 'Solicitud enviada. Te responderemos al contacto que nos has dejado.'; f.reset(); return; }
     if (CONTACTO.email){
       location.href = `mailto:${CONTACTO.email}?subject=${encodeURIComponent('Contratación · ' + v.ciudad)}&body=${encodeURIComponent(texto)}`;
       ok.textContent = `Debería haberse abierto tu programa de correo con la solicitud ya escrita: solo queda pulsar «Enviar».\nSi no se ha abierto, copia este texto y mándalo a ${CONTACTO.email}\n\n` + texto;
