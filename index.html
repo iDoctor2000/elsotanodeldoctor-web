@@ -92,7 +92,7 @@
   .neon{position:absolute;z-index:2;left:50%;top:4.5vh;width:min(60vw,44vh,460px);transform:translateX(-50%);
         filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 22px var(--rojo)) drop-shadow(0 0 70px var(--rojo));animation:neon 6s infinite}
   @keyframes neon{0%,7%,9%,100%{opacity:1}8%{opacity:.55}52%{opacity:1}53%{opacity:.7}54%{opacity:1}}
-  .lema{position:absolute;z-index:3;left:4vw;right:4vw;bottom:calc(46px + 5vh + 132px);opacity:.9}
+  .lema{position:absolute;z-index:3;left:4vw;right:4vw;bottom:var(--sobre-info,calc(46px + 5vh + 158px));opacity:.9}
   .info{position:absolute;z-index:3;left:4vw;right:4vw;bottom:calc(46px + 5vh);display:flex;align-items:flex-end;justify-content:space-between;gap:22px;flex-wrap:wrap}
   .prox small{display:block;opacity:.8;margin-bottom:8px}
   .prox strong{display:block;font:400 clamp(28px,3.4vw,52px)/1 var(--serif)}
@@ -491,6 +491,8 @@
   }
   @media (max-aspect-ratio:1/1) and (max-height:720px){.lema{display:none}.neon{width:min(56vw,25svh)}}
   @media (max-aspect-ratio:1/1) and (min-width:600px){.lema{display:none}.neon{width:min(62vw,24svh)}}
+  @media (max-aspect-ratio:1/1){.aviso-web{margin:0 auto 12px}}
+  @media (max-aspect-ratio:1/1) and (max-height:720px),(max-aspect-ratio:1/1) and (min-width:600px){.lema:has(.aviso-web){display:block;top:auto;bottom:var(--sobre-info);font-size:0}.lema .aviso-web{margin-bottom:0}}
   /* Con «reducir movimiento» activado se llega directamente al directo; la bajada queda a un botón */
   html:has(body.quieto){scroll-behavior:auto}
   body.quieto #descenso{height:100vh;height:100dvh}
@@ -1491,7 +1493,7 @@ async function enviar(datos){
   catch (e) { return false; }
 }
 /* La agenda de la app, si la banda la ha publicado */
-if (AGENDA_APP) fetch(AGENDA_APP).then(r => r.ok ? r.json() : null).then(d => {
+const AGENDA_LISTA = AGENDA_APP && fetch(AGENDA_APP).then(r => r.ok ? r.json() : null).then(d => {
   const lista = d && d.fields && d.fields.agenda && d.fields.agenda.arrayValue; if (!lista) return;
   FUTURAS = (lista.values || []).map(x => { const f = (x.mapValue || {}).fields || {}, q = {};
       ['fecha', 'hora', 'sala', 'ciudad', 'entradas'].forEach(k => { if (f[k] && f[k].stringValue) q[k] = f[k].stringValue.trim(); }); return q; })
@@ -1503,20 +1505,32 @@ if (AGENDA_APP) fetch(AGENDA_APP).then(r => r.ok ? r.json() : null).then(d => {
 
 /* El ambiente y el aviso: los pone la cuenta de la banda en MusicBand («Ambiente de la web»). Las fechas van por mes y día */
 const AMBIENTE_APP = AGENDA_APP.replace(/current$/, 'web');
-const ambienteDe = (c, hoy) => { const h = String(hoy.getMonth() + 1).padStart(2, '0') + '-' + String(hoy.getDate()).padStart(2, '0');
+/* Las de serie; lo que la banda guarde manda. «P+1» son días contados desde el Domingo de Resurrección. Con las dos vacías, no se usa */
+const FECHAS_AMBIENTE = { navidad: ['12-01', '01-06'], nochevieja: ['12-31', '01-01'], reyes: ['01-05', '01-06'], valentin: ['02-13', '02-14'], primavera: ['P+1', 'P+7'], sardina: ['P+5', 'P+6'], verano: ['06-21', '09-15'], halloween: ['10-25', '11-01'], musica: ['11-22', '11-22'], aniversario: ['', ''] };
+const mmdd = f => String(f.getMonth() + 1).padStart(2, '0') + '-' + String(f.getDate()).padStart(2, '0');
+const delAnio = (v, y) => { const m = /^P([+-]\d+)$/.exec(v || ''); if (!m) return v || '';
+  const a = y % 19, b = y / 100 | 0, c = y % 100, h = (19 * a + b - (b >> 2) - ((b - ((b + 8) / 25 | 0) + 1) / 3 | 0) + 15) % 30, l = (32 + 2 * (b % 4) + 2 * (c >> 2) - h - c % 4) % 7, k = (a + 11 * h + 22 * l) / 451 | 0, t = h + l - 7 * k + 114;
+  return mmdd(new Date(y, (t / 31 | 0) - 1, t % 31 + 1 + +m[1])); };
+const ambienteDe = (c, hoy, conciertos = []) => { const h = mmdd(hoy), y = hoy.getFullYear();
   if (c.modo === 'siempre') return c.tema || null; if (c.modo !== 'fechas') return null;
-  const n = v => v.slice(0, 2) * 31 + +v.slice(3), largo = f => (n(f.hasta) - n(f.desde) + 372) % 372, t = Object.entries(c.fechas || {}).filter(([, f]) => f && f.desde && f.hasta && (f.desde <= f.hasta ? h >= f.desde && h <= f.hasta : h >= f.desde || h <= f.hasta));
-  return t.length ? t.sort((a, b) => largo(a[1]) - largo(b[1]))[0][0] : null; };   // si coinciden dos, gana el más corto
+  if (c.concierto !== 'no' && conciertos.includes(y + '-' + h)) return 'concierto';
+  const n = v => v.slice(0, 2) * 31 + +v.slice(3), t = Object.entries(FECHAS_AMBIENTE).map(([k, [d, a]]) => { const f = (c.fechas || {})[k] || { desde: d, hasta: a }; return [k, delAnio(f.desde, y), delAnio(f.hasta, y)]; }).filter(([, d, a]) => d && a && (d <= a ? h >= d && h <= a : h >= d || h <= a));
+  const largo = q => (n(q[2]) - n(q[1]) + 372) % 372; return t.length ? t.sort((a, b) => largo(a) - largo(b))[0][0] : null; };   // si coinciden dos, gana el más corto
 { const llano = v => !v ? undefined : v.arrayValue ? (v.arrayValue.values || []).map(llano) : v.mapValue ? Object.fromEntries(Object.entries(v.mapValue.fields || {}).map(([k, w]) => [k, llano(w)])) : v.integerValue !== undefined ? +v.integerValue : v.doubleValue !== undefined ? v.doubleValue : v.stringValue;
-  const enciende = async (tema, nivel, siempre) => { if (!tema || (quieto && !siempre)) return; nivel = [1, 2, 3].includes(nivel) ? nivel : 2; try { amb = (await import('./assets/js/ambientes.js?v=1')).pon(tema, nivel); } catch (e) {} };
-  const regala = async (l, todas) => { if (Array.isArray(l) && l.length) try { (await import('./assets/js/ambientes.js?v=1')).regalos(l, todas); } catch (e) {} };
+  const enciende = async (tema, nivel, siempre) => { if (!tema || (quieto && !siempre)) return; nivel = [1, 2, 3].includes(nivel) ? nivel : 2; try { amb = (await import('./assets/js/ambientes.js?v=2')).pon(tema, nivel); } catch (e) {} };
+  const regala = async (l, todas) => { if (Array.isArray(l) && l.length) try { (await import('./assets/js/ambientes.js?v=2')).regalos(l, todas); } catch (e) {} };
   const prueba = location.hash.match(/^#ambiente=([a-z]+)(?:\.([1-3]))?$/);   // la vista previa de MusicBand: solo la ve quien abre ese enlace
   if (prueba) enciende(prueba[1], +(prueba[2] || 2), true);
-  fetch(AMBIENTE_APP).then(r => r.ok ? r.json() : null).then(d => { const f = d && d.fields; if (!f) return;
-    const c = llano(f.ambiente) || {}, toca = prueba ? prueba[1] : ambienteDe(c, new Date()); if (!prueba) enciende(toca, c.nivel); if (toca === 'reyes') regala(llano(f.sorpresas), !!prueba);
+  Promise.all([fetch(AMBIENTE_APP).then(r => r.ok ? r.json() : null), AGENDA_LISTA]).then(([d]) => { const f = d && d.fields; if (!f) return;
+    const c = llano(f.ambiente) || {}, toca = prueba ? prueba[1] : ambienteDe(c, new Date(), FUTURAS.map(q => q.fecha)); if (!prueba) enciende(toca, c.nivel); if (toca === 'reyes') regala(llano(f.sorpresas), !!prueba);
     const a = llano(f.aviso) || {}, t = String(a.texto || '').trim().slice(0, 90); if (!t || (a.hasta && dia(a.hasta) < HOY)) return;
     const e = document.createElement('span'); e.className = 'aviso-web'; e.textContent = t; document.querySelector('.lema').prepend(e);
   }).catch(() => {}); }
+
+/* El lema, siempre por encima del bloque de fechas */
+{ const caja = document.querySelector('#llegada'), info = caja.querySelector('.info');
+  const mide = () => { if (info.offsetHeight) caja.style.setProperty('--sobre-info', caja.offsetHeight - info.offsetTop + 14 + 'px'); };
+  const o = new ResizeObserver(mide); o.observe(info); o.observe(caja); mide(); }
 
 /* Planta −7 · Contratación */
 (function(){
