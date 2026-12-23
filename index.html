@@ -509,6 +509,43 @@
   .mosaico button:focus-visible{box-shadow:0 0 0 3px var(--ambar)}
   @media (max-width:700px){.mosaico{--alto:110px;gap:4px}#fototeca .filtros select{max-width:190px}}
   @media (min-width:1800px){.mosaico{--alto:290px}}
+
+  /* La sala de El Doctor: un cañón de luz sobre cada foto; los demás siguen ahí, en penumbra */
+  @property --fx{syntax:"<percentage>";inherits:true;initial-value:50%}
+  @property --fy{syntax:"<percentage>";inherits:true;initial-value:50%}
+  @property --ab{syntax:"<number>";inherits:true;initial-value:1}
+  .foco{--a:#fff0d9;--b:#ff5a4a;--c:#8a3596;--sombra:#12061f;--k:1}
+  .foco.t1{--a:#fff4de;--b:#ffb052;--c:#a03a28;--sombra:#1a0508}
+  .foco.t2{--a:#f4fbff;--b:#5fa4ff;--c:#3448b4;--sombra:#04111c}
+  .foco::before{background:radial-gradient(ellipse calc(var(--ra)*var(--k)*var(--ab)*1%) calc(var(--ra)*var(--k)*var(--ab)*var(--ar)*1%) at var(--fx) var(--fy),var(--a) 0,var(--a) 34%,var(--b) 88%,var(--c) 175%)}
+  .foco img{object-position:var(--ox) var(--oy);filter:grayscale(1) contrast(1.04) brightness(var(--luz,1.2))}
+  #ft-lista .doc{margin:0 calc(-1*clamp(6px,3vw,34px));display:grid;gap:6px}
+  .doc .fila{display:flex;gap:6px}
+  .doc button{position:relative;display:block;width:100%;flex:var(--ar) 1 0;min-width:0;padding:0;border:0;background:#0b0a0d;overflow:hidden;cursor:zoom-in}
+  .doc .foco{display:block;aspect-ratio:var(--ar);--ab:.12;transition:--ab 1.5s cubic-bezier(.2,.7,.2,1),--fx .35s ease-out,--fy .35s ease-out}
+  .doc .foco.luz{--ab:1}
+  .doc .foco img{transition:transform 2.4s cubic-bezier(.2,.7,.2,1);transform:scale(1.07)}
+  .doc .foco.luz img{transform:none}
+  .doc .plena .foco{--ar:2}
+  .doc .dos .foco{--ar:.96}
+  .doc button>i{position:absolute;z-index:4;left:16px;bottom:14px;color:var(--hueso);font:400 11px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;text-align:left;text-shadow:0 1px 8px #000,0 0 2px #000}
+  .doc button:focus-visible{outline:none}.doc button:focus-visible::after{content:"";position:absolute;inset:0;z-index:5;border:3px solid var(--ambar)}
+  .doc .frente{position:relative}
+  .doc .frente .letras{position:absolute;z-index:4;right:clamp(16px,4vw,60px);bottom:clamp(20px,5vw,64px);pointer-events:none;text-align:right;text-shadow:0 4px 40px rgba(0,0,0,.65)}
+  #ft-lista .frente h3{margin:0;font:400 clamp(64px,13vw,230px)/.86 var(--display);text-transform:uppercase}
+  .doc .frente p{margin:14px 0 0;font:400 clamp(17px,1.7vw,25px)/1.3 var(--serif);color:var(--ambar)}
+  .doc .frente .raton{display:none}@media (hover:hover){.doc .frente .raton{display:inline}}
+  .doc .frente .foco{--barre:1}
+  .doc .frente .foco.luz{animation:barrido 3.4s cubic-bezier(.45,0,.25,1)}
+  @keyframes barrido{0%{--fx:96%;--ab:.45}45%{--fx:8%;--ab:.45}100%{--ab:1}}
+  #galeria .foco{--ab:1}
+  #fototeca .filtros .suyo{border-color:var(--ambar);color:var(--ambar)}
+  #fototeca .filtros :disabled{opacity:.35;cursor:default}
+  .musicos .susfotos{margin-top:12px;padding:10px 14px;border:1px solid var(--ambar);border-radius:99px;background:none;color:var(--ambar);font:400 12px var(--mono);cursor:pointer}
+  .musicos .susfotos:hover,.musicos .susfotos:focus-visible{background:var(--ambar);color:var(--negro);outline:none}
+  body.quieto .doc .foco,body.quieto .doc .foco img{animation:none!important;transition:none;transform:none;--ab:1}
+  @media (prefers-reduced-motion:reduce){.doc .foco,.doc .foco img{animation:none!important;transition:none;transform:none;--ab:1}}
+  @media (max-width:700px){.doc,.doc .fila{gap:4px!important}.doc .plena .foco{--ar:.8;--k:1.7}.doc .fila.tres{flex-wrap:wrap}.doc .fila.tres button:first-child{flex-basis:100%}.doc .apila{flex-direction:column}.doc .apila button{flex:none}.doc button>i{left:9px;bottom:8px;font-size:9px;letter-spacing:.08em}.doc .frente .letras{left:16px;right:16px;bottom:44px;text-align:left}}
 </style>
 </head>
 <body>
@@ -676,7 +713,7 @@
       <div class="aro"></div>
     </div>
     <ul class="musicos">
-      <li><div class="foto"><div class="trat" style="--luz:2.3"><img src="assets/img/banda/juan.jpg" alt="" width="720" height="960" loading="lazy" decoding="async"></div><div class="trat rx" style="--luz:2.3" aria-hidden="true"><img src="assets/img/banda/juan.jpg" alt="" loading="lazy" decoding="async"><i class="rayas"></i></div></div><b>Juan Antonio Gómez</b><span>Voz y guitarra</span></li>
+      <li><div class="foto"><div class="trat" style="--luz:2.3"><img src="assets/img/banda/juan.jpg" alt="" width="720" height="960" loading="lazy" decoding="async"></div><div class="trat rx" style="--luz:2.3" aria-hidden="true"><img src="assets/img/banda/juan.jpg" alt="" loading="lazy" decoding="async"><i class="rayas"></i></div></div><b>Juan Antonio Gómez</b><span>Voz y guitarra</span><button type="button" class="susfotos" id="ft-doctor">Ver sus fotos →</button></li>
       <li><div class="foto"><div class="trat" style="--luz:2.0"><img src="assets/img/banda/fernando.jpg" alt="" width="720" height="960" loading="lazy" decoding="async"></div><div class="trat rx" style="--luz:2.0" aria-hidden="true"><img src="assets/img/banda/fernando.jpg" alt="" loading="lazy" decoding="async"><i class="rayas"></i></div></div><b>Fernando Caride</b><span>Voz</span></li>
       <li><div class="foto"><div class="trat" style="--luz:2.0"><img src="assets/img/banda/gerardo.jpg" alt="" width="720" height="960" loading="lazy" decoding="async"></div><div class="trat rx" style="--luz:2.0" aria-hidden="true"><img src="assets/img/banda/gerardo.jpg" alt="" loading="lazy" decoding="async"><i class="rayas"></i></div></div><b>Gerardo Zambudio</b><span>Guitarra</span></li>
       <li><div class="foto"><div class="trat" style="--luz:2.4"><img src="assets/img/banda/juanjo.jpg" alt="" width="720" height="960" loading="lazy" decoding="async"></div><div class="trat rx" style="--luz:2.4" aria-hidden="true"><img src="assets/img/banda/juanjo.jpg" alt="" loading="lazy" decoding="async"><i class="rayas"></i></div></div><b>Juanjo Pelegrín</b><span>Guitarra</span></li>
@@ -1090,13 +1127,14 @@ document.querySelectorAll('[data-redes]').forEach(c => c.insertAdjacentHTML('bef
     const w = e.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), h = e.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
     const W = Math.min(w, h * ar); f.style.width = Math.floor(W) + 'px'; f.style.height = Math.floor(W / ar) + 'px'; };
   /* L: la lista que se está viendo, de { a: álbum, k: número de foto }; puede ser una noche o un filtro de la fototeca */
+  const luz = o => `--ra:${o.ra};--ox:${o.x}%;--oy:${o.y}%;--fx:${o.x}%;--fy:${o.y}%;--luz:1.2`, rutaD = (o, m) => `assets/img/doctor/${String(o.n).padStart(2, '0')}${m ? '-m' : ''}.jpg`;
   let L = []; const datos = (a, k) => (FICHAS[ALBUMES[a].id] || [])[k];
-  const pinta = k => { K = (k + L.length) % L.length; const { a: A, k: n } = L[K], a = ALBUMES[A], q = datos(A, n);
-    f.style.cssText = estilo(a, A, q); encaja(); $('#gal-t').textContent = a.t; $('#gal-p').textContent = a.p + (a.c ? ' · Fotos: ' + a.c : '');
-    f.classList.add('carga'); img.src = ruta(a, n); img.alt = (q && q[3] ? q[3] + '. ' : '') + `${a.t}, ${a.p}`;
+  const pinta = k => { K = (k + L.length) % L.length; const { a: A, k: n, d: D } = L[K], a = ALBUMES[A], q = datos(A, n);
+    f.className = D ? `trat foco t${D.c}` : 'trat'; f.style.cssText = D ? luz(D) + `;--ar:${q ? q[0] / q[1] : 1.5}` : estilo(a, A, q); encaja(); $('#gal-t').textContent = a.t; $('#gal-p').textContent = a.p + (a.c ? ' · Fotos: ' + a.c : '');
+    f.classList.add('carga'); img.src = D ? rutaD(D) : ruta(a, n); img.alt = (q && q[3] ? q[3] + '. ' : '') + `${a.t}, ${a.p}`;
     $('#gal-n').textContent = `${K + 1} / ${L.length}`;
     tira.querySelectorAll('button').forEach((b, j) => { b.setAttribute('aria-current', j === K); if (j === K) b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'auto' }); });
-    const s = L[(K + 1) % L.length]; new Image().src = ruta(ALBUMES[s.a], s.k); };
+    const s = L[(K + 1) % L.length]; new Image().src = s.d ? rutaD(s.d) : ruta(ALBUMES[s.a], s.k); };
   const ver = (lista, k, desde) => { L = lista; origen = desde;
     tira.innerHTML = L.map(({ a, k: n }, j) => `<button type="button" data-k="${j}" aria-label="Foto ${j + 1}"><img src="${ruta(ALBUMES[a], n, 1)}" alt="" loading="lazy" decoding="async"></button>`).join('');
     d.showModal(); pinta(k); $('#gal-s').focus(); };
@@ -1113,24 +1151,55 @@ document.querySelectorAll('[data-redes]').forEach(c => c.insertAdjacentHTML('bef
   esc2.addEventListener('pointerup', e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 44) pinta(K + (dx < 0 ? 1 : -1)); });
   esc2.addEventListener('pointercancel', () => { x0 = null; });
   /* La fototeca */
-  const ft = $('#fototeca'), fl = $('#ft-lista'), ff = $('#ft-f'), TIPOS = [['', 'Todas'], ['retrato', 'Retratos'], ['grupo', 'La banda'], ['publico', 'Público'], ['escenario', 'Escenarios'], ['detalle', 'Detalles']];
+  const ft = $('#fototeca'), fl = $('#ft-lista'), ff = $('#ft-f'), TIPOS = [['', 'Todas'], ['retrato', 'Retratos'], ['grupo', 'La banda'], ['doctor', 'El Doctor'], ['publico', 'Público'], ['escenario', 'Escenarios'], ['detalle', 'Detalles']];
   const TODAS = ALBUMES.flatMap((_, A) => noche(A)); let tipo = '', mezcla = false, vista = [];
   $('#ft-abre').textContent = `Abrir la fototeca · ${TODAS.length} fotos`;
-  ff.innerHTML = TIPOS.map(([v, t]) => `<button type="button" data-t="${v}" aria-pressed="${!v}">${t}</button>`).join('') + '<button type="button" class="mezcla" aria-pressed="false">Mezclar</button>'
+  ff.innerHTML = TIPOS.map(([v, t]) => `<button type="button" data-t="${v}"${v === 'doctor' ? ' class="suyo"' : ''} aria-pressed="${!v}">${t}</button>`).join('') + '<button type="button" class="mezcla" aria-pressed="false">Mezclar</button>'
     + `<select aria-label="Ir a una noche"><option value="">Ir a una noche…</option>${ALBUMES.map((a, A) => `<option value="${A}">${esc(a.t)} · ${esc(a.p.replace(/^.* · /, ''))}</option>`).join('')}</select>`;
+  /* La sala de El Doctor: [clase de la fila, [foto de la sala, álbum, número en su noche, foco x, foco y, radio, color], …] */
+  const SALA = [
+    ['cab', [15, 'mamba-2023', 15, 40, 40, 34, 1]],
+    ['plena', [1, 'g10', 13, 48, 42, 30, 0]],
+    ['fila dos', [17, 'mamba-2023', 23, 48, 40, 48, 2], [22, 'mamba-2023', 40, 55, 40, 48, 0]],
+    ['plena', [7, 'plaza-toros-2023', 16, 72, 44, 24, 2]],
+    ['fila tres', [12, 'plaza-toros-2019', 13, 48, 34, 56, 1], [13, 'plaza-toros-2019', 24, 52, 30, 52, 0], [14, 'plaza-toros-2019', 25, 55, 28, 56, 2]],
+    ['plena', [10, 'odiseo', 11, 47, 48, 28, 0]],
+    ['fila apila', [4, 'g10', 27, 50, 36, 42, 1], [5, 'g10', 34, 48, 38, 42, 2]],
+    ['plena', [9, 'plaza-toros-2023', 26, 62, 48, 22, 2]],
+    ['fila dos', [23, 'rockbiff-2023', 18, 50, 42, 46, 0], [24, 'rockbiff-2023', 29, 66, 42, 34, 1]],
+    ['plena', [2, 'g10', 17, 48, 46, 24, 1]],
+    ['fila tres', [8, 'plaza-toros-2023', 25, 58, 42, 38, 0], [21, 'mamba-2023', 35, 40, 46, 42, 2], [29, 'romea-2024', 30, 43, 36, 42, 1]],
+    ['plena', [11, 'odiseo', 13, 50, 46, 22, 0]],
+    ['fila apila', [3, 'g10', 23, 47, 46, 26, 1], [27, 'rockbiff-2023', 38, 46, 42, 28, 0]],
+    ['plena', [30, 'la-flota', 17, 49, 44, 28, 1]],
+    ['fila apila', [28, 'romea-2024', 28, 57, 38, 46, 0], [25, 'rockbiff-2023', 34, 54, 42, 28, 2]],
+    ['plena', [16, 'mamba-2023', 22, 57, 48, 15, 2]],
+    ['fila apila', [18, 'mamba-2023', 25, 28, 44, 22, 0], [20, 'mamba-2023', 34, 69, 58, 24, 1]],
+    ['plena', [6, 'plaza-toros-2023', 15, 24, 45, 16, 0]],
+    ['fila apila', [19, 'mamba-2023', 29, 70, 42, 26, 2], [26, 'rockbiff-2023', 37, 18, 42, 22, 1]]
+  ], DOC = SALA.flatMap(([, ...l]) => l.map(([n, id, m, x, y, ra, c]) => ({ a: ALBUMES.findIndex(q => q.id === id), k: m - 1, d: { n, x, y, ra, c } })));
+  const piezaD = (o, j) => { const a = ALBUMES[o.a], q = datos(o.a, o.k) || [3, 2, '', '']; return `<button type="button" data-j="${j}" style="--ar:${(q[0] / q[1]).toFixed(3)}"><span class="trat foco t${o.d.c}" style="${luz(o.d)}"><img src="${rutaD(o.d, matchMedia('(max-width:700px)').matches)}" alt="${esc(q[3] || 'El Doctor')}" ${j ? 'loading="lazy" ' : ''}decoding="async"></span><i>${esc(a.t)} · ${esc(a.p.match(/\d{4}/)[0])}</i></button>`; };
+  let ojo = null; const montaD = () => { let j = 0; vista = DOC;
+    fl.innerHTML = '<div class="doc">' + SALA.map(([c, ...l]) => `<div class="${c === 'cab' ? 'frente plena' : c}">${l.map(() => piezaD(DOC[j], j++)).join('')}${c === 'cab' ? '<div class="letras"><h3>El Doctor</h3><p>Voz, guitarra y un cañón de luz.<span class="raton"> Muévelo tú.</span></p></div>' : ''}</div>`).join('') + '</div>';
+    ojo = new IntersectionObserver(v => v.forEach(e => { if (e.isIntersecting) { e.target.classList.add('luz'); ojo.unobserve(e.target); } }), { root: fl, threshold: .3 }); fl.querySelectorAll('.foco').forEach(e => ojo.observe(e)); };
+  fl.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || quieto) return; const b = e.target.closest('.doc button'); if (!b) return; const c = b.getBoundingClientRect(), s = b.firstChild.style; s.setProperty('--fx', ((e.clientX - c.left) / c.width * 100).toFixed(1) + '%'); s.setProperty('--fy', ((e.clientY - c.top) / c.height * 100).toFixed(1) + '%'); });
+  fl.addEventListener('pointerout', e => { const b = e.target.closest('.doc button'); if (!b || b.contains(e.relatedTarget)) return; const { x, y } = DOC[+b.dataset.j].d; b.firstChild.style.setProperty('--fx', x + '%'); b.firstChild.style.setProperty('--fy', y + '%'); });
   const pieza = ({ a: A, k }, j) => { const a = ALBUMES[A], q = datos(A, k) || [3, 2]; return `<button type="button" data-j="${j}" style="--r:${(q[0] / q[1]).toFixed(3)}"><span class="trat" style="${estilo(a, A, q)}"><img src="${ruta(a, k, 1)}" alt="${esc(q[3] || a.t)}" loading="lazy" decoding="async"></span></button>`; };
-  const monta = () => { vista = TODAS.filter(x => !tipo || (datos(x.a, x.k) || [])[2] === tipo);
+  const monta = () => { const suya = tipo === 'doctor'; if (ojo) { ojo.disconnect(); ojo = null; }
+    ff.querySelector('.mezcla').disabled = ff.querySelector('select').disabled = suya;
+    if (suya) { montaD(); fl.scrollTop = 0; $('#ft-n').textContent = `${vista.length} fotos`; ff.querySelectorAll('[data-t]').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === tipo)); return; }
+    vista = TODAS.filter(x => !tipo || (datos(x.a, x.k) || [])[2] === tipo);
     if (mezcla) for (let i = vista.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [vista[i], vista[j]] = [vista[j], vista[i]]; }
     let h = '', ult = -1; vista.forEach((x, j) => { if (!mezcla && x.a !== ult){ const a = ALBUMES[x.a]; h += `${ult < 0 ? '' : '</div>'}<h3 id="ft-${x.a}">${esc(a.t)}<small>${esc(a.p)}${a.c ? ' · Fotos: ' + esc(a.c) : ''}</small></h3><div class="mosaico">`; ult = x.a; } h += pieza(x, j); });
     fl.innerHTML = mezcla ? `<div class="mosaico">${h}</div>` : h + (h ? '</div>' : ''); fl.scrollTop = 0; $('#ft-n').textContent = `${vista.length} fotos`;
     ff.querySelectorAll('[data-t]').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === tipo)); ff.querySelector('.mezcla').setAttribute('aria-pressed', mezcla);
     ff.querySelectorAll('option').forEach(o => { if (o.value) o.disabled = mezcla || !vista.some(x => x.a === +o.value); }); };
-  const abreFotos = async () => { await trae; if (!ft.open) ft.showModal(); document.documentElement.style.overflow = 'hidden'; monta(); };
+  let volver = null; const abreFotos = async () => { await trae; if (!ft.open) ft.showModal(); document.documentElement.style.overflow = 'hidden'; monta(); };
   ff.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.classList.contains('mezcla')) mezcla = !mezcla; else tipo = b.dataset.t; monta(); });
   ff.querySelector('select').addEventListener('change', e => { const h = document.getElementById('ft-' + e.target.value); if (h) h.scrollIntoView({ block: 'start', behavior: 'auto' }); e.target.value = ''; });
   fl.addEventListener('click', e => { const b = e.target.closest('[data-j]'); if (b) ver(vista, +b.dataset.j, b); });
-  ft.addEventListener('close', () => { document.documentElement.style.overflow = ''; $('#ft-abre').focus({ preventScroll: true }); if (location.hash === '#fototeca') history.replaceState(null, '', location.pathname + location.search); });
-  $('#ft-abre').onclick = abreFotos; $('#ft-x').onclick = () => ft.close(); if (location.hash === '#fototeca') abreFotos(); }
+  ft.addEventListener('close', () => { document.documentElement.style.overflow = ''; (volver || $('#ft-abre')).focus({ preventScroll: true }); volver = null; if (tipo === 'doctor') tipo = ''; if (/^#(fototeca|el-doctor)$/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); });
+  $('#ft-abre').onclick = () => { if (tipo === 'doctor') tipo = ''; volver = null; abreFotos(); }; $('#ft-doctor').onclick = e => { volver = e.currentTarget; tipo = 'doctor'; abreFotos(); }; $('#ft-x').onclick = () => ft.close(); if (location.hash === '#el-doctor') tipo = 'doctor'; if (/^#(fototeca|el-doctor)$/.test(location.hash)) abreFotos(); }
 
 /* El QR del concierto: un botón delante de las redes en el carril, la portada, el menú y el pie */
 document.querySelectorAll('.redes.solo[data-redes]').forEach(c => c.insertAdjacentHTML('afterbegin',
