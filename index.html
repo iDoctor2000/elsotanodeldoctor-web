@@ -649,7 +649,7 @@
       <button class="btn rojo" type="submit">Apúntame</button>
       <output id="apuntar-ok" role="status"></output>
     </form>
-    <p class="nota">Al pulsar se abre tu programa de correo con el mensaje ya escrito. Cómo tratamos tus datos: <a href="privacidad.html">privacidad</a>.</p>
+    <p class="nota">Solo usaremos tu correo para avisarte de los conciertos. Cómo tratamos tus datos: <a href="privacidad.html">privacidad</a>.</p>
     <div class="redes" data-redes style="margin:7vh 0 0"><span>Y mientras tanto, síguenos</span></div>
   </section>
 </main>
@@ -699,8 +699,9 @@
 const PROXIMAS = [
 ];
 /* CONTACTO: a dónde llegan las solicitudes de «Contratación». Sin correo, el formulario no envía nada. */
-const CONTACTO = { email: 'elsotanodeldoctor@gmail.com', envio: '' };
-/* «envio»: la dirección de un servicio que reciba los formularios (POST con JSON). Mientras esté vacía, los
+const CONTACTO = { email: 'elsotanodeldoctor@gmail.com', envio: 'https://europe-west1-idoctormusicband.cloudfunctions.net/webContact' };
+/* «envio»: la función webContact de iDoctor MusicBand (web/functions-mail), que manda los formularios al buzón de
+   la banda. Solo atiende a esta web: si cambia el dominio, hay que añadirlo en webform.js. Si está vacía o falla, los
    formularios abren el programa de correo del visitante con el mensaje ya escrito.
    AGENDA_APP: la ficha pública de la banda en iDoctor MusicBand. Si algún día trae un campo «agenda»
    (lista de { fecha, hora, sala, ciudad, entradas }), la web enseña esas fechas en vez de las de PROXIMAS. */
@@ -1063,7 +1064,9 @@ document.querySelectorAll('[data-correo]').forEach(a => { a.href = correo(a.data
     e.preventDefault(); ok.classList.add('ver');
     const c = f.correo.value.trim(), ciudad = f.ciudad.value.trim();
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c)){ f.correo.setAttribute('aria-invalid', 'true'); f.correo.focus(); ok.textContent = 'Necesitamos un correo válido para poder avisarte.'; return; }
-    if (await enviar({ tipo: 'lista', correo: c, ciudad, trampa: f.web.value })){ ok.textContent = 'Apuntado. Te escribiremos en cuanto haya fecha nueva.'; f.reset(); return; }
+    if (f.ariaBusy === 'true') return;
+    f.ariaBusy = 'true'; ok.textContent = 'Enviando…'; const hecho = await enviar({ tipo: 'lista', correo: c, ciudad, trampa: f.web.value }); f.ariaBusy = 'false';
+    if (hecho){ ok.textContent = 'Apuntado. Te escribiremos en cuanto haya fecha nueva.'; f.reset(); return; }
     location.href = correo('Apúntame a la lista de espera', `Quiero enterarme de las próximas fechas de El Sótano del Doctor.\n\nMi correo: ${c}\nMi ciudad: ${ciudad || 'sin decir'}`);
     ok.textContent = `Debería haberse abierto tu programa de correo: pulsa «Enviar» y estás dentro.\nSi no se ha abierto, escríbenos a ${CONTACTO.email} y te apuntamos.`;
   });
@@ -1137,7 +1140,9 @@ if (AGENDA_APP) fetch(AGENDA_APP).then(r => r.ok ? r.json() : null).then(d => {
     if (faltan.length){ faltan.forEach(c => c.setAttribute('aria-invalid', 'true')); faltan[0].focus(); ok.textContent = 'Falta algún dato: revisa los campos marcados.'; return; }
     const texto = [`Solicitud de contratación · El Sótano del Doctor`, ``, `Qué: ${v.tipo}`, `Formato: ${v.formato}`, `Fecha: ${v.fecha ? dia(v.fecha).toLocaleDateString('es-ES', { dateStyle: 'full' }) : 'sin decidir'}`,
       `Ciudad: ${v.ciudad}`, `Aforo: ${v.aforo || 'sin decidir'}`, ``, `De: ${v.nombre}`, `Responder a: ${v.contacto}`, v.mensaje ? `\n${v.mensaje}` : ''].join('\n').trim();
-    if (await enviar({ ...v, que: v.tipo, tipo: 'contratacion', trampa: v.web })){ ok.textContent = 'Solicitud enviada. Te responderemos al contacto que nos has dejado.'; f.reset(); return; }
+    if (f.ariaBusy === 'true') return;
+    f.ariaBusy = 'true'; ok.textContent = 'Enviando…'; const hecho = await enviar({ ...v, que: v.tipo, tipo: 'contratacion', trampa: v.web }); f.ariaBusy = 'false';
+    if (hecho){ ok.textContent = 'Solicitud enviada. Te responderemos al contacto que nos has dejado.'; f.reset(); return; }
     if (CONTACTO.email){
       location.href = `mailto:${CONTACTO.email}?subject=${encodeURIComponent('Contratación · ' + v.ciudad)}&body=${encodeURIComponent(texto)}`;
       ok.textContent = `Debería haberse abierto tu programa de correo con la solicitud ya escrita: solo queda pulsar «Enviar».\nSi no se ha abierto, copia este texto y mándalo a ${CONTACTO.email}\n\n` + texto;
