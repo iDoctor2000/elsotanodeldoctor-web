@@ -290,8 +290,28 @@
   .kit{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin:0 0 7vh;max-width:none}.planta .kit .nota{margin:0}
   .redes{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:6vh;font:600 12px var(--mono);letter-spacing:.2em;text-transform:uppercase}
   .redes span{color:var(--ambar);margin-right:10px}
-  .redes a{padding:13px 20px;border:1px solid rgba(236,230,216,.32);border-radius:99px;text-decoration:none;transition:.2s}
-  .redes a:hover,.redes a:focus-visible{border-color:var(--ambar);color:var(--ambar)}
+  .redes a{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 20px 0 16px;border:1px solid rgba(236,230,216,.32);border-radius:99px;color:var(--hueso);text-decoration:none;transition:.2s}
+  .redes svg{flex:none;width:19px;height:19px;fill:currentColor}
+  .redes em{font-style:normal}
+  .redes a:hover,.redes a:focus-visible{border-color:var(--ambar);color:var(--negro);background:var(--ambar);outline:none}
+  .redes.solo{margin:0;gap:8px}.redes.solo a{width:46px;height:46px;min-height:0;padding:0}.redes.solo em{display:none}
+  .redes .qr-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;width:46px;height:46px;padding:0;border:0;border-radius:99px;background:var(--ambar);color:var(--negro);font:inherit;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:.2s}
+  .redes .qr-btn:hover,.redes .qr-btn:focus-visible{background:var(--hueso);outline:none}
+  .redes .qr-btn em i{font-style:normal}
+  #rail .qr-btn{flex-direction:column;gap:5px;height:70px;font-size:10px;margin-bottom:6px}#rail .qr-btn em{display:block}#rail .qr-btn em i{display:none}
+  .panel .redes .qr-btn{width:auto;padding:0 18px 0 15px}.panel .redes .qr-btn em{display:inline}
+  #qr-dlg{width:min(92vw,430px);max-height:92vh;padding:26px 26px 28px;border:1px solid rgba(236,230,216,.16);border-radius:26px;background:#141217;color:var(--hueso);text-align:center}
+  #qr-dlg::backdrop{background:rgba(5,5,6,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  #qr-dlg header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;color:var(--ambar);font:600 11px var(--mono);letter-spacing:.22em;text-transform:uppercase}
+  #qr-dlg header button{background:none;border:0;color:var(--hueso);font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;padding:8px 0 8px 12px}
+  #qr-dlg h3{margin:0 0 18px;font:400 clamp(30px,7vw,44px)/.95 var(--display);text-transform:uppercase;text-wrap:balance}
+  #qr-dlg img{display:block;width:min(100%,250px);height:auto;margin:0 auto 18px;padding:14px;border-radius:12px;background:var(--hueso);image-rendering:pixelated}
+  #qr-dlg p{margin:0 0 20px;font:400 18px/1.35 var(--serif);color:var(--hueso)}
+  #rail{position:fixed;z-index:35;right:max(10px,calc(3vw - 23px));top:50%;transform:translateY(-50%);flex-direction:column}
+  #rail a{background:rgba(5,5,6,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  .panel .redes{justify-content:center;margin-top:16px;padding-top:18px;border-top:1px solid var(--linea)}
+  .panel .redes a{gap:0;padding:0;border-radius:99px}.panel .redes a:hover,.panel .redes a:focus-visible{background:var(--ambar)}
+  footer .mono .redes{margin-top:14px}footer .mono .redes a{display:inline-flex}footer .redes a:hover,footer .redes a:focus-visible{color:var(--negro)}
   footer{display:grid;grid-template-columns:auto 1fr auto;gap:5vw;align-items:start;padding:80px 6vw 60px;border-top:1px solid var(--linea);color:var(--gris)}
   footer img{height:84px;opacity:.95}
   footer nav{display:flex;flex-wrap:wrap;gap:8px 22px;font:400 12px var(--mono);letter-spacing:.14em;text-transform:uppercase}
@@ -358,11 +378,24 @@
   body.quieto #baja,body.quieto #saltar,body.quieto .planta-ind,body.quieto .hud{display:none}
   body.quieto .neon,body.quieto .cinta div,body.quieto .duo img{animation:none}
   #bajar{display:none}body.quieto #bajar{display:inline-block}
+  /* En pantallas estrechas el carril de redes y QR pasa a ser una barra fija abajo; en la portada ocupa el sitio de la cinta */
+  @media (max-width:999px){
+    #rail{left:0;right:0;top:auto;bottom:0;transform:none;flex-direction:row;flex-wrap:nowrap;justify-content:center;padding:6px 10px calc(6px + env(safe-area-inset-bottom));
+      background:rgba(5,5,6,.84);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--linea)}
+    #rail a{width:42px;height:42px;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+    #rail .qr-btn{flex-direction:row;gap:8px;width:auto;height:42px;margin:0 6px 0 0;padding:0 15px 0 12px;font-size:11px}
+    .cinta{display:none}
+    .info{bottom:calc(60px + 2vh + env(safe-area-inset-bottom))}
+    footer{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+    #baja{bottom:calc(64px + 9vh)}#saltar{bottom:calc(60px + env(safe-area-inset-bottom))}
+  }
+  @media (max-width:360px){#rail{gap:5px}#rail a{width:38px;height:38px}#rail .qr-btn{margin-right:2px;padding:0 12px 0 10px}}
 </style>
 </head>
 <body>
 <a class="skip" href="#plantas">Saltar al contenido</a>
 
+<aside class="redes solo" id="rail" data-redes aria-label="Redes sociales"></aside>
 <div id="nav">
   <a class="lg" href="#descenso" aria-label="El Sótano del Doctor, inicio"><img src="assets/img/logo-blanco.png" alt=""></a>
   <button id="llamar" aria-haspopup="dialog" aria-expanded="false" aria-controls="ascensor"><b id="llamar-n">0</b><span id="llamar-t">Plantas</span></button>
@@ -519,7 +552,7 @@
         <p class="nota">La votación solo se abre cuando estamos tocando.</p></div>
       <a class="qr" href="https://idoctormusicband.web.app/votar/?banda=7sOz3LnqNGOEuLLyDGwMLCprXcy1" target="_blank" rel="noopener"><img src="assets/img/qr-concierto.png" width="624" height="624" alt="Código QR del concierto interactivo de El Sótano del Doctor" loading="lazy" decoding="async"></a>
     </div>
-    <div class="redes"><span>Seguidnos</span><a href="https://www.instagram.com/elsotanodeldoctor/" target="_blank" rel="noopener">Instagram</a><a href="https://open.spotify.com/artist/2TslOgUrGiOYtFvCTqWuDe" target="_blank" rel="noopener">Spotify</a><a href="https://www.youtube.com/@ElSotanoDelDoctor" target="_blank" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@elsotanodeldoctor6" target="_blank" rel="noopener">TikTok</a><a href="https://www.facebook.com/elsotanodeldoctor" target="_blank" rel="noopener">Facebook</a></div>
+    <div class="redes" data-redes><span>Seguidnos</span></div>
     <div class="muro" id="muro" hidden></div>
   </section>
   <section class="planta hecha" id="contratacion" data-n="−7" data-t="Contratación">
@@ -567,21 +600,32 @@
       <output id="apuntar-ok" role="status"></output>
     </form>
     <p class="nota">Al pulsar se abre tu programa de correo con el mensaje ya escrito. Cómo tratamos tus datos: <a href="privacidad.html">privacidad</a>.</p>
+    <div class="redes" data-redes style="margin:7vh 0 0"><span>Y mientras tanto, síguenos</span></div>
   </section>
 </main>
 
 <footer>
   <a href="#descenso" aria-label="Volver a la portada"><img src="assets/img/logo-blanco.png" alt="El Sótano del Doctor" loading="lazy"></a>
   <nav aria-label="Plantas" id="pie-plantas"></nav>
-  <div class="mono">Murcia<a id="pie-correo"></a><a href="https://www.instagram.com/elsotanodeldoctor/" target="_blank" rel="noopener">Instagram</a><a href="https://open.spotify.com/artist/2TslOgUrGiOYtFvCTqWuDe" target="_blank" rel="noopener">Spotify</a><a href="https://www.youtube.com/@ElSotanoDelDoctor" target="_blank" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@elsotanodeldoctor6" target="_blank" rel="noopener">TikTok</a><a href="https://www.facebook.com/elsotanodeldoctor" target="_blank" rel="noopener">Facebook</a></div>
+  <div class="mono">Murcia<a id="pie-correo"></a><div class="redes solo" data-redes></div></div>
   <div class="legal">© <span id="pie-anio">2026</span> El Sótano del Doctor · <a href="privacidad.html">Privacidad</a> · <a href="#descenso">Subir a la calle ↑</a></div>
 </footer>
+
+<!-- El QR del concierto interactivo, a un toque desde cualquier planta -->
+<dialog id="qr-dlg" aria-labelledby="qr-t">
+  <header><span>Concierto interactivo</span><button type="button" id="qr-x">Cerrar ✕</button></header>
+  <h3 id="qr-t">Escanéalo la noche del concierto</h3>
+  <img src="assets/img/qr-concierto.png" width="624" height="624" alt="Código QR del concierto interactivo de El Sótano del Doctor" loading="lazy" decoding="async">
+  <p>Votas lo que suena después y subes tu foto a la pantalla del escenario. El código es siempre el mismo.</p>
+  <a class="btn" href="https://idoctormusicband.web.app/votar/?banda=7sOz3LnqNGOEuLLyDGwMLCprXcy1" target="_blank" rel="noopener">Abrir en este dispositivo</a>
+</dialog>
 
 <!-- El menú: el panel de un ascensor -->
 <div id="ascensor" role="dialog" aria-modal="true" aria-label="Plantas" aria-hidden="true">
   <div class="panel">
     <header><div class="visor" id="visor">0</div><button class="mono" id="cerrar">Cerrar ✕</button></header>
     <nav id="botonera"></nav>
+    <div class="redes solo" data-redes></div>
   </div>
 </div>
 
@@ -806,6 +850,23 @@ $('#saltar').onclick = () => { const r = seccion.getBoundingClientRect(); scroll
 /* Utilidades */
 const correo = (asunto, cuerpo) => `mailto:${CONTACTO.email}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo || '')}`;
 const alVer = (el, fn, margen) => { new IntersectionObserver(es => es.forEach(e => fn(e.isIntersecting)), { rootMargin: margen || '0px' }).observe(el); };
+/* Redes: un único sitio para los enlaces; se pintan en cada [data-redes] (carril, portada, menú, plantas y pie) */
+const REDES = [
+  ['Instagram', 'https://www.instagram.com/elsotanodeldoctor/', '<path fill-rule="evenodd" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zm5.3-3.9a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2z"/>'],
+  ['Spotify', 'https://open.spotify.com/artist/2TslOgUrGiOYtFvCTqWuDe', '<g fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="12" r="10" stroke-width="2"/><path stroke-width="2" d="M7 9.6c3.5-1 7.2-.6 10.2 1.1"/><path stroke-width="1.8" d="M7.6 12.8c2.9-.8 5.8-.5 8.3 1"/><path stroke-width="1.6" d="M8.4 15.7c2.1-.6 4.2-.4 6 .7"/></g>'],
+  ['YouTube', 'https://www.youtube.com/@ElSotanoDelDoctor', '<path fill-rule="evenodd" d="M4.5 5h15A3.5 3.5 0 0 1 23 8.5v7a3.5 3.5 0 0 1-3.5 3.5h-15A3.5 3.5 0 0 1 1 15.5v-7A3.5 3.5 0 0 1 4.5 5zm5.5 3.6v6.8l6-3.4-6-3.4z"/>'],
+  ['TikTok', 'https://www.tiktok.com/@elsotanodeldoctor6', '<path d="M14 3h3a5 5 0 0 0 4 4.5v3a8 8 0 0 1-4-1.3v6.3A5.5 5.5 0 1 1 11.5 10l.5.03v3.1a2.5 2.5 0 1 0 2 2.37V3z"/>'],
+  ['Facebook', 'https://www.facebook.com/elsotanodeldoctor', '<path d="M13.5 22v-8.2h2.8l.4-3.3h-3.2V8.4c0-.95.27-1.6 1.63-1.6h1.74V3.85c-.3-.04-1.33-.15-2.54-.15-2.5 0-4.2 1.53-4.2 4.33v2.47H7.3v3.3h2.83V22h3.37z"/>'],
+];
+document.querySelectorAll('[data-redes]').forEach(c => c.insertAdjacentHTML('beforeend', REDES.map(([n, u, d]) =>
+  `<a href="${u}" target="_blank" rel="noopener" title="${n}" aria-label="${n} de El Sótano del Doctor"><svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg><em>${n}</em></a>`).join('')));
+/* El QR del concierto: un botón delante de las redes en el carril, la portada, el menú y el pie */
+document.querySelectorAll('.redes.solo[data-redes]').forEach(c => c.insertAdjacentHTML('afterbegin',
+  '<button type="button" class="qr-btn" data-qr title="Concierto interactivo: abrir el QR" aria-label="Concierto interactivo: abrir el código QR"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M3 3h7v7H3V3zm2 2v3h3V5H5zm9-2h7v7h-7V3zm2 2v3h3V5h-3zM3 14h7v7H3v-7zm2 2v3h3v-3H5zm9-2h3v3h-3v-3zm4 0h3v3h-3v-3zm-4 4h3v3h-3v-3zm4 0h3v3h-3v-3z"/></svg><em>QR<i> del concierto</i></em></button>'));
+{ const d = $('#qr-dlg');
+  document.addEventListener('click', e => { if (e.target.closest('[data-qr]')) d.showModal(); });
+  $('#qr-x').addEventListener('click', () => d.close());
+  d.addEventListener('click', e => { if (e.target === d) d.close(); }); }
 document.querySelectorAll('[data-correo]').forEach(a => { a.href = correo(a.dataset.correo, (a.dataset.cuerpo || '').replace(/\\n/g, '\n')); });
 
 /* Planta −1 · La historia */
@@ -958,7 +1019,7 @@ if (AGENDA_APP) fetch(AGENDA_APP).then(r => r.ok ? r.json() : null).then(d => {
 /* El ascensor */
 const asc = $('#ascensor'), llamar = $('#llamar'), bot = $('#botonera');
 bot.innerHTML = PLANTAS.map(([n, t, id, s]) => `<a href="#${id}" data-id="${id}"><b>${n}</b><span>${t}</span><small>${s}</small></a>`).join('');
-const fondo = [$('#nav'), seccion, $('#plantas'), document.querySelector('footer')];
+const fondo = [$('#nav'), $('#rail'), seccion, $('#plantas'), document.querySelector('footer')];
 function abrir(v){ asc.classList.toggle('abierto', v); asc.setAttribute('aria-hidden', !v); llamar.setAttribute('aria-expanded', v); document.body.style.overflow = v ? 'hidden' : '';
   fondo.forEach(x => x.inert = v); if (v) (bot.querySelector('.aqui') || bot.querySelector('a')).focus(); else llamar.focus({ preventScroll: true }); }
 llamar.onclick = () => abrir(true); $('#cerrar').onclick = () => abrir(false);
