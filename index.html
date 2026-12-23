@@ -104,6 +104,37 @@
   .cinta div{display:inline-block;animation:mq 50s linear infinite}
   @keyframes mq{to{transform:translateX(-50%)}}
 
+  /* Ambientes: los enciende la banda desde MusicBand; los dibuja assets/js/ambientes.js */
+  .aviso-web{display:block;width:fit-content;max-width:min(720px,100%);margin:0 0 14px;color:var(--ambar);font:400 clamp(22px,2.5vw,38px)/1.12 var(--serif);letter-spacing:0;text-transform:none;text-shadow:0 2px 20px #000}
+  .amb-foto{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}
+  .amb-fondo{position:fixed;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+  .neon.amb-logo{animation:none;filter:none;pointer-events:none}
+  body.navidad .planta{background-color:rgba(14,12,17,.5);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='60'%3E%3Cpath fill='%237fa3c9' d='M0 60L0 18.2L20 17.0L40 17.0L60 18.6L80 21.4L100 24.4L120 26.7L140 27.7L160 27.2L180 25.8L200 24.5L220 23.8L240 24.1L260 25.0L280 25.7L300 25.6L320 24.6L340 23.0L360 21.7L380 21.6L400 23.1L420 26.2L440 30.0L460 33.6L480 36.0L500 37.2L520 37.6L540 37.8L560 38.6L580 40.0L600 41.8L620 43.0L640 43.0L660 41.4L680 38.6L700 35.6L720 33.3L740 32.3L760 32.8L780 34.2L800 35.5L820 36.2L840 35.9L860 35.0L880 34.3L900 34.4L920 35.4L940 37.0L960 38.3L980 38.4L1000 36.9L1020 33.8L1040 30.0L1060 26.4L1080 24.0L1100 22.8L1120 22.4L1140 22.2L1160 21.4L1180 20.0L1200 18.2L1200 60Z'/%3E%3Cpath fill='%23dfeaf7' d='M0 60L0 40.1L20 38.3L40 37.2L60 37.3L80 38.3L100 39.9L120 41.3L140 42.1L160 42.3L180 42.3L200 42.8L220 44.3L240 46.6L260 49.3L280 51.6L300 52.8L320 52.5L340 51.0L360 49.0L380 47.2L400 46.0L420 45.6L440 45.4L460 44.9L480 43.6L500 41.6L520 39.5L540 37.9L560 37.4L580 38.2L600 39.9L620 41.7L640 42.8L660 42.7L680 41.7L700 40.1L720 38.7L740 37.9L760 37.7L780 37.7L800 37.2L820 35.7L840 33.4L860 30.7L880 28.4L900 27.2L920 27.5L940 29.0L960 31.0L980 32.8L1000 34.0L1020 34.4L1040 34.6L1060 35.1L1080 36.4L1100 38.4L1120 40.5L1140 42.1L1160 42.6L1180 41.8L1200 40.1L1200 60Z'/%3E%3C/svg%3E");background-repeat:repeat-x;background-position:bottom;background-size:1200px 44px}
+  body.navidad.con-luces .planta{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='64' viewBox='0 0 360 64'%3E%3Cstyle%3E%40keyframes a%7B50%25%7Bopacity:.35%7D%7Dg%7Banimation:a 2.6s ease-in-out infinite%7D.l1%7Banimation-delay:-.9s%7D.l2%7Banimation-delay:-1.8s%7D%40media (prefers-reduced-motion:reduce)%7Bg%7Banimation:none%7D%7D%3C/style%3E%3Cpath d='M0 6Q180 74 360 6' fill='none' stroke='%231d4a36' stroke-width='2'/%3E%3Cg class='l0'%3E%3Ccircle cx='18' cy='17' r='13' fill='%23ff3355' opacity='.16'/%3E%3Ccircle cx='18' cy='17' r='7' fill='%23ff3355' opacity='.3'/%3E%3Ccircle cx='18' cy='17' r='3.4' fill='%23ff3355'/%3E%3C/g%3E%3Cg class='l1'%3E%3Ccircle cx='54' cy='28' r='13' fill='%23ffc478' opacity='.16'/%3E%3Ccircle cx='54' cy='28' r='7' fill='%23ffc478' opacity='.3'/%3E%3Ccircle cx='54' cy='28' r='3.4' fill='%23ffc478'/%3E%3C/g%3E%3Cg class='l2'%3E%3Ccircle cx='90' cy='36' r='13' fill='%23bfe4ff' opacity='.16'/%3E%3Ccircle cx='90' cy='36' r='7' fill='%23bfe4ff' opacity='.3'/%3E%3Ccircle cx='90' cy='36' r='3.4' fill='%23bfe4ff'/%3E%3C/g%3E%3Cg class='l0'%3E%3Ccircle cx='126' cy='42' r='13' fill='%2346d98a' opacity='.16'/%3E%3Ccircle cx='126' cy='42' r='7' fill='%2346d98a' opacity='.3'/%3E%3Ccircle cx='126' cy='42' r='3.4' fill='%2346d98a'/%3E%3C/g%3E%3Cg class='l1'%3E%3Ccircle cx='162' cy='45' r='13' fill='%23ff3355' opacity='.16'/%3E%3Ccircle cx='162' cy='45' r='7' fill='%23ff3355' opacity='.3'/%3E%3Ccircle cx='162' cy='45' r='3.4' fill='%23ff3355'/%3E%3C/g%3E%3Cg class='l2'%3E%3Ccircle cx='198' cy='45' r='13' fill='%23ffc478' opacity='.16'/%3E%3Ccircle cx='198' cy='45' r='7' fill='%23ffc478' opacity='.3'/%3E%3Ccircle cx='198' cy='45' r='3.4' fill='%23ffc478'/%3E%3C/g%3E%3Cg class='l0'%3E%3Ccircle cx='234' cy='42' r='13' fill='%23bfe4ff' opacity='.16'/%3E%3Ccircle cx='234' cy='42' r='7' fill='%23bfe4ff' opacity='.3'/%3E%3Ccircle cx='234' cy='42' r='3.4' fill='%23bfe4ff'/%3E%3C/g%3E%3Cg class='l1'%3E%3Ccircle cx='270' cy='36' r='13' fill='%2346d98a' opacity='.16'/%3E%3Ccircle cx='270' cy='36' r='7' fill='%2346d98a' opacity='.3'/%3E%3Ccircle cx='270' cy='36' r='3.4' fill='%2346d98a'/%3E%3C/g%3E%3Cg class='l2'%3E%3Ccircle cx='306' cy='28' r='13' fill='%23ff3355' opacity='.16'/%3E%3Ccircle cx='306' cy='28' r='7' fill='%23ff3355' opacity='.3'/%3E%3Ccircle cx='306' cy='28' r='3.4' fill='%23ff3355'/%3E%3C/g%3E%3Cg class='l0'%3E%3Ccircle cx='342' cy='17' r='13' fill='%23ffc478' opacity='.16'/%3E%3Ccircle cx='342' cy='17' r='7' fill='%23ffc478' opacity='.3'/%3E%3Ccircle cx='342' cy='17' r='3.4' fill='%23ffc478'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='60'%3E%3Cpath fill='%237fa3c9' d='M0 60L0 18.2L20 17.0L40 17.0L60 18.6L80 21.4L100 24.4L120 26.7L140 27.7L160 27.2L180 25.8L200 24.5L220 23.8L240 24.1L260 25.0L280 25.7L300 25.6L320 24.6L340 23.0L360 21.7L380 21.6L400 23.1L420 26.2L440 30.0L460 33.6L480 36.0L500 37.2L520 37.6L540 37.8L560 38.6L580 40.0L600 41.8L620 43.0L640 43.0L660 41.4L680 38.6L700 35.6L720 33.3L740 32.3L760 32.8L780 34.2L800 35.5L820 36.2L840 35.9L860 35.0L880 34.3L900 34.4L920 35.4L940 37.0L960 38.3L980 38.4L1000 36.9L1020 33.8L1040 30.0L1060 26.4L1080 24.0L1100 22.8L1120 22.4L1140 22.2L1160 21.4L1180 20.0L1200 18.2L1200 60Z'/%3E%3Cpath fill='%23dfeaf7' d='M0 60L0 40.1L20 38.3L40 37.2L60 37.3L80 38.3L100 39.9L120 41.3L140 42.1L160 42.3L180 42.3L200 42.8L220 44.3L240 46.6L260 49.3L280 51.6L300 52.8L320 52.5L340 51.0L360 49.0L380 47.2L400 46.0L420 45.6L440 45.4L460 44.9L480 43.6L500 41.6L520 39.5L540 37.9L560 37.4L580 38.2L600 39.9L620 41.7L640 42.8L660 42.7L680 41.7L700 40.1L720 38.7L740 37.9L760 37.7L780 37.7L800 37.2L820 35.7L840 33.4L860 30.7L880 28.4L900 27.2L920 27.5L940 29.0L960 31.0L980 32.8L1000 34.0L1020 34.4L1040 34.6L1060 35.1L1080 36.4L1100 38.4L1120 40.5L1140 42.1L1160 42.6L1180 41.8L1200 40.1L1200 60Z'/%3E%3C/svg%3E");background-position:top,bottom;background-size:360px 64px,1200px 44px}
+  .reyes .neon{filter:drop-shadow(0 0 5px #fff6d8) drop-shadow(0 0 22px #ffb43a) drop-shadow(0 0 70px #ff8f1f)}
+  body.reyes .planta{background-color:rgba(14,12,17,.5);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='96'%3E%3Cstyle%3E%40keyframes a%7B50%25%7Bopacity:.2%7D%7Dpath%7Banimation:a 3.4s ease-in-out infinite%7D.l1%7Banimation-delay:-1.1s%7D.l2%7Banimation-delay:-2.2s%7D%40media (prefers-reduced-motion:reduce)%7Bpath%7Banimation:none%7D%7D%3C/style%3E%3Cpath class='l0' fill='%23ffd98a' d='M486 51.8L486.6 54.4L489.2 55L486.6 55.6L486 58.2L485.4 55.6L482.8 55L485.4 54.4Z'/%3E%3Cpath class='l1' fill='%23ffd98a' d='M202 4.5L202.7 7.3L205.5 8L202.7 8.7L202 11.5L201.3 8.7L198.5 8L201.3 7.3Z'/%3E%3Cpath class='l2' fill='%23ffd98a' d='M486 14.5L486.7 17.3L489.5 18L486.7 18.7L486 21.5L485.3 18.7L482.5 18L485.3 17.3Z'/%3E%3Cpath class='l0' fill='%23ffd98a' d='M53 53.2L53.6 55.4L55.8 56L53.6 56.6L53 58.8L52.4 56.6L50.2 56L52.4 55.4Z'/%3E%3Cpath class='l1' fill='%23ffd98a' d='M474 59.2L474.6 61.4L476.8 62L474.6 62.6L474 64.8L473.4 62.6L471.2 62L473.4 61.4Z'/%3E%3Cpath class='l2' fill='%23ffd98a' d='M255 11.4L255.5 13.5L257.6 14L255.5 14.5L255 16.6L254.5 14.5L252.4 14L254.5 13.5Z'/%3E%3Cpath class='l0' fill='%23ffd98a' d='M530 80.6L530.5 82.5L532.4 83L530.5 83.5L530 85.4L529.5 83.5L527.6 83L529.5 82.5Z'/%3E%3Cpath class='l1' fill='%23ffd98a' d='M404 15.3L405.1 19.9L409.7 21L405.1 22.1L404 26.7L402.9 22.1L398.3 21L402.9 19.9Z'/%3E%3Cpath class='l2' fill='%23ffd98a' d='M221 31.0L222.0 35.0L226.0 36L222.0 37.0L221 41.0L220.0 37.0L216.0 36L220.0 35.0Z'/%3E%3Cpath class='l0' fill='%23ffd98a' d='M443 13.9L444.0 18.0L448.1 19L444.0 20.0L443 24.1L442.0 20.0L437.9 19L442.0 18.0Z'/%3E%3Cpath class='l1' fill='%23ffd98a' d='M226 54.7L226.7 57.3L229.3 58L226.7 58.7L226 61.3L225.3 58.7L222.7 58L225.3 57.3Z'/%3E%3Cpath class='l2' fill='%23ffd98a' d='M56 28.1L57.0 32.0L60.9 33L57.0 34.0L56 37.9L55.0 34.0L51.1 33L55.0 32.0Z'/%3E%3Cpath class='l0' fill='%23ffd98a' d='M17 57.6L17.5 59.5L19.4 60L17.5 60.5L17 62.4L16.5 60.5L14.6 60L16.5 59.5Z'/%3E%3Cpath class='l1' fill='%23ffd98a' d='M399 67.3L399.5 69.5L401.7 70L399.5 70.5L399 72.7L398.5 70.5L396.3 70L398.5 69.5Z'/%3E%3Cpath class='l2' fill='%23ffd98a' d='M254 57.0L255.0 61.0L259.0 62L255.0 63.0L254 67.0L253.0 63.0L249.0 62L253.0 61.0Z'/%3E%3Cpath class='l0' fill='%23ffd98a' d='M126 81.8L126.4 83.6L128.2 84L126.4 84.4L126 86.2L125.6 84.4L123.8 84L125.6 83.6Z'/%3E%3Cpath class='l1' fill='%23ffd98a' d='M214 29.5L214.7 32.3L217.5 33L214.7 33.7L214 36.5L213.3 33.7L210.5 33L213.3 32.3Z'/%3E%3Cpath class='l2' fill='%23ffd98a' d='M97 20.7L97.9 24.1L101.3 25L97.9 25.9L97 29.3L96.1 25.9L92.7 25L96.1 24.1Z'/%3E%3Cpath class='l0' fill='%23ffd98a' d='M29 69.5L29.5 71.5L31.5 72L29.5 72.5L29 74.5L28.5 72.5L26.5 72L28.5 71.5Z'/%3E%3Cpath class='l1' fill='%23ffd98a' d='M520 70.3L521.1 74.9L525.7 76L521.1 77.1L520 81.7L518.9 77.1L514.3 76L518.9 74.9Z'/%3E%3Cpath class='l2' fill='%23ffd98a' d='M442 12.3L442.7 15.3L445.7 16L442.7 16.7L442 19.7L441.3 16.7L438.3 16L441.3 15.3Z'/%3E%3Cpath class='l0' fill='%23ffd98a' d='M107 79.2L107.6 81.4L109.8 82L107.6 82.6L107 84.8L106.4 82.6L104.2 82L106.4 81.4Z'/%3E%3Cpath class='l1' fill='%23ffd98a' d='M54 10.8L54.6 13.4L57.2 14L54.6 14.6L54 17.2L53.4 14.6L50.8 14L53.4 13.4Z'/%3E%3Cpath class='l2' fill='%23ffd98a' d='M164 37.0L165.0 41.0L169.0 42L165.0 43.0L164 47.0L163.0 43.0L159.0 42L163.0 41.0Z'/%3E%3Cpath class='l0' fill='%23ffd98a' d='M47 17.5L48.1 21.9L52.5 23L48.1 24.1L47 28.5L45.9 24.1L41.5 23L45.9 21.9Z'/%3E%3Cpath class='l1' fill='%23ffd98a' d='M424 35.2L424.6 37.4L426.8 38L424.6 38.6L424 40.8L423.4 38.6L421.2 38L423.4 37.4Z'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='96' viewBox='0 0 1200 96'%3E%3Cg transform='translate(0 36)'%3E%3Cpath fill='%234a3413' d='M0 60L0 15.7L20 14.6L40 14.6L60 16.0L80 18.4L100 21.1L120 23.2L140 24.0L160 23.5L180 22.3L200 21.2L220 20.6L240 20.9L260 21.6L280 22.3L300 22.2L320 21.3L340 19.8L360 18.7L380 18.6L400 20.0L420 22.7L440 26.0L460 29.1L480 31.3L500 32.3L520 32.6L540 32.8L560 33.5L580 34.8L600 36.3L620 37.4L640 37.4L660 36.0L680 33.6L700 30.9L720 28.8L740 28.0L760 28.5L780 29.7L800 30.8L820 31.4L840 31.1L860 30.4L880 29.7L900 29.8L920 30.7L940 32.2L960 33.3L980 33.4L1000 32.0L1020 29.3L1040 26.0L1060 22.9L1080 20.7L1100 19.7L1120 19.4L1140 19.2L1160 18.5L1180 17.2L1200 15.7L1200 60Z'/%3E%3C/g%3E%3Cpath transform='translate(300 14) scale(.58)' fill='%23e09a35' d='M12 52C12 44 20 40 28 40C32 28 44 26 50 38C56 42 62 44 66 44C72 44 74 34 75 24C76 18 80 15 84 15L94 18C97 19 97 23 93 24L84 26C82 34 81 46 74 54C72 57 70 58 69 60L70 88L66 88L63 62L60 62L57 88L53 88L55 60C46 62 36 62 30 59L31 88L27 88L24 62L19 88L15 88L18 60C14 58 12 56 12 52ZM34 42C33 26 38 16 44 14C50 16 54 28 55 42ZM39.5 10A4.5 4.5 0 1 0 48.5 10A4.5 4.5 0 1 0 39.5 10ZM39 7L38 0L41.5 3.5L44 -1L46.5 3.5L50 0L49 7Z'/%3E%3Cpath transform='translate(384 17) scale(.58)' fill='%23f3b84e' d='M12 52C12 44 20 40 28 40C32 28 44 26 50 38C56 42 62 44 66 44C72 44 74 34 75 24C76 18 80 15 84 15L94 18C97 19 97 23 93 24L84 26C82 34 81 46 74 54C72 57 70 58 69 60L70 88L66 88L63 62L60 62L57 88L53 88L55 60C46 62 36 62 30 59L31 88L27 88L24 62L19 88L15 88L18 60C14 58 12 56 12 52ZM34 42C33 26 38 16 44 14C50 16 54 28 55 42ZM39.5 10A4.5 4.5 0 1 0 48.5 10A4.5 4.5 0 1 0 39.5 10ZM39 7L38 0L41.5 3.5L44 -1L46.5 3.5L50 0L49 7Z'/%3E%3Cpath transform='translate(468 18) scale(.58)' fill='%23ffd98a' d='M12 52C12 44 20 40 28 40C32 28 44 26 50 38C56 42 62 44 66 44C72 44 74 34 75 24C76 18 80 15 84 15L94 18C97 19 97 23 93 24L84 26C82 34 81 46 74 54C72 57 70 58 69 60L70 88L66 88L63 62L60 62L57 88L53 88L55 60C46 62 36 62 30 59L31 88L27 88L24 62L19 88L15 88L18 60C14 58 12 56 12 52ZM34 42C33 26 38 16 44 14C50 16 54 28 55 42ZM39.5 10A4.5 4.5 0 1 0 48.5 10A4.5 4.5 0 1 0 39.5 10ZM39 7L38 0L41.5 3.5L44 -1L46.5 3.5L50 0L49 7Z'/%3E%3Cg transform='translate(0 36)'%3E%3Cpath fill='%231c140a' d='M0 60L0 42.1L20 40.8L40 40.1L60 40.1L80 40.8L100 41.9L120 42.9L140 43.5L160 43.6L180 43.6L200 44.0L220 45.0L240 46.6L260 48.4L280 50.0L300 50.8L320 50.6L340 49.6L360 48.2L380 47.0L400 46.2L420 45.9L440 45.7L460 45.4L480 44.5L500 43.1L520 41.7L540 40.5L560 40.2L580 40.8L600 41.9L620 43.2L640 43.9L660 43.9L680 43.2L700 42.1L720 41.1L740 40.5L760 40.4L780 40.4L800 40.0L820 39.0L840 37.4L860 35.6L880 34.0L900 33.2L920 33.4L940 34.4L960 35.8L980 37.0L1000 37.8L1020 38.1L1040 38.3L1060 38.6L1080 39.5L1100 40.9L1120 42.3L1140 43.5L1160 43.8L1180 43.2L1200 42.1L1200 60Z'/%3E%3C/g%3E%3C/svg%3E");background-repeat:repeat-x;background-position:top,bottom;background-size:600px 96px,1200px 96px}
+  .btn.dorado{background:linear-gradient(100deg,#ffd98a,#fff3cf 45%,#f3b84e);color:#1c0d05;box-shadow:0 0 26px rgba(255,190,90,.55)}
+  dialog.regalos{width:min(94vw,760px);max-height:92vh;padding:26px 26px 30px;border:1px solid rgba(255,206,120,.4);border-radius:26px;background:radial-gradient(circle at 50% -10%,#4a2f0c,#17100d 60%);color:var(--hueso);text-align:center;overflow:auto;overscroll-behavior:contain}
+  .regalos::backdrop{background:rgba(5,5,6,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  .regalos header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;color:var(--ambar);font:600 11px var(--mono);letter-spacing:.22em;text-transform:uppercase}
+  .regalos header button{background:none;border:0;color:var(--hueso);font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;padding:8px 0 8px 12px}
+  .regalos h3{margin:0 0 26px;font:400 clamp(32px,6vw,58px)/.95 var(--display);text-transform:uppercase;text-wrap:balance}
+  .cajas{display:flex;flex-wrap:wrap;gap:34px 22px;justify-content:center;align-items:flex-end}
+  .regalo{--p:#b3203a;--l:#ffd98a;width:138px;padding:0;border:0;background:none;color:var(--hueso);cursor:pointer;font:600 11px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+  .regalo.r1{--p:#1f6b4a;--l:#ffe7b8}.regalo.r2{--p:#24408f}.regalo.r3{--p:#d99a2b;--l:#8e1a30}.regalo.r4{--p:#5b2a86;--l:#ffe7b8}
+  .regalo i{position:relative;display:block;height:112px;margin:24px 0 14px;border-radius:5px;background:linear-gradient(rgba(255,255,255,.2) 0 22%,rgba(0,0,0,.25) 22% 24%,transparent 24%),linear-gradient(90deg,transparent 43%,var(--l) 43% 57%,transparent 57%),var(--p);transition:transform .25s,box-shadow .25s}
+  .regalo i::before,.regalo i::after{content:"";position:absolute;bottom:100%;width:32px;height:18px;border:6px solid var(--l);border-radius:50%}
+  .regalo i::before{right:50%;transform:rotate(24deg)}.regalo i::after{left:50%;transform:rotate(-24deg)}
+  .regalo:not(:disabled):hover i,.regalo:focus-visible i{transform:translateY(-5px) rotate(-2deg);box-shadow:0 14px 44px rgba(255,190,90,.4)}
+  .regalo:focus-visible{outline:2px solid var(--ambar);outline-offset:8px;border-radius:6px}.regalo:disabled{cursor:default}.regalo:disabled i{opacity:.45}
+  .abierto{flex:1 1 100%;padding:24px;border:1px solid rgba(255,206,120,.35);border-radius:16px;background:rgba(255,206,120,.07);outline:none;animation:destapa .6s cubic-bezier(.2,.8,.2,1)}
+  @keyframes destapa{from{opacity:0;transform:scale(.9)}}
+  .abierto h4{margin:0 0 10px;font:400 clamp(26px,4vw,38px)/1.05 var(--serif);color:var(--ambar)}
+  .abierto p{margin:0 0 18px;font:400 19px/1.4 var(--serif);white-space:pre-line;overflow-wrap:anywhere}
+  .abierto iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#000}
+  @media (max-width:760px){.btns .btn.dorado{flex:1 1 100%}dialog.regalos{padding:20px 16px 26px}.cajas{gap:22px 18px}.regalo{width:calc(50% - 9px);max-width:150px}.regalo i{height:98px}.abierto{padding:18px}}
+  @media (prefers-reduced-motion:reduce){.abierto{animation:none}.regalo i{transition:none}}
+
   /* ───────── Las plantas ───────── */
   .planta{position:relative;min-height:74vh;display:grid;grid-template-columns:minmax(90px,18vw) 1fr;gap:4vw;align-items:center;padding:12vh 6vw;border-top:1px solid var(--linea);scroll-margin-top:0}
   .planta:nth-child(even){background:var(--carbon)}
@@ -509,43 +540,6 @@
   .mosaico button:focus-visible{box-shadow:0 0 0 3px var(--ambar)}
   @media (max-width:700px){.mosaico{--alto:110px;gap:4px}#fototeca .filtros select{max-width:190px}}
   @media (min-width:1800px){.mosaico{--alto:290px}}
-
-  /* La sala de El Doctor: un cañón de luz sobre cada foto; los demás siguen ahí, en penumbra */
-  @property --fx{syntax:"<percentage>";inherits:true;initial-value:50%}
-  @property --fy{syntax:"<percentage>";inherits:true;initial-value:50%}
-  @property --ab{syntax:"<number>";inherits:true;initial-value:1}
-  .foco{--a:#fff0d9;--b:#ff5a4a;--c:#8a3596;--sombra:#12061f;--k:1}
-  .foco.t1{--a:#fff4de;--b:#ffb052;--c:#a03a28;--sombra:#1a0508}
-  .foco.t2{--a:#f4fbff;--b:#5fa4ff;--c:#3448b4;--sombra:#04111c}
-  .foco::before{background:radial-gradient(ellipse calc(var(--ra)*var(--k)*var(--ab)*1%) calc(var(--ra)*var(--k)*var(--ab)*var(--ar)*1%) at var(--fx) var(--fy),var(--a) 0,var(--a) 34%,var(--b) 88%,var(--c) 175%)}
-  .foco img{object-position:var(--ox) var(--oy);filter:grayscale(1) contrast(1.04) brightness(var(--luz,1.2))}
-  #ft-lista .doc{margin:0 calc(-1*clamp(6px,3vw,34px));display:grid;gap:6px}
-  .doc .fila{display:flex;gap:6px}
-  .doc button{position:relative;display:block;width:100%;flex:var(--ar) 1 0;min-width:0;padding:0;border:0;background:#0b0a0d;overflow:hidden;cursor:zoom-in}
-  .doc .foco{display:block;aspect-ratio:var(--ar);--ab:.12;transition:--ab 1.5s cubic-bezier(.2,.7,.2,1),--fx .35s ease-out,--fy .35s ease-out}
-  .doc .foco.luz{--ab:1}
-  .doc .foco img{transition:transform 2.4s cubic-bezier(.2,.7,.2,1);transform:scale(1.07)}
-  .doc .foco.luz img{transform:none}
-  .doc .plena .foco{--ar:2}
-  .doc .dos .foco{--ar:.96}
-  .doc button>i{position:absolute;z-index:4;left:16px;bottom:14px;color:var(--hueso);font:400 11px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;text-align:left;text-shadow:0 1px 8px #000,0 0 2px #000}
-  .doc button:focus-visible{outline:none}.doc button:focus-visible::after{content:"";position:absolute;inset:0;z-index:5;border:3px solid var(--ambar)}
-  .doc .frente{position:relative}
-  .doc .frente .letras{position:absolute;z-index:4;right:clamp(16px,4vw,60px);bottom:clamp(20px,5vw,64px);pointer-events:none;text-align:right;text-shadow:0 4px 40px rgba(0,0,0,.65)}
-  #ft-lista .frente h3{margin:0;font:400 clamp(64px,13vw,230px)/.86 var(--display);text-transform:uppercase}
-  .doc .frente p{margin:14px 0 0;font:400 clamp(17px,1.7vw,25px)/1.3 var(--serif);color:var(--ambar)}
-  .doc .frente .raton{display:none}@media (hover:hover){.doc .frente .raton{display:inline}}
-  .doc .frente .foco{--barre:1}
-  .doc .frente .foco.luz{animation:barrido 3.4s cubic-bezier(.45,0,.25,1)}
-  @keyframes barrido{0%{--fx:96%;--ab:.45}45%{--fx:8%;--ab:.45}100%{--ab:1}}
-  #galeria .foco{--ab:1}
-  #fototeca .filtros .suyo{border-color:var(--ambar);color:var(--ambar)}
-  #fototeca .filtros :disabled{opacity:.35;cursor:default}
-  .musicos .susfotos{margin-top:12px;padding:10px 14px;border:1px solid var(--ambar);border-radius:99px;background:none;color:var(--ambar);font:400 12px var(--mono);cursor:pointer}
-  .musicos .susfotos:hover,.musicos .susfotos:focus-visible{background:var(--ambar);color:var(--negro);outline:none}
-  body.quieto .doc .foco,body.quieto .doc .foco img{animation:none!important;transition:none;transform:none;--ab:1}
-  @media (prefers-reduced-motion:reduce){.doc .foco,.doc .foco img{animation:none!important;transition:none;transform:none;--ab:1}}
-  @media (max-width:700px){.doc,.doc .fila{gap:4px!important}.doc .plena .foco{--ar:.8;--k:1.7}.doc .fila.tres{flex-wrap:wrap}.doc .fila.tres button:first-child{flex-basis:100%}.doc .apila{flex-direction:column}.doc .apila button{flex:none}.doc button>i{left:9px;bottom:8px;font-size:9px;letter-spacing:.08em}.doc .frente .letras{left:16px;right:16px;bottom:44px;text-align:left}}
 </style>
 </head>
 <body>
@@ -713,7 +707,7 @@
       <div class="aro"></div>
     </div>
     <ul class="musicos">
-      <li><div class="foto"><div class="trat" style="--luz:2.3"><img src="assets/img/banda/juan.jpg" alt="" width="720" height="960" loading="lazy" decoding="async"></div><div class="trat rx" style="--luz:2.3" aria-hidden="true"><img src="assets/img/banda/juan.jpg" alt="" loading="lazy" decoding="async"><i class="rayas"></i></div></div><b>Juan Antonio Gómez</b><span>Voz y guitarra</span><button type="button" class="susfotos" id="ft-doctor">Ver sus fotos →</button></li>
+      <li><div class="foto"><div class="trat" style="--luz:2.3"><img src="assets/img/banda/juan.jpg" alt="" width="720" height="960" loading="lazy" decoding="async"></div><div class="trat rx" style="--luz:2.3" aria-hidden="true"><img src="assets/img/banda/juan.jpg" alt="" loading="lazy" decoding="async"><i class="rayas"></i></div></div><b>Juan Antonio Gómez</b><span>Voz y guitarra</span></li>
       <li><div class="foto"><div class="trat" style="--luz:2.0"><img src="assets/img/banda/fernando.jpg" alt="" width="720" height="960" loading="lazy" decoding="async"></div><div class="trat rx" style="--luz:2.0" aria-hidden="true"><img src="assets/img/banda/fernando.jpg" alt="" loading="lazy" decoding="async"><i class="rayas"></i></div></div><b>Fernando Caride</b><span>Voz</span></li>
       <li><div class="foto"><div class="trat" style="--luz:2.0"><img src="assets/img/banda/gerardo.jpg" alt="" width="720" height="960" loading="lazy" decoding="async"></div><div class="trat rx" style="--luz:2.0" aria-hidden="true"><img src="assets/img/banda/gerardo.jpg" alt="" loading="lazy" decoding="async"><i class="rayas"></i></div></div><b>Gerardo Zambudio</b><span>Guitarra</span></li>
       <li><div class="foto"><div class="trat" style="--luz:2.4"><img src="assets/img/banda/juanjo.jpg" alt="" width="720" height="960" loading="lazy" decoding="async"></div><div class="trat rx" style="--luz:2.4" aria-hidden="true"><img src="assets/img/banda/juanjo.jpg" alt="" loading="lazy" decoding="async"><i class="rayas"></i></div></div><b>Juanjo Pelegrín</b><span>Guitarra</span></li>
@@ -1051,6 +1045,7 @@ function pintaProximo(){
 pintaProximo();
 { const l = CIUDADES.map(p => p + ' ✚ ').join(''); $('#cinta').textContent = l + l; }
 
+let amb = null;   // el ambiente encendido, si lo hay: { aro, aire }
 /* El descenso: el progreso sale de cuánto se ha bajado dentro de la sección */
 const sm = (a, b, v) => Math.max(0, Math.min(1, (v - a) / (b - a)));
 let p = quieto ? 1 : 0, mx = null, sx = innerWidth * .3, ocioso;
@@ -1079,7 +1074,9 @@ function pintar(ms){
       if (prev && Math.abs(prev.z - z) < 1.5){ x.strokeStyle = `rgba(240,205,160,${a * .18})`; x.lineWidth = D;
         for (const [qx, qy] of [[-1,-1],[1,-1],[-1,1],[1,1]]){ x.beginPath(); x.moveTo(cx + qx * w, cy + yo + qy * h); x.lineTo(cx + qx * prev.w, cy + prev.yo + qy * prev.h); x.stroke(); } }
       prev = { w, h, yo, z };
+      if (amb) amb.aro(x, { i, s, w, h, cx, cy: cy + yo, a, D, ms });
     }
+    if (amb) amb.aire(x, { W, H, cx, cy, ancho, viaje, D, ms });
   }
   caps.forEach(el => { const a = +el.dataset.a, b = +el.dataset.b, o = Math.min(sm(a, a + .04, p), 1 - sm(b - .04, b, p));
     el.style.opacity = o; el.style.transform = `translate(-50%,-50%) scale(${.94 + o * .06 + sm(a, b, p) * .08})`; });
@@ -1127,14 +1124,13 @@ document.querySelectorAll('[data-redes]').forEach(c => c.insertAdjacentHTML('bef
     const w = e.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), h = e.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
     const W = Math.min(w, h * ar); f.style.width = Math.floor(W) + 'px'; f.style.height = Math.floor(W / ar) + 'px'; };
   /* L: la lista que se está viendo, de { a: álbum, k: número de foto }; puede ser una noche o un filtro de la fototeca */
-  const luz = o => `--ra:${o.ra};--ox:${o.x}%;--oy:${o.y}%;--fx:${o.x}%;--fy:${o.y}%;--luz:1.2`, rutaD = (o, m) => `assets/img/doctor/${String(o.n).padStart(2, '0')}${m ? '-m' : ''}.jpg`;
   let L = []; const datos = (a, k) => (FICHAS[ALBUMES[a].id] || [])[k];
-  const pinta = k => { K = (k + L.length) % L.length; const { a: A, k: n, d: D } = L[K], a = ALBUMES[A], q = datos(A, n);
-    f.className = D ? `trat foco t${D.c}` : 'trat'; f.style.cssText = D ? luz(D) + `;--ar:${q ? q[0] / q[1] : 1.5}` : estilo(a, A, q); encaja(); $('#gal-t').textContent = a.t; $('#gal-p').textContent = a.p + (a.c ? ' · Fotos: ' + a.c : '');
-    f.classList.add('carga'); img.src = D ? rutaD(D) : ruta(a, n); img.alt = (q && q[3] ? q[3] + '. ' : '') + `${a.t}, ${a.p}`;
+  const pinta = k => { K = (k + L.length) % L.length; const { a: A, k: n } = L[K], a = ALBUMES[A], q = datos(A, n);
+    f.style.cssText = estilo(a, A, q); encaja(); $('#gal-t').textContent = a.t; $('#gal-p').textContent = a.p + (a.c ? ' · Fotos: ' + a.c : '');
+    f.classList.add('carga'); img.src = ruta(a, n); img.alt = (q && q[3] ? q[3] + '. ' : '') + `${a.t}, ${a.p}`;
     $('#gal-n').textContent = `${K + 1} / ${L.length}`;
     tira.querySelectorAll('button').forEach((b, j) => { b.setAttribute('aria-current', j === K); if (j === K) b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'auto' }); });
-    const s = L[(K + 1) % L.length]; new Image().src = s.d ? rutaD(s.d) : ruta(ALBUMES[s.a], s.k); };
+    const s = L[(K + 1) % L.length]; new Image().src = ruta(ALBUMES[s.a], s.k); };
   const ver = (lista, k, desde) => { L = lista; origen = desde;
     tira.innerHTML = L.map(({ a, k: n }, j) => `<button type="button" data-k="${j}" aria-label="Foto ${j + 1}"><img src="${ruta(ALBUMES[a], n, 1)}" alt="" loading="lazy" decoding="async"></button>`).join('');
     d.showModal(); pinta(k); $('#gal-s').focus(); };
@@ -1151,55 +1147,24 @@ document.querySelectorAll('[data-redes]').forEach(c => c.insertAdjacentHTML('bef
   esc2.addEventListener('pointerup', e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 44) pinta(K + (dx < 0 ? 1 : -1)); });
   esc2.addEventListener('pointercancel', () => { x0 = null; });
   /* La fototeca */
-  const ft = $('#fototeca'), fl = $('#ft-lista'), ff = $('#ft-f'), TIPOS = [['', 'Todas'], ['retrato', 'Retratos'], ['grupo', 'La banda'], ['doctor', 'El Doctor'], ['publico', 'Público'], ['escenario', 'Escenarios'], ['detalle', 'Detalles']];
+  const ft = $('#fototeca'), fl = $('#ft-lista'), ff = $('#ft-f'), TIPOS = [['', 'Todas'], ['retrato', 'Retratos'], ['grupo', 'La banda'], ['publico', 'Público'], ['escenario', 'Escenarios'], ['detalle', 'Detalles']];
   const TODAS = ALBUMES.flatMap((_, A) => noche(A)); let tipo = '', mezcla = false, vista = [];
   $('#ft-abre').textContent = `Abrir la fototeca · ${TODAS.length} fotos`;
-  ff.innerHTML = TIPOS.map(([v, t]) => `<button type="button" data-t="${v}"${v === 'doctor' ? ' class="suyo"' : ''} aria-pressed="${!v}">${t}</button>`).join('') + '<button type="button" class="mezcla" aria-pressed="false">Mezclar</button>'
+  ff.innerHTML = TIPOS.map(([v, t]) => `<button type="button" data-t="${v}" aria-pressed="${!v}">${t}</button>`).join('') + '<button type="button" class="mezcla" aria-pressed="false">Mezclar</button>'
     + `<select aria-label="Ir a una noche"><option value="">Ir a una noche…</option>${ALBUMES.map((a, A) => `<option value="${A}">${esc(a.t)} · ${esc(a.p.replace(/^.* · /, ''))}</option>`).join('')}</select>`;
-  /* La sala de El Doctor: [clase de la fila, [foto de la sala, álbum, número en su noche, foco x, foco y, radio, color], …] */
-  const SALA = [
-    ['cab', [15, 'mamba-2023', 15, 40, 40, 34, 1]],
-    ['plena', [1, 'g10', 13, 48, 42, 30, 0]],
-    ['fila dos', [17, 'mamba-2023', 23, 48, 40, 48, 2], [22, 'mamba-2023', 40, 55, 40, 48, 0]],
-    ['plena', [7, 'plaza-toros-2023', 16, 72, 44, 24, 2]],
-    ['fila tres', [12, 'plaza-toros-2019', 13, 48, 34, 56, 1], [13, 'plaza-toros-2019', 24, 52, 30, 52, 0], [14, 'plaza-toros-2019', 25, 55, 28, 56, 2]],
-    ['plena', [10, 'odiseo', 11, 47, 48, 28, 0]],
-    ['fila apila', [4, 'g10', 27, 50, 36, 42, 1], [5, 'g10', 34, 48, 38, 42, 2]],
-    ['plena', [9, 'plaza-toros-2023', 26, 62, 48, 22, 2]],
-    ['fila dos', [23, 'rockbiff-2023', 18, 50, 42, 46, 0], [24, 'rockbiff-2023', 29, 66, 42, 34, 1]],
-    ['plena', [2, 'g10', 17, 48, 46, 24, 1]],
-    ['fila tres', [8, 'plaza-toros-2023', 25, 58, 42, 38, 0], [21, 'mamba-2023', 35, 40, 46, 42, 2], [29, 'romea-2024', 30, 43, 36, 42, 1]],
-    ['plena', [11, 'odiseo', 13, 50, 46, 22, 0]],
-    ['fila apila', [3, 'g10', 23, 47, 46, 26, 1], [27, 'rockbiff-2023', 38, 46, 42, 28, 0]],
-    ['plena', [30, 'la-flota', 17, 49, 44, 28, 1]],
-    ['fila apila', [28, 'romea-2024', 28, 57, 38, 46, 0], [25, 'rockbiff-2023', 34, 54, 42, 28, 2]],
-    ['plena', [16, 'mamba-2023', 22, 57, 48, 15, 2]],
-    ['fila apila', [18, 'mamba-2023', 25, 28, 44, 22, 0], [20, 'mamba-2023', 34, 69, 58, 24, 1]],
-    ['plena', [6, 'plaza-toros-2023', 15, 24, 45, 16, 0]],
-    ['fila apila', [19, 'mamba-2023', 29, 70, 42, 26, 2], [26, 'rockbiff-2023', 37, 18, 42, 22, 1]]
-  ], DOC = SALA.flatMap(([, ...l]) => l.map(([n, id, m, x, y, ra, c]) => ({ a: ALBUMES.findIndex(q => q.id === id), k: m - 1, d: { n, x, y, ra, c } })));
-  const piezaD = (o, j) => { const a = ALBUMES[o.a], q = datos(o.a, o.k) || [3, 2, '', '']; return `<button type="button" data-j="${j}" style="--ar:${(q[0] / q[1]).toFixed(3)}"><span class="trat foco t${o.d.c}" style="${luz(o.d)}"><img src="${rutaD(o.d, matchMedia('(max-width:700px)').matches)}" alt="${esc(q[3] || 'El Doctor')}" ${j ? 'loading="lazy" ' : ''}decoding="async"></span><i>${esc(a.t)} · ${esc(a.p.match(/\d{4}/)[0])}</i></button>`; };
-  let ojo = null; const montaD = () => { let j = 0; vista = DOC;
-    fl.innerHTML = '<div class="doc">' + SALA.map(([c, ...l]) => `<div class="${c === 'cab' ? 'frente plena' : c}">${l.map(() => piezaD(DOC[j], j++)).join('')}${c === 'cab' ? '<div class="letras"><h3>El Doctor</h3><p>Voz, guitarra y un cañón de luz.<span class="raton"> Muévelo tú.</span></p></div>' : ''}</div>`).join('') + '</div>';
-    ojo = new IntersectionObserver(v => v.forEach(e => { if (e.isIntersecting) { e.target.classList.add('luz'); ojo.unobserve(e.target); } }), { root: fl, threshold: .3 }); fl.querySelectorAll('.foco').forEach(e => ojo.observe(e)); };
-  fl.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || quieto) return; const b = e.target.closest('.doc button'); if (!b) return; const c = b.getBoundingClientRect(), s = b.firstChild.style; s.setProperty('--fx', ((e.clientX - c.left) / c.width * 100).toFixed(1) + '%'); s.setProperty('--fy', ((e.clientY - c.top) / c.height * 100).toFixed(1) + '%'); });
-  fl.addEventListener('pointerout', e => { const b = e.target.closest('.doc button'); if (!b || b.contains(e.relatedTarget)) return; const { x, y } = DOC[+b.dataset.j].d; b.firstChild.style.setProperty('--fx', x + '%'); b.firstChild.style.setProperty('--fy', y + '%'); });
   const pieza = ({ a: A, k }, j) => { const a = ALBUMES[A], q = datos(A, k) || [3, 2]; return `<button type="button" data-j="${j}" style="--r:${(q[0] / q[1]).toFixed(3)}"><span class="trat" style="${estilo(a, A, q)}"><img src="${ruta(a, k, 1)}" alt="${esc(q[3] || a.t)}" loading="lazy" decoding="async"></span></button>`; };
-  const monta = () => { const suya = tipo === 'doctor'; if (ojo) { ojo.disconnect(); ojo = null; }
-    ff.querySelector('.mezcla').disabled = ff.querySelector('select').disabled = suya;
-    if (suya) { montaD(); fl.scrollTop = 0; $('#ft-n').textContent = `${vista.length} fotos`; ff.querySelectorAll('[data-t]').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === tipo)); return; }
-    vista = TODAS.filter(x => !tipo || (datos(x.a, x.k) || [])[2] === tipo);
+  const monta = () => { vista = TODAS.filter(x => !tipo || (datos(x.a, x.k) || [])[2] === tipo);
     if (mezcla) for (let i = vista.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [vista[i], vista[j]] = [vista[j], vista[i]]; }
     let h = '', ult = -1; vista.forEach((x, j) => { if (!mezcla && x.a !== ult){ const a = ALBUMES[x.a]; h += `${ult < 0 ? '' : '</div>'}<h3 id="ft-${x.a}">${esc(a.t)}<small>${esc(a.p)}${a.c ? ' · Fotos: ' + esc(a.c) : ''}</small></h3><div class="mosaico">`; ult = x.a; } h += pieza(x, j); });
     fl.innerHTML = mezcla ? `<div class="mosaico">${h}</div>` : h + (h ? '</div>' : ''); fl.scrollTop = 0; $('#ft-n').textContent = `${vista.length} fotos`;
     ff.querySelectorAll('[data-t]').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === tipo)); ff.querySelector('.mezcla').setAttribute('aria-pressed', mezcla);
     ff.querySelectorAll('option').forEach(o => { if (o.value) o.disabled = mezcla || !vista.some(x => x.a === +o.value); }); };
-  let volver = null; const abreFotos = async () => { await trae; if (!ft.open) ft.showModal(); document.documentElement.style.overflow = 'hidden'; monta(); };
+  const abreFotos = async () => { await trae; if (!ft.open) ft.showModal(); document.documentElement.style.overflow = 'hidden'; monta(); };
   ff.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.classList.contains('mezcla')) mezcla = !mezcla; else tipo = b.dataset.t; monta(); });
   ff.querySelector('select').addEventListener('change', e => { const h = document.getElementById('ft-' + e.target.value); if (h) h.scrollIntoView({ block: 'start', behavior: 'auto' }); e.target.value = ''; });
   fl.addEventListener('click', e => { const b = e.target.closest('[data-j]'); if (b) ver(vista, +b.dataset.j, b); });
-  ft.addEventListener('close', () => { document.documentElement.style.overflow = ''; (volver || $('#ft-abre')).focus({ preventScroll: true }); volver = null; if (tipo === 'doctor') tipo = ''; if (/^#(fototeca|el-doctor)$/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); });
-  $('#ft-abre').onclick = () => { if (tipo === 'doctor') tipo = ''; volver = null; abreFotos(); }; $('#ft-doctor').onclick = e => { volver = e.currentTarget; tipo = 'doctor'; abreFotos(); }; $('#ft-x').onclick = () => ft.close(); if (location.hash === '#el-doctor') tipo = 'doctor'; if (/^#(fototeca|el-doctor)$/.test(location.hash)) abreFotos(); }
+  ft.addEventListener('close', () => { document.documentElement.style.overflow = ''; $('#ft-abre').focus({ preventScroll: true }); if (location.hash === '#fototeca') history.replaceState(null, '', location.pathname + location.search); });
+  $('#ft-abre').onclick = abreFotos; $('#ft-x').onclick = () => ft.close(); if (location.hash === '#fototeca') abreFotos(); }
 
 /* El QR del concierto: un botón delante de las redes en el carril, la portada, el menú y el pie */
 document.querySelectorAll('.redes.solo[data-redes]').forEach(c => c.insertAdjacentHTML('afterbegin',
@@ -1535,6 +1500,23 @@ if (AGENDA_APP) fetch(AGENDA_APP).then(r => r.ok ? r.json() : null).then(d => {
     .sort((a, b) => a.fecha.localeCompare(b.fecha));
   PROXIMO = FUTURAS[0] || null; pintaProximo(); repintaFechas();
 }).catch(() => {});
+
+/* El ambiente y el aviso: los pone la cuenta de la banda en MusicBand («Ambiente de la web»). Las fechas van por mes y día */
+const AMBIENTE_APP = AGENDA_APP.replace(/current$/, 'web');
+const ambienteDe = (c, hoy) => { const h = String(hoy.getMonth() + 1).padStart(2, '0') + '-' + String(hoy.getDate()).padStart(2, '0');
+  if (c.modo === 'siempre') return c.tema || null; if (c.modo !== 'fechas') return null;
+  const n = v => v.slice(0, 2) * 31 + +v.slice(3), largo = f => (n(f.hasta) - n(f.desde) + 372) % 372, t = Object.entries(c.fechas || {}).filter(([, f]) => f && f.desde && f.hasta && (f.desde <= f.hasta ? h >= f.desde && h <= f.hasta : h >= f.desde || h <= f.hasta));
+  return t.length ? t.sort((a, b) => largo(a[1]) - largo(b[1]))[0][0] : null; };   // si coinciden dos, gana el más corto
+{ const llano = v => !v ? undefined : v.arrayValue ? (v.arrayValue.values || []).map(llano) : v.mapValue ? Object.fromEntries(Object.entries(v.mapValue.fields || {}).map(([k, w]) => [k, llano(w)])) : v.integerValue !== undefined ? +v.integerValue : v.doubleValue !== undefined ? v.doubleValue : v.stringValue;
+  const enciende = async (tema, nivel, siempre) => { if (!tema || (quieto && !siempre)) return; nivel = [1, 2, 3].includes(nivel) ? nivel : 2; try { amb = (await import('./assets/js/ambientes.js?v=1')).pon(tema, nivel); } catch (e) {} };
+  const regala = async (l, todas) => { if (Array.isArray(l) && l.length) try { (await import('./assets/js/ambientes.js?v=1')).regalos(l, todas); } catch (e) {} };
+  const prueba = location.hash.match(/^#ambiente=([a-z]+)(?:\.([1-3]))?$/);   // la vista previa de MusicBand: solo la ve quien abre ese enlace
+  if (prueba) enciende(prueba[1], +(prueba[2] || 2), true);
+  fetch(AMBIENTE_APP).then(r => r.ok ? r.json() : null).then(d => { const f = d && d.fields; if (!f) return;
+    const c = llano(f.ambiente) || {}, toca = prueba ? prueba[1] : ambienteDe(c, new Date()); if (!prueba) enciende(toca, c.nivel); if (toca === 'reyes') regala(llano(f.sorpresas), !!prueba);
+    const a = llano(f.aviso) || {}, t = String(a.texto || '').trim().slice(0, 90); if (!t || (a.hasta && dia(a.hasta) < HOY)) return;
+    const e = document.createElement('span'); e.className = 'aviso-web'; e.textContent = t; document.querySelector('.lema').prepend(e);
+  }).catch(() => {}); }
 
 /* Planta −7 · Contratación */
 (function(){
