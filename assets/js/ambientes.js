@@ -288,22 +288,5 @@ function aniversario(nivel) {
   return { aro: (x, q) => { borde(x, q); globos(x, q); const a = anio + 1 - q.i; if (q.i > 0 && a >= PRIMERO) rotulo(x, String(a), q, a === PRIMERO ? '#ff5a7a' : '#ffd98a'); }, aire: motas };
 }
 
-/* Los regalos: sorpresas que la banda deja en MusicBand. `todas` abre también las que esperan a su día (vista previa) */
-export function regalos(lista, todas) {
-  const h = new Date(), hoy = String(h.getMonth() + 1).padStart(2, '0') + '-' + String(h.getDate()).padStart(2, '0'), crea = (t, cls, txt) => { const e = document.createElement(t); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; };
-  const L = lista.slice(0, 8).filter(q => q && (q.titulo || q.texto || q.enlace)); if (!L.length) return;
-  const d = crea('dialog', 'regalos'); d.setAttribute('aria-labelledby', 'rg-t'); const cab = crea('header', '', ''), cierra = crea('button', '', 'Cerrar ✕'); cierra.type = 'button'; cierra.onclick = () => d.close(); cab.append(crea('span', '', 'Reyes Magos'), cierra);
-  const t = crea('h3', '', L.length > 1 ? 'Han dejado esto para ti' : 'Han dejado algo para ti'); t.id = 'rg-t'; const caja = crea('div', 'cajas'); d.append(cab, t, caja);
-  L.forEach((q, i) => { const cerrado = !todas && q.dia && q.dia > hoy, b = crea('button', 'regalo r' + i % 5); b.type = 'button'; b.append(crea('i'), crea('span', '', cerrado ? 'Se abre el ' + +q.dia.slice(3) + ' de enero' : 'Abrir')); b.disabled = !!cerrado; caja.append(b);
-    b.onclick = () => { const a = crea('article', 'abierto'); a.tabIndex = -1; if (q.titulo) a.append(crea('h4', '', q.titulo)); if (q.texto) a.append(crea('p', '', q.texto));
-      let u = null; try { u = new URL(q.enlace); if (u.protocol !== 'https:') u = null; } catch (e) {}
-      if (u) { const y = /(^|\.)youtube\.com$/.test(u.hostname) ? u.searchParams.get('v') || (u.pathname.match(/^\/(?:shorts|live|embed)\/([\w-]{11})/) || [])[1] : u.hostname === 'youtu.be' ? u.pathname.slice(1) : '';
-        if (/^[\w-]{11}$/.test(y || '')) { const f = crea('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/' + y + '?rel=0&playsinline=1'; f.title = q.titulo || 'Vídeo sorpresa'; f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture'; f.allowFullscreen = true; a.append(f); }
-        else { const e = crea('a', 'btn', 'Descubrirlo'); e.href = u.href; e.target = '_blank'; e.rel = 'noopener'; a.append(e); } }
-      b.replaceWith(a); a.focus({ preventScroll: true }); }; });
-  document.body.append(d); d.addEventListener('close', () => { d.querySelectorAll('iframe').forEach(f => { f.src = f.src; }); abre.focus({ preventScroll: true }); }); d.onclick = e => { if (e.target === d) d.close(); };
-  const abre = crea('button', 'btn dorado', L.length > 1 ? 'Abre tus regalos' : 'Abre tu regalo'); abre.type = 'button'; abre.onclick = () => d.showModal(); document.querySelector('#llegada .btns').prepend(abre);
-}
-
 const TEMAS = { navidad, reyes, nochevieja, valentin, primavera, sardina, verano, halloween, musica, concierto, aniversario };
 export const pon = (tema, nivel) => TEMAS[tema] ? TEMAS[tema](nivel) : null;
