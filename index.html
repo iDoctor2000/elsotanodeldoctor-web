@@ -1957,7 +1957,7 @@ const SITIOS = [{"v": "escenario-360", "t": "Trips", "d": "Junto a la batería",
 /* Formularios: con CONTACTO.envio van directos al servicio; sin él (o si falla), se abre el correo del visitante */
 async function enviar(datos){
   if (!CONTACTO.envio) return false;
-  try { const r = await fetch(CONTACTO.envio, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ banda: 'esdd', ...datos }) }); return r.ok; }
+  try { const r = await fetch(CONTACTO.envio, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ banda: 'esdd', ...datos }) }); if (r.ok && window.esddCuenta) window.esddCuenta(datos.tipo === 'lista' ? 'lista' : 'contratacion'); return r.ok; }
   catch (e) { return false; }
 }
 /* La agenda de la app, si la banda la ha publicado */
@@ -2075,5 +2075,6 @@ function enPlanta(id){ const pl = PLANTAS.find(q => q[2] === id); if (!pl) retur
 const ojo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) enPlanta(e.target.id); }), { rootMargin: '-45% 0px -45% 0px' });
 [seccion, ...document.querySelectorAll('.planta')].forEach(s => ojo.observe(s)); enPlanta('descenso');
 </script>
+<script src="assets/js/visitas.js?v=1" defer></script>
 </body>
 </html>
